@@ -456,6 +456,32 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .mfit .b .v{font-size:12.8px;color:#e9dcc4;line-height:1.5}
 .mfit .b .v b{color:var(--gold2);font-weight:600}
 
+/* ===================== 이미지 상품 (부적 · 네잎클로버) ===================== */
+.imgprod{margin-top:2px}
+.imgshot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0b0906;aspect-ratio:2/3;box-shadow:0 16px 34px -24px #000}
+.imgshot.r45{aspect-ratio:4/5}
+.imgshot img{display:block;width:100%;height:100%;object-fit:cover}
+.imgshot.locked img{filter:blur(1.9px) saturate(.97)}
+.imgshot .imgwm{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.imgshot.locked .imgwm{display:flex}
+.imgshot .imgwm b{font-family:"Noto Serif KR",serif;font-size:13px;letter-spacing:.28em;color:#fff8e8;background:rgba(28,16,9,.62);border:1px solid rgba(233,205,139,.55);border-radius:999px;padding:7px 16px 7px 19px}
+.imgshot .imgcv{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;text-align:center;font-size:11.5px;color:#f6e6c6;background:linear-gradient(transparent,rgba(10,7,4,.86));pointer-events:none;letter-spacing:.01em}
+.imgtags{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 12px}
+.imgtags span{font-size:10.8px;color:var(--gold2);border:1px solid var(--line2);background:rgba(201,162,74,.07);border-radius:999px;padding:3px 9px}
+.imgbtn{padding:15px;font-size:15px}
+.imgbtn.save{background:linear-gradient(180deg,#a6e3c0,#5aa87c);color:#0a2418;box-shadow:0 10px 24px -14px #5aa87c}
+.imgown{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#9adcb8;border:1px solid rgba(154,220,184,.4);background:rgba(95,187,139,.10);border-radius:999px;padding:4px 10px;margin:0 0 11px}
+.samjaeAlert{border:1px solid rgba(207,90,62,.42);background:linear-gradient(140deg,rgba(207,90,62,.19),rgba(201,162,74,.06));border-radius:12px;padding:10px 12px;margin:0 0 13px;font-size:12.3px;color:#f4dcc8;line-height:1.62}
+.samjaeAlert b{color:#ffc9a8}
+.samjaeNone{font-size:11.8px;color:var(--muted2);line-height:1.65;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.samjaeNone b{color:var(--muted)}
+/* 하단 안내 */
+.sitefoot{margin-top:30px;padding:18px 4px 8px;border-top:1px solid var(--line);text-align:center}
+.sitefoot p{font-size:11.1px;color:var(--muted2);line-height:1.78;margin:0 0 5px}
+.sitefoot p:last-child{margin-bottom:0}
+.sitefoot a{color:var(--gold);text-decoration:underline;word-break:break-all}
+.fontprep{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:14px;overflow:hidden;z-index:0}
+
 @media print{
   body{background:#fff;color:#000}
   #formCard,.actions,.hint,.brand p{display:none}
@@ -586,7 +612,14 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
     표준시(동경 135도) 기준이며, 출생지의 진태양시 보정은 하지 않습니다.
   </div>
+
+  <footer class="sitefoot" id="siteFoot">
+    <p>본 서비스의 사주·운세·궁합·타로·MBTI 및 부적·행운 이미지는 재미와 참고용이며, 과학적·의학적·법적 효력을 보장하지 않습니다.</p>
+    <p>디지털 콘텐츠 특성상 입금 확인 코드 발급 및 열람·다운로드 후에는 청약철회 및 환불이 제한됩니다.</p>
+    <p>문의 및 입금 확인: 오픈카톡 <a href="https://open.kakao.com/o/sQWW7nNf" target="_blank" rel="noopener noreferrer">https://open.kakao.com/o/sQWW7nNf</a></p>
+  </footer>
 </div>
+<div class="fontprep serif" aria-hidden="true">消災除厄三災防厄太歲鎭護開運招福厄除福來幸運四葉</div>
 <!-- 프리미엄 결제 모달 -->
 <div class="modal" id="payModal" aria-hidden="true">
   <div class="bd" data-close></div>
@@ -595,9 +628,9 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
     <div id="payMain">
       <h2 id="payTitle">프리미엄 운세 이용권</h2>
-      <p class="sub">신년운세 · 월별운세 · 심층 사주 전체 열람</p>
+      <p class="sub" id="paySub">신년운세 · 월별운세 · 심층 사주 전체 열람</p>
       <div class="price"><b id="priceNum">1,000</b><span>원</span><s id="listPrice">2,000원</s></div>
-      <ul class="benefits">
+      <ul class="benefits" id="payBenefits">
         <li>올해·내년 신년운세 6개 항목 전체</li>
         <li>1월~12월 월별운세 12개월 상세</li>
         <li>심층 사주 6개 챕터 전체 풀이</li>
@@ -1298,6 +1331,7 @@ function render(name,birth,saju,meta){
     ${daeunCard(saju,meta)}
     ${sipseongCard(saju)}
     <div id="deepBody"></div>
+    <div id="imgCards">${amuletCardHTML()}${samjaeCardHTML()}</div>
   </div>
   <div class="panel" id="panel-newyear"><div id="nyBody"></div></div>
   <div class="panel" id="panel-today"><div id="tdBody"></div></div>
@@ -1332,6 +1366,8 @@ function renderPanels(){
   renderMonthly();
   renderDeep();
   updateLocks();
+  try{ refreshProductCards(); }catch(e){}
+  schedulePreviews();
 }
 function updateLocks(){
   document.querySelectorAll('.tabbar button').forEach(b=>{
@@ -1728,7 +1764,8 @@ function renderToday(){
     ${fblock('대인운',sc.people,tp)}
     ${fblock('컨디션',sc.health,th)}
     <div class="quote">${quote}</div>
-  </div>`;
+  </div>
+  ${cloverCardHTML()}`;
 }
 
 /* ---- 월별운세 ---- */
@@ -2758,7 +2795,7 @@ function mbtiAnswer(k){
 }
 
 /* ===================== 결제 ===================== */
-const PAY={mode:'bank',busy:false};
+const PAY={mode:'bank',busy:false,product:'premium'};
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 
 function loadScriptOnce(src){
@@ -2773,7 +2810,8 @@ function loadScriptOnce(src){
 function payErr(msg){ const e=document.getElementById('payErr'); if(e) e.textContent=msg||''; }
 function fmtWon(n){ return n.toLocaleString('ko-KR')+'원'; }
 
-function bankView(){
+function bankView(P){
+  P=P||productOf(PAY.product);
   const bank=BANK_READY?BANK_CONFIG.bank:BANK_SAMPLE.bank;
   const acct=BANK_READY?BANK_CONFIG.account:BANK_SAMPLE.account;
   const holder=BANK_READY?BANK_CONFIG.holder:BANK_SAMPLE.holder;
@@ -2790,33 +2828,58 @@ function bankView(){
         <span class="kc-t">입금 확인 · 코드 받기<span class="kc-sub">오픈카톡으로 문의하기</span></span>
         <span class="kc-ar">→</span>
       </a>
-      <p class="kcguide">${fmtWon(PG_CONFIG.price)} 입금 후 <b>오픈카톡</b>으로 <b>입금자명</b>을 알려 주시면, 확인 후 <b>인증 코드</b>를 바로 전달해 드립니다.</p>`
+      <p class="kcguide">${fmtWon(P.price)} 입금 후 <b>오픈카톡</b>으로 <b>입금자명</b>을 알려 주시면, 확인 후 <b>인증 코드</b>를 바로 전달해 드립니다.</p>`
     : '';
   return `<div class="bank">
     <div class="r"><span class="k">은행</span><span class="v">${bank}${tag}</span></div>
     <div class="r"><span class="k">계좌번호</span><span class="v" id="acctNo">${acct}</span><button class="cp" id="copyAcct">복사</button></div>
     <div class="r"><span class="k">예금주</span><span class="v">${holder}</span></div>
-    <div class="amt"><span>입금하실 금액</span><b>${fmtWon(PG_CONFIG.price)}</b></div>
+    <div class="amt"><span>입금하실 금액</span><b>${fmtWon(P.price)}</b></div>
     ${chatBtn}
     <div class="lnks">${kBtn}${tBtn}</div>
-    <div class="banknote">${BANK_CONFIG.notice}${BANK_READY?'':'<br>※ 지금은 예시 계좌입니다. 실제 계좌는 곧 안내됩니다.'}</div>
+    <div class="banknote">${fmtWon(P.price)} 입금 후 전달받으신 인증 코드를 입력해 주세요. 확인되면 바로 열립니다.${BANK_READY?'':'<br>※ 지금은 예시 계좌입니다. 실제 계좌는 곧 안내됩니다.'}</div>
   </div>
   <input class="field2" id="depositor" placeholder="입금자명 (선택 · 보내는 분 이름)" autocomplete="name">
-  ${BANK_CONFIG.autoCode?'<input class="field2" id="bankCode" placeholder="전달받으신 인증 코드" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">':''}`;
+  ${P.code?'<input class="field2" id="bankCode" placeholder="전달받으신 인증 코드" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">':''}`;
 }
 
-function openPay(){
+function payTermsHTML(P){
+  const isPremium=P.id==='premium';
+  return `<b style="color:#e9dcc4">디지털 콘텐츠 이용약관 (요약)</b><br>
+    · 상품: ${P.name}<br>
+    · 가격: ${fmtWon(P.price)}(부가세 포함) · 제공 방식: ${isPremium?'결제 확인 즉시 이 브라우저에서 열람':'결제 확인 즉시 이 브라우저에서 고화질 PNG 다운로드'}<br>
+    · 환불: ${isPremium?'열람 전에는 결제일로부터 7일 이내 전액 환불. 열람을 시작한 뒤에는 디지털 콘텐츠의 특성상 환불이 제한됩니다.':'디지털 콘텐츠 특성상 입금 확인 코드 발급 및 열람·다운로드 후에는 청약철회 및 환불이 제한됩니다.'}<br>
+    · 문의·환불 요청: 오픈카톡 https://open.kakao.com/o/sQWW7nNf<br>
+    · 개인정보: 결제 처리를 위해 이름·결제수단 정보가 PG사에 전달되며, 사주 입력값은 서버로 전송되지 않습니다.`;
+}
+function openPay(id){
+  const P=productOf(id);
+  PAY.product=P.id;
   const m=document.getElementById('payModal'); if(!m) return;
   m.classList.add('on'); m.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
   const bk=document.getElementById('pane-bank');
-  if(bk) bk.innerHTML=bankView();
+  if(bk) bk.innerHTML=bankView(P);
+  const t=document.getElementById('payTitle'); if(t) t.textContent=P.modalTitle||P.name;
+  const sub=document.getElementById('paySub'); if(sub) sub.textContent=P.sub||'';
+  const ul=document.getElementById('payBenefits');
+  if(ul) ul.innerHTML=(P.benefits||[]).map(b=>`<li>${b}</li>`).join('');
+  const tb=document.getElementById('termsBox'); if(tb) tb.innerHTML=payTermsHTML(P);
   setPayMode('bank');
-  const pc=document.getElementById('priceNum'); if(pc) pc.textContent=PG_CONFIG.price.toLocaleString('ko-KR');
-  const lp=document.getElementById('listPrice'); if(lp) lp.textContent=PG_CONFIG.listPrice.toLocaleString('ko-KR')+'원';
+  const pc=document.getElementById('priceNum'); if(pc) pc.textContent=P.price.toLocaleString('ko-KR');
+  const lp=document.getElementById('listPrice');
+  if(lp){
+    if(P.listPrice && P.listPrice>P.price){ lp.style.display=''; lp.textContent=P.listPrice.toLocaleString('ko-KR')+'원'; }
+    else lp.style.display='none';
+  }
+  const a1=document.getElementById('agree1'), a2=document.getElementById('agree2');
+  if(a1) a1.checked=false; if(a2) a2.checked=false;
+  const dep=document.getElementById('depositor'); if(dep) dep.value='';
+  const code=document.getElementById('bankCode'); if(code) code.value='';
   document.getElementById('payMain').style.display='block';
   document.getElementById('payDone').style.display='none';
   payErr('');
+  syncPayBtn();
 }
 function closePay(){
   const m=document.getElementById('payModal'); if(!m) return;
@@ -2840,7 +2903,7 @@ function syncPayBtn(){
   const a1=document.getElementById('agree1'), a2=document.getElementById('agree2');
   const agreed=!!(a1&&a1.checked&&a2&&a2.checked);
   let ok=agreed;
-  if(PAY.mode==='bank' && BANK_CONFIG.autoCode){
+  if(PAY.mode==='bank' && productOf(PAY.product).code){
     const c=document.getElementById('bankCode');
     ok = ok && !!(c && c.value.trim().length>=1);
   }
@@ -2852,14 +2915,15 @@ async function requestPayment(method){
   return tossPay(method);
 }
 async function portonePay(method){
+  const PR=productOf(PAY.product);
   await loadScriptOnce('https://cdn.portone.io/v2/browser-sdk.js');
   const paymentId='saju-'+Date.now();
   const req={
     storeId: PG_CONFIG.storeId,
     channelKey: PG_CONFIG.channelKey,
     paymentId,
-    orderName: PG_CONFIG.productName,
-    totalAmount: PG_CONFIG.price,
+    orderName: PR.name,
+    totalAmount: PR.price,
     currency: 'CURRENCY_KRW',
     payMethod: method==='card'?'CARD':'EASY_PAY',
     customer: { fullName: (STATE&&STATE.name)||'고객' }
@@ -2870,6 +2934,7 @@ async function portonePay(method){
   return {pg:'portone',paymentId:(res&&res.paymentId)||paymentId};
 }
 async function tossPay(method){
+  const PR=productOf(PAY.product);
   await loadScriptOnce('https://js.tosspayments.com/v2/standard');
   const toss=TossPayments(PG_CONFIG.tossClientKey);
   const orderId='saju-'+Date.now();
@@ -2879,8 +2944,8 @@ async function tossPay(method){
   const payment=toss.payment({customerKey:ck});
   await payment.requestPayment({
     method: method==='card'?'CARD':'KAKAOPAY',
-    amount:{currency:'KRW',value:PG_CONFIG.price},
-    orderId, orderName:PG_CONFIG.productName,
+    amount:{currency:'KRW',value:PR.price},
+    orderId, orderName:PR.name,
     successUrl: location.href.split('#')[0]+'?pay=success',
     failUrl: location.href.split('#')[0]+'?pay=fail'
   });
@@ -2901,11 +2966,12 @@ async function doPay(){
   try{
     let dep='', res;
     if(PAY.mode==='bank'){
+      const PR=productOf(PAY.product);
       const d=document.getElementById('depositor');
       dep=(d&&d.value.trim())||'';
       const c=document.getElementById('bankCode');
       const input=((c&&c.value)||'').replace(/\s+/g,'').toUpperCase();
-      if(!BANK_CONFIG.autoCode || input!==String(BANK_CONFIG.autoCode).replace(/\s+/g,'').toUpperCase()){
+      if(!PR.code || input!==String(PR.code).replace(/\s+/g,'').toUpperCase()){
         throw new Error('인증 코드가 맞지 않습니다. 입금 후 안내받은 코드를 다시 확인해 주세요.');
       }
       btn.textContent='입금 확인 중…';
@@ -2926,10 +2992,17 @@ async function doPay(){
 }
 
 function completePay(res){
-  const orderId='SAJU-'+Date.now().toString(36).toUpperCase();
+  const P=productOf(PAY.product);
+  const isPremium=P.id==='premium';
+  const orderId=(isPremium?'SAJU-':'IMG-')+Date.now().toString(36).toUpperCase();
   const at=new Date();
-  PREMIUM={unlocked:true,orderId,method:res.method||PAY.mode,at:at.toISOString(),pg:res.pg,paymentId:res.paymentId};
-  try{ localStorage.setItem(PREMIUM_KEY,JSON.stringify(PREMIUM)); }catch(e){}
+  if(isPremium){
+    PREMIUM={unlocked:true,orderId,method:res.method||PAY.mode,at:at.toISOString(),pg:res.pg,paymentId:res.paymentId};
+    try{ localStorage.setItem(PREMIUM_KEY,JSON.stringify(PREMIUM)); }catch(e){}
+  }else{
+    IMG_STATE[P.id]={unlocked:true,orderId,method:res.method||PAY.mode,at:at.toISOString(),pg:res.pg,paymentId:res.paymentId};
+    try{ localStorage.setItem(P.key,JSON.stringify(IMG_STATE[P.id])); }catch(e){}
+  }
   const label=res.method==='bank'?'계좌이체 / 송금':(res.method==='card'?'신용·체크카드':'카카오페이');
   const main=document.getElementById('payMain'), done=document.getElementById('payDone');
   if(main&&done){
@@ -2938,21 +3011,26 @@ function completePay(res){
     done.innerHTML=`<div class="done">
       <div class="ck">✓</div>
       <h3>${res.method==='bank'?'입금 확인 완료':'결제가 완료되었습니다'}</h3>
-      <p>프리미엄 운세가 열렸습니다. 지금부터 순서대로 볼 수 있어요.</p>
+      <p>${P.doneTitle}${P.doneText?' '+P.doneText:''}</p>
       <div class="receipt">
+        <div class="r"><span>상품</span><b>${P.name}</b></div>
         <div class="r"><span>주문번호</span><b>${orderId}</b></div>
         <div class="r"><span>결제수단</span><b>${label}</b></div>
-        <div class="r"><span>결제금액</span><b>${fmtWon(PG_CONFIG.price)}</b></div>
+        <div class="r"><span>결제금액</span><b>${fmtWon(P.price)}</b></div>
         <div class="r"><span>일시</span><b>${at.getFullYear()}.${pad(at.getMonth()+1)}.${pad(at.getDate())} ${pad(at.getHours())}:${pad(at.getMinutes())}</b></div>
         ${res.depositor?`<div class="r"><span>입금자명</span><b>${res.depositor}</b></div>`:''}
       </div>
-      <button class="paybtn" id="goPremium">프리미엄 운세 열기</button>
-      <p class="paynote">이 브라우저에 이용권이 저장되어 새로고침해도 유지됩니다.</p>
+      ${isPremium
+        ? `<button class="paybtn" id="goPremium">프리미엄 운세 열기</button>`
+        : `<button class="paybtn" data-imgsave="${P.id}">원본 PNG 저장</button>
+           <button class="paybtn" data-close style="margin-top:8px;background:transparent;border:1px solid var(--line2);color:var(--text);box-shadow:none">닫기</button>`}
+      <p class="paynote">${isPremium?'이 브라우저에 이용권이 저장되어 새로고침해도 유지됩니다.':'이 브라우저에 구매가 저장되어 새로고침해도 계속 저장할 수 있습니다.'}</p>
     </div>`;
     const go=document.getElementById('goPremium');
     if(go) go.onclick=()=>{ closePay(); renderPanels(); setTab('newyear'); };
   }
-  renderPanels();
+  if(isPremium) renderPanels();
+  else { refreshProductCards(); renderPanels(); }
 }
 
 function JJ_OH_NAME(i){ return OHH[i]+'('+OH[i]+')'; }
@@ -3146,6 +3224,669 @@ async function saveImage(){
   },'image/png');
 }
 
+/* ===================== 이미지 상품 — 액땜 부적 · 네잎클로버 · 삼재 부적 ===================== */
+const IMG_SPEC={amulet:[1080,1620],clover:[1080,1350],samjae:[1080,1620]};
+const IMG_ELEM_COL=['#5fbb8b','#e26a58','#d9a94e','#c6cfd8','#5f92da'];
+
+const IMG_PRODUCTS={
+  amulet:{
+    id:'amulet', name:'사주 맞춤 액땜 부적', price:2000, code:'AMULET20', key:'saju_amulet_v1',
+    modalTitle:'사주 맞춤 액땜 부적',
+    sub:'부족한 오행과 액운에 맞춘 전통 부적 · 배경화면용 고화질 PNG',
+    cardLead:'부족한 오행(용신)과 액운에 맞춰 이름·생년월일을 새긴 전통 부적입니다.',
+    benefits:['한지 질감 · 붉은 인주 · 금박 문양의 전통 부적','이름 · 생년월일 · 띠 각인','부족한 오행(용신)에 맞춘 문양과 색','배경화면용 고화질 PNG (1080 × 1620)'],
+    doneTitle:'액땜 부적이 열렸습니다',
+    doneText:'원본 부적을 고화질 PNG로 저장해 배경화면으로 쓰세요.',
+    file:'액땜부적'
+  },
+  clover:{
+    id:'clover', name:'행운의 네잎클로버', price:1000, code:'CLOVER10', key:'saju_clover_v1',
+    modalTitle:'오늘의 운세 · 행운의 네잎클로버',
+    sub:'오늘 날짜와 사주에 맞춘 에메랄드 · 금빛 네잎클로버 이미지',
+    cardLead:'오늘의 일진과 사주에 맞춰 행운의 색·숫자·한 줄 응원을 담은 네잎클로버입니다.',
+    benefits:['에메랄드 · 금빛 네잎클로버','오늘 날짜 · 행운의 색 · 숫자 · 방위','이름 각인 + 오늘의 한 줄 응원','고화질 PNG (1080 × 1350)'],
+    doneTitle:'행운의 네잎클로버가 열렸습니다',
+    doneText:'오늘 하루 지니고 다닐 네잎클로버를 고화질 PNG로 저장하세요.',
+    file:'행운의네잎클로버'
+  },
+  samjae:{
+    id:'samjae', name:'삼재 액막이 특별 부적', price:5000, code:'SAMJAE50', key:'saju_samjae_v1',
+    modalTitle:'삼재 액막이 특별 부적',
+    sub:'삼재 3년을 지키는 특별 부적 · 배경화면용 고화질 PNG',
+    cardLead:'신·자·진 띠가 지나는 2025~2027년 삼재 3년을 막는 특별 부적입니다.',
+    benefits:['삼재 액막이 특별 부적 (금박 · 인주)','신 · 자 · 진 띠 3년 삼재 대비','이름 · 생년월일 · 띠 각인','배경화면용 고화질 PNG (1080 × 1620)'],
+    doneTitle:'삼재 액막이 부적이 열렸습니다',
+    doneText:'3년 삼재를 지키는 부적을 고화질 PNG로 저장하세요.',
+    file:'삼재부적'
+  }
+};
+const PREMIUM_PRODUCT={
+  id:'premium', name:'사주팔자 프리미엄 운세 이용권',
+  modalTitle:'프리미엄 운세 이용권',
+  sub:'신년운세 · 월별운세 · 심층 사주 전체 열람',
+  price:PG_CONFIG.price, listPrice:PG_CONFIG.listPrice, code:BANK_CONFIG.autoCode, key:PREMIUM_KEY,
+  benefits:['올해·내년 신년운세 6개 항목 전체','1월~12월 월별운세 12개월 상세','심층 사주 6개 챕터 전체 풀이','결제 후 이 브라우저에서 계속 열람'],
+  doneTitle:'프리미엄 운세가 열렸습니다',
+  doneText:'지금부터 순서대로 볼 수 있어요.',
+  file:''
+};
+function productOf(id){
+  if(!id||id==='premium') return PREMIUM_PRODUCT;
+  return IMG_PRODUCTS[id]||PREMIUM_PRODUCT;
+}
+let IMG_STATE={amulet:{unlocked:false},clover:{unlocked:false},samjae:{unlocked:false}};
+function loadImgState(id){
+  try{
+    const v=JSON.parse(localStorage.getItem(IMG_PRODUCTS[id].key)||'null');
+    if(v&&v.unlocked) return v;
+  }catch(e){}
+  return {unlocked:false};
+}
+function loadImgStates(){
+  const o={};
+  Object.keys(IMG_PRODUCTS).forEach(k=>{ o[k]=loadImgState(k); });
+  return o;
+}
+
+/* --- 캔버스 공통 도구 --- */
+function ctxRR(ctx,x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function goldGrad(ctx,x0,y0,x1,y1){
+  const g=ctx.createLinearGradient(x0,y0,x1,y1);
+  g.addColorStop(0,'#fbebc0'); g.addColorStop(.28,'#e6c47c'); g.addColorStop(.52,'#b88f3c');
+  g.addColorStop(.74,'#e9cf92'); g.addColorStop(1,'#f6e6b6');
+  return g;
+}
+function imgSpaced(ctx,str,cx,y,size,gap,fill,font){
+  ctx.save();
+  ctx.font=font||('600 '+size+'px "Noto Serif KR",serif');
+  ctx.fillStyle=fill; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  const chars=Array.from(str);
+  const ws=chars.map(c=>ctx.measureText(c).width);
+  let total=ws.reduce((a,b)=>a+b,0)+gap*Math.max(0,chars.length-1);
+  let x=cx-total/2;
+  chars.forEach((c,i)=>{ ctx.fillText(c,x,y); x+=ws[i]+gap; });
+  ctx.restore();
+}
+function imgVText(ctx,str,cx,y0,size,gap,fill,font){
+  ctx.save();
+  ctx.font=font||('700 '+size+'px "Noto Serif KR",serif');
+  ctx.fillStyle=fill; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  Array.from(str).forEach((c,i)=>ctx.fillText(c,cx,y0+i*gap));
+  ctx.restore();
+}
+function paperFibers(ctx,W,H,seed,light){
+  const r=rng(seed>>>0);
+  ctx.save();
+  for(let i=0;i<520;i++){
+    const x=r()*W, y=r()*H, len=6+r()*30, a=r()*Math.PI;
+    ctx.strokeStyle=(light?'rgba(255,238,200,':'rgba(120,92,52,')+(0.03+r()*0.055).toFixed(3)+')';
+    ctx.lineWidth=0.7+r()*1.2;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len); ctx.stroke();
+  }
+  for(let i=0;i<22;i++){
+    const x=r()*W, y=r()*H, rad=40+r()*110;
+    const g=ctx.createRadialGradient(x,y,0,x,y,rad);
+    g.addColorStop(0,light?'rgba(255,220,160,.035)':'rgba(150,110,55,.05)');
+    g.addColorStop(1,'rgba(150,110,55,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawCorner(ctx,x,y,sx,sy,color,lw){
+  ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+  ctx.strokeStyle=color; ctx.lineWidth=lw||3; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(0,72); ctx.lineTo(0,20); ctx.quadraticCurveTo(0,0,20,0); ctx.lineTo(72,0); ctx.stroke();
+  ctx.globalAlpha=.6;
+  ctx.beginPath(); ctx.moveTo(14,58); ctx.lineTo(14,32); ctx.quadraticCurveTo(14,14,32,14); ctx.lineTo(58,14); ctx.stroke();
+  ctx.restore();
+}
+function drawCloud(ctx,cx,cy,sc,color,lw,alpha){
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(sc,sc);
+  ctx.globalAlpha=alpha; ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath();
+  ctx.moveTo(-46,14);
+  ctx.bezierCurveTo(-58,-2,-48,-22,-28,-24);
+  ctx.bezierCurveTo(-26,-42,-4,-52,12,-42);
+  ctx.bezierCurveTo(24,-56,50,-48,50,-28);
+  ctx.bezierCurveTo(66,-22,62,4,44,14);
+  ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-28,26); ctx.bezierCurveTo(-6,34,16,34,34,24); ctx.stroke();
+  ctx.restore();
+}
+function drawGoldDust(ctx,W,H,seed,n,alpha){
+  const r=rng(seed>>>0);
+  ctx.save();
+  for(let i=0;i<n;i++){
+    const x=r()*W, y=r()*H, rad=.7+r()*2.6;
+    ctx.globalAlpha=alpha*(.25+r()*.75);
+    ctx.fillStyle='#edd79f';
+    ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawSquareSeal(ctx,cx,cy,size,chars,opt){
+  opt=opt||{};
+  const fill=opt.fill||'#b5342a', ink=opt.ink||'#fff7e8';
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(opt.rot===undefined?-0.035:opt.rot);
+  ctx.globalAlpha=.95; ctx.fillStyle=fill;
+  ctxRR(ctx,-size/2,-size/2,size,size,size*.08); ctx.fill();
+  ctx.globalAlpha=.55; ctx.strokeStyle=ink; ctx.lineWidth=Math.max(1.4,size*.018);
+  ctxRR(ctx,-size/2+size*.065,-size/2+size*.065,size*.87,size*.87,size*.05); ctx.stroke();
+  ctx.globalAlpha=.96; ctx.fillStyle=ink; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const arr=Array.from(chars||'福').slice(0,4);
+  if(arr.length<=3){
+    const fs=size*(arr.length===1?.46:(arr.length===2?.34:.27));
+    ctx.font='700 '+fs+'px "Noto Serif KR",serif';
+    arr.forEach((c,i)=>ctx.fillText(c,0,(i-(arr.length-1)/2)*fs*1.04));
+  }else{
+    const fs=size*.29, rows=Math.ceil(arr.length/2);
+    ctx.font='700 '+fs+'px "Noto Serif KR",serif';
+    arr.forEach((c,i)=>{
+      const col=i%2, row=Math.floor(i/2);
+      ctx.fillText(c,(col-.5)*fs*1.08,(row-(rows-1)/2)*fs*1.06);
+    });
+  }
+  ctx.restore();
+}
+function drawRoundSeal(ctx,cx,cy,r,txt,color,alpha){
+  ctx.save();
+  ctx.globalAlpha=alpha===undefined?.9:alpha;
+  ctx.strokeStyle=color; ctx.lineWidth=Math.max(2,r*.07);
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=(alpha===undefined?.9:alpha)*.55;
+  ctx.beginPath(); ctx.arc(cx,cy,r*.82,0,Math.PI*2); ctx.stroke();
+  ctx.globalAlpha=1; ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='700 '+Math.round(r*.86)+'px "Noto Serif KR",serif';
+  ctx.fillText(txt,cx,cy+r*.02);
+  ctx.restore();
+}
+function drawSparkle(ctx,x,y,r,color,alpha){
+  ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(x,y-r); ctx.quadraticCurveTo(x+r*.12,y-r*.12,x+r,y);
+  ctx.quadraticCurveTo(x+r*.12,y+r*.12,x,y+r);
+  ctx.quadraticCurveTo(x-r*.12,y+r*.12,x-r,y);
+  ctx.quadraticCurveTo(x-r*.12,y-r*.12,x,y-r);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function wrapLines(ctx,text,maxW){
+  const words=String(text).split(' ');
+  const lines=[]; let cur='';
+  words.forEach(w=>{
+    const t=cur?cur+' '+w:w;
+    if(ctx.measureText(t).width>maxW && cur){ lines.push(cur); cur=w; }
+    else cur=t;
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+/* --- 상품 데이터 --- */
+function productData(kind){
+  const s=STATE&&STATE.saju, meta=STATE&&STATE.meta;
+  const rawName=(STATE&&STATE.name)||'고객';
+  const name=Array.from(rawName).slice(0,10).join('');
+  const lack=s?lackingOH(s):0, tip=OH_TIP[lack];
+  const t=new Date();
+  const dows='일월화수목금토';
+  const num=s?((hash(name+'|'+todayStr())%9)+1):1;
+  const quote=s?TODAY_QUOTES[hash(todayStr()+'|q')%TODAY_QUOTES.length]:TODAY_QUOTES[0];
+  return {
+    kind, name,
+    birth:meta?meta.solarText:'',
+    year:meta?meta.year:0,
+    animal:s?JJ_ANIMAL[s.yearJi]:'',
+    yearJi:s?s.yearJi:0,
+    lack, lackKo:OH[lack], lackHan:OHH[lack], elemCol:IMG_ELEM_COL[lack],
+    luckColor:tip.color, luckNum:num, luckDir:tip.dir,
+    ilgan:s?CG[s.dayGan]+'('+CGH[s.dayGan]+')':'',
+    dateText:`${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 (${dows[t.getDay()]})`,
+    quote
+  };
+}
+function samjaeOn(){
+  if(!STATE) return false;
+  return [8,0,4].indexOf(STATE.saju.yearJi)>=0;   // 신(원숭이)·자(쥐)·진(용)
+}
+
+/* --- 액땜 부적 --- */
+function drawAmulet(ctx,d){
+  const W=1080,H=1620;
+  const bg=ctx.createLinearGradient(W*.18,0,W*.82,H);
+  bg.addColorStop(0,'#fcf1d2'); bg.addColorStop(.42,'#f7e8c0'); bg.addColorStop(.74,'#f0ddaa'); bg.addColorStop(1,'#e2c994');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  const vg=ctx.createRadialGradient(W/2,H*.46,H*.26,W/2,H*.5,H*.8);
+  vg.addColorStop(0,'rgba(120,80,30,0)'); vg.addColorStop(1,'rgba(102,64,20,.18)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  paperFibers(ctx,W,H,hash('amulet-paper'));
+  drawGoldDust(ctx,W,H,hash('amulet-dust'),150,.5);
+
+  const M=52;
+  ctx.save();
+  ctx.strokeStyle='rgba(120,28,18,.82)'; ctx.lineWidth=7;
+  ctx.strokeRect(M,M,W-2*M,H-2*M);
+  ctx.strokeStyle=goldGrad(ctx,M,0,W,H); ctx.lineWidth=2.4;
+  ctx.strokeRect(M+17,M+17,W-2*(M+17),H-2*(M+17));
+  ctx.restore();
+  const gc=goldGrad(ctx,0,0,W,H);
+  drawCorner(ctx,M+17,M+17,1,1,gc,3);
+  drawCorner(ctx,W-M-17,M+17,-1,1,gc,3);
+  drawCorner(ctx,M+17,H-M-17,1,-1,gc,3);
+  drawCorner(ctx,W-M-17,H-M-17,-1,-1,gc,3);
+
+  imgSpaced(ctx,'四柱八字 · 開運符',W/2,138,27,14,'rgba(126,36,22,.72)');
+  ctx.save();
+  ctx.strokeStyle='rgba(184,143,60,.62)'; ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(W/2-190,168); ctx.lineTo(W/2-26,168); ctx.moveTo(W/2+26,168); ctx.lineTo(W/2+190,168); ctx.stroke();
+  ctx.fillStyle=goldGrad(ctx,W/2-20,158,W/2+20,178);
+  ctx.beginPath(); ctx.moveTo(W/2,158); ctx.lineTo(W/2+10,168); ctx.lineTo(W/2,178); ctx.lineTo(W/2-10,168); ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // 좌우 세로 문구
+  imgVText(ctx,'액운막이',236,560,40,56,'rgba(126,36,22,.52)','600 40px "Noto Serif KR",serif');
+  imgVText(ctx,'복을부름',844,560,40,56,'rgba(126,36,22,.52)','600 40px "Noto Serif KR",serif');
+
+  // 중심 한자
+  ctx.save();
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#8e2014';
+  ctx.shadowColor='rgba(70,16,8,.26)'; ctx.shadowBlur=10; ctx.shadowOffsetY=4;
+  const chars=['消','災','除','厄'];
+  chars.forEach((c,i)=>{
+    ctx.font='700 172px "Noto Serif KR",serif';
+    ctx.fillText(c,W/2,382+i*196);
+  });
+  ctx.restore();
+  // 용신(부족 오행) 인장
+  drawRoundSeal(ctx,W/2,1048,56,d.lackHan,d.elemCol,.95);
+
+  drawSquareSeal(ctx,W/2,1194,136,d.name,{fill:'#b5342a',ink:'#fff6e3',rot:-0.03});
+
+  ctx.save(); ctx.textAlign='center';
+  ctx.fillStyle='#5f3a26'; ctx.font='600 31px "Noto Serif KR",serif';
+  ctx.fillText(`부족한 오행 ${d.lackHan}(${d.lackKo})을 채우는 부적`,W/2,1300);
+  ctx.fillStyle='#8e2014'; ctx.font='700 48px "Noto Serif KR",serif';
+  ctx.fillText(d.name,W/2,1358);
+  ctx.fillStyle='#7a5b3a'; ctx.font='400 26px "Noto Sans KR",sans-serif';
+  ctx.fillText(d.birth,W/2,1400);
+  ctx.font='400 24px "Noto Sans KR",sans-serif';
+  ctx.fillStyle='rgba(110,80,48,.92)';
+  ctx.fillText(`${d.animal}띠 · 일간 ${d.ilgan} · 행운의 색 ${d.luckColor}`,W/2,1440);
+  ctx.fillStyle='rgba(126,50,26,.86)'; ctx.font='600 26px "Noto Serif KR",serif';
+  ctx.fillText('액운은 막고 좋은 기운은 머무르게',W/2,1478);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle='rgba(184,143,60,.42)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(W/2-150,1498); ctx.lineTo(W/2+150,1498); ctx.stroke();
+  ctx.restore();
+  imgSpaced(ctx,'사주팔자 · 四柱八字',W/2,1524,19,6,'rgba(120,86,50,.62)','400 19px "Noto Serif KR",serif');
+}
+
+/* --- 삼재 부적 --- */
+function drawSamjae(ctx,d){
+  const W=1080,H=1620;
+  const bg=ctx.createLinearGradient(0,0,W*.4,H);
+  bg.addColorStop(0,'#7f1d14'); bg.addColorStop(.46,'#5f130c'); bg.addColorStop(1,'#380805');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  const vg=ctx.createRadialGradient(W/2,H*.42,80,W/2,H*.5,H*.82);
+  vg.addColorStop(0,'rgba(255,170,110,.10)'); vg.addColorStop(1,'rgba(20,2,0,.55)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  paperFibers(ctx,W,H,hash('samjae-paper'),true);
+  drawGoldDust(ctx,W,H,hash('samjae-dust'),190,.65);
+
+  const M=52, gc=goldGrad(ctx,0,0,W,H);
+  ctx.save();
+  ctx.strokeStyle=gc; ctx.lineWidth=3; ctx.strokeRect(M,M,W-2*M,H-2*M);
+  ctx.globalAlpha=.55; ctx.lineWidth=1.2; ctx.strokeRect(M+16,M+16,W-2*(M+16),H-2*(M+16));
+  ctx.restore();
+  drawCorner(ctx,M+16,M+16,1,1,gc,3.4);
+  drawCorner(ctx,W-M-16,M+16,-1,1,gc,3.4);
+  drawCorner(ctx,M+16,H-M-16,1,-1,gc,3.4);
+  drawCorner(ctx,W-M-16,H-M-16,-1,-1,gc,3.4);
+
+  imgSpaced(ctx,'太 歲 鎭 護',W/2,150,26,18,'rgba(247,226,174,.72)');
+  ctx.save(); ctx.textAlign='center';
+  ctx.fillStyle='#f4e2b4'; ctx.font='600 30px "Noto Serif KR",serif';
+  ctx.fillText('삼재 액막이 특별 부적',W/2,196);
+  ctx.restore();
+
+  // 삼재 3년 고리
+  const yrs=['2025','2026','2027'];
+  yrs.forEach((y,i)=>{
+    const cx=W/2+(i-1)*106, cy=276;
+    ctx.save();
+    ctx.strokeStyle=gc; ctx.lineWidth=2.4; ctx.globalAlpha=.9;
+    ctx.beginPath(); ctx.arc(cx,cy,31,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=.45; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(cx,cy,38,0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.textAlign='center'; ctx.fillStyle='rgba(247,226,174,.85)';
+    ctx.font='400 17px "Noto Sans KR",sans-serif'; ctx.fillText(y,cx,cy+58); ctx.restore();
+  });
+  drawSparkle(ctx,W/2,276,10,'#f7e3ae',.6);
+
+  imgVText(ctx,'액을막고',232,590,38,54,'rgba(247,226,174,.5)','600 38px "Noto Serif KR",serif');
+  imgVText(ctx,'복을지킨다',848,590,38,54,'rgba(247,226,174,.5)','600 38px "Noto Serif KR",serif');
+
+  ctx.save();
+  ctx.textAlign='center'; ctx.fillStyle=gc;
+  ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=14; ctx.shadowOffsetY=4;
+  ['三','災','防','厄'].forEach((c,i)=>{
+    ctx.font='700 158px "Noto Serif KR",serif';
+    ctx.fillText(c,W/2,478+i*188);
+  });
+  ctx.restore();
+
+  drawSquareSeal(ctx,W/2,1178,124,d.name,{fill:'#c19a44',ink:'#511009',rot:0.028});
+
+  ctx.save(); ctx.textAlign='center';
+  ctx.fillStyle='#f6e8c6'; ctx.font='700 42px "Noto Serif KR",serif';
+  ctx.fillText(d.name,W/2,1298);
+  ctx.fillStyle='rgba(247,226,174,.82)'; ctx.font='400 24px "Noto Sans KR",sans-serif';
+  ctx.fillText(d.birth,W/2,1338);
+  ctx.fillStyle='rgba(247,226,174,.94)'; ctx.font='600 26px "Noto Serif KR",serif';
+  ctx.fillText(`${d.animal}띠 · ${d.year}년생`,W/2,1382);
+  ctx.fillStyle='rgba(255,214,160,.9)'; ctx.font='600 25px "Noto Serif KR",serif';
+  ctx.fillText('2025 ~ 2027 삼재 3년 · 액막이',W/2,1434);
+  ctx.restore();
+
+  ctx.save(); ctx.strokeStyle='rgba(247,226,174,.32)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(W/2-170,1486); ctx.lineTo(W/2+170,1486); ctx.stroke(); ctx.restore();
+  imgSpaced(ctx,'사주팔자 · 四柱八字',W/2,1530,19,6,'rgba(247,226,174,.5)','400 19px "Noto Serif KR",serif');
+}
+
+/* --- 행운의 네잎클로버 --- */
+function cloverLeafPath(ctx){
+  ctx.beginPath();
+  ctx.moveTo(0,-8);
+  ctx.bezierCurveTo(-76,-28,-106,-150,-46,-196);
+  ctx.bezierCurveTo(-20,-216,-4,-200,0,-174);
+  ctx.bezierCurveTo(4,-200,20,-216,46,-196);
+  ctx.bezierCurveTo(106,-150,76,-28,0,-8);
+  ctx.closePath();
+}
+function drawCloverPlant(ctx,cx,cy,scale){
+  ctx.save();
+  ctx.translate(cx,cy); ctx.scale(scale,scale);
+  // 후광
+  const glow=ctx.createRadialGradient(0,-80,20,0,-80,430);
+  glow.addColorStop(0,'rgba(120,230,175,.20)'); glow.addColorStop(.55,'rgba(80,190,140,.07)'); glow.addColorStop(1,'rgba(80,190,140,0)');
+  ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(0,-80,430,0,Math.PI*2); ctx.fill();
+  // 줄기
+  ctx.save();
+  const sg=ctx.createLinearGradient(0,0,0,250);
+  sg.addColorStop(0,'#3d9f74'); sg.addColorStop(1,'#14513a');
+  ctx.strokeStyle=sg; ctx.lineWidth=15; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(0,10); ctx.bezierCurveTo(6,80,14,160,4,248); ctx.stroke();
+  ctx.restore();
+  // 잎 4장
+  for(let i=0;i<4;i++){
+    ctx.save();
+    ctx.rotate(i*Math.PI/2);
+    cloverLeafPath(ctx);
+    const lg=ctx.createRadialGradient(0,-120,10,0,-100,200);
+    lg.addColorStop(0,'#7fd7a6'); lg.addColorStop(.45,'#35996c'); lg.addColorStop(1,'#0e4430');
+    ctx.fillStyle=lg; ctx.fill();
+    ctx.strokeStyle='rgba(233,205,139,.95)'; ctx.lineWidth=4.6; ctx.stroke();
+    ctx.strokeStyle='rgba(20,80,56,.55)'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(0,-16); ctx.lineTo(0,-168); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-96); ctx.quadraticCurveTo(-26,-116,-40,-146); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-96); ctx.quadraticCurveTo(26,-116,40,-146); ctx.stroke();
+    ctx.restore();
+  }
+  // 중심
+  ctx.save();
+  const cg=ctx.createRadialGradient(0,0,2,0,0,34);
+  cg.addColorStop(0,'#f8e7b6'); cg.addColorStop(.6,'#d9b264'); cg.addColorStop(1,'#a8802f');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(0,0,30,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+function drawClover(ctx,d){
+  const W=1080,H=1350;
+  const bg=ctx.createRadialGradient(W*.5,H*.38,40,W*.5,H*.5,H*.82);
+  bg.addColorStop(0,'#123a2c'); bg.addColorStop(.55,'#092217'); bg.addColorStop(1,'#03100a');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  const r=rng(7182);
+  ctx.save();
+  for(let i=0;i<120;i++){
+    const x=r()*W, y=r()*H, rad=.5+r()*1.9;
+    ctx.globalAlpha=.12+r()*.5; ctx.fillStyle='#cfead9';
+    ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+  const rays=ctx.createLinearGradient(0,0,0,H);
+  rays.addColorStop(0,'rgba(120,220,170,.10)'); rays.addColorStop(.45,'rgba(120,220,170,0)');
+  ctx.fillStyle=rays; ctx.fillRect(0,0,W,H*.6);
+
+  const gc=goldGrad(ctx,0,0,W,H);
+  ctx.save();
+  ctx.strokeStyle=gc; ctx.lineWidth=2; ctx.globalAlpha=.85;
+  ctx.strokeRect(44,44,W-88,H-88);
+  ctx.restore();
+  drawCorner(ctx,44,44,1,1,gc,2.6);
+  drawCorner(ctx,W-44,44,-1,1,gc,2.6);
+  drawCorner(ctx,44,H-44,1,-1,gc,2.6);
+  drawCorner(ctx,W-44,H-44,-1,-1,gc,2.6);
+
+  imgSpaced(ctx,'오늘의 운세',W/2,116,23,12,'rgba(233,205,139,.82)');
+  ctx.save(); ctx.textAlign='center';
+  ctx.fillStyle='#f7ecd9'; ctx.font='600 40px "Noto Serif KR",serif';
+  ctx.fillText(d.dateText,W/2,176);
+  ctx.restore();
+
+  drawCloverPlant(ctx,W/2,H*.44,1.12);
+
+  drawSparkle(ctx,W/2-238,H*.44-150,20,'#f7e3ae',.75);
+  drawSparkle(ctx,W/2+250,H*.44-40,14,'#f7e3ae',.6);
+  drawSparkle(ctx,W/2+196,H*.44+186,11,'#d6f5e4',.5);
+  drawSparkle(ctx,W/2-206,H*.44+150,9,'#d6f5e4',.45);
+
+  ctx.save(); ctx.textAlign='center';
+  ctx.fillStyle='#e9cd8b'; ctx.font='600 36px "Noto Serif KR",serif';
+  ctx.fillText(`${d.name}님의 행운`,W/2,1002);
+  ctx.restore();
+
+  const boxes=[
+    {k:'행운의 색',v:d.luckColor},
+    {k:'행운의 숫자',v:String(d.luckNum)},
+    {k:'행운의 방위',v:d.luckDir}
+  ];
+  boxes.forEach((b,i)=>{
+    const cx=[188,540,892][i], cy=1084, bw=268, bh=102;
+    ctx.save();
+    ctx.globalAlpha=.5; ctx.strokeStyle=gc; ctx.lineWidth=1.6;
+    ctxRR(ctx,cx-bw/2,cy-bh/2,bw,bh,14); ctx.stroke();
+    ctx.globalAlpha=.06; ctx.fillStyle='#e9cd8b';
+    ctxRR(ctx,cx-bw/2,cy-bh/2,bw,bh,14); ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.textAlign='center';
+    ctx.fillStyle='rgba(233,205,139,.72)'; ctx.font='400 19px "Noto Sans KR",sans-serif';
+    ctx.fillText(b.k,cx,cy-14);
+    ctx.fillStyle='#f7ecd9'; ctx.font='600 29px "Noto Serif KR",serif';
+    ctx.fillText(b.v,cx,cy+30);
+    ctx.restore();
+  });
+
+  ctx.save();
+  ctx.textAlign='center'; ctx.fillStyle='rgba(240,231,215,.94)';
+  ctx.font='400 27px "Noto Serif KR",serif';
+  const lines=wrapLines(ctx,d.quote,860);
+  lines.slice(0,2).forEach((ln,i)=>ctx.fillText(ln,W/2,1200+i*37));
+  ctx.restore();
+
+  imgSpaced(ctx,'사주팔자 · 四柱八字',W/2,1288,18,6,'rgba(233,205,139,.45)','400 18px "Noto Serif KR",serif');
+}
+
+/* --- 렌더 & 저장 --- */
+async function ensureImgFonts(){
+  if(ensureImgFonts._done) return;
+  try{
+    await Promise.all([
+      document.fonts.load('700 100px "Noto Serif KR"','消災除厄三災防厄開運符'),
+      document.fonts.load('600 40px "Noto Serif KR"','사주팔자부적삼재액막이'),
+      document.fonts.load('400 30px "Noto Sans KR"','오늘의운세행운의색숫자방위')
+    ]);
+    await document.fonts.ready;
+  }catch(e){}
+  ensureImgFonts._done=true;
+}
+function bakeWatermark(ctx,W,H){
+  ctx.save();
+  ctx.translate(W/2,H/2); ctx.rotate(-Math.PI/7);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='700 '+Math.round(W*0.085)+'px "Noto Serif KR",serif';
+  ctx.fillStyle='rgba(255,250,235,.5)';
+  ctx.globalAlpha=.2;
+  const step=W*0.52;
+  for(let y=-H;y<H;y+=step){
+    for(let x=-W;x<W;x+=step*2.1){
+      ctx.fillText('미리보기 · PREVIEW',x,y);
+    }
+  }
+  ctx.restore();
+}
+function renderProductCanvas(kind,p,watermark){
+  const spec=IMG_SPEC[kind]||IMG_SPEC.amulet;
+  const cv=document.createElement('canvas');
+  cv.width=Math.max(80,Math.round(spec[0]*p));
+  cv.height=Math.max(80,Math.round(spec[1]*p));
+  const ctx=cv.getContext('2d');
+  const d=productData(kind);
+  ctx.save(); ctx.scale(p,p);
+  if(kind==='amulet') drawAmulet(ctx,d);
+  else if(kind==='samjae') drawSamjae(ctx,d);
+  else drawClover(ctx,d);
+  ctx.restore();
+  if(watermark) bakeWatermark(ctx,cv.width,cv.height);
+  return cv;
+}
+let prevTimer=null;
+function schedulePreviews(){
+  clearTimeout(prevTimer);
+  prevTimer=setTimeout(()=>{ paintPreviews(); },80);
+}
+async function paintPreviews(){
+  if(!STATE) return;
+  await ensureImgFonts();
+  ['amulet','clover','samjae'].forEach(kind=>{
+    const img=document.getElementById('prev-'+kind);
+    if(!img) return;
+    const st=IMG_STATE[kind]||{};
+    const sig=[STATE.name,STATE.birth,todayStr(),st.unlocked?1:0].join('|');
+    if(img.dataset.sig===sig && img.src) return;
+    try{
+      const cv=renderProductCanvas(kind,0.34,!st.unlocked);
+      img.src=cv.toDataURL('image/png');
+      img.dataset.sig=sig;
+    }catch(e){}
+  });
+}
+async function saveProductImage(kind){
+  if(!STATE){
+    toast('사주를 먼저 입력해 주세요');
+    return;
+  }
+  await ensureImgFonts();
+  const P=productOf(kind);
+  const st=IMG_STATE[kind]||{};
+  if(!st.unlocked){
+    openPay(kind);
+    return;
+  }
+  const cv=renderProductCanvas(kind,1,false);
+  const fname=P.file+'_'+(STATE.name||'고객')+(kind==='clover'?'_'+todayStr():'')+'.png';
+  cv.toBlob(async blob=>{
+    if(!blob){ toast('이미지를 만들지 못했습니다. 다시 시도해 주세요.'); return; }
+    const file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:P.name}); toast('이미지를 저장했습니다'); return; }catch(e){}
+    }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    toast('이미지를 저장했습니다 · '+fname);
+  },'image/png');
+}
+
+/* --- 카드 --- */
+function imgPreviewHTML(kind){
+  const P=productOf(kind), st=IMG_STATE[kind]||{};
+  const unlocked=!!st.unlocked;
+  const spec=IMG_SPEC[kind];
+  let tags='';
+  if(kind==='amulet'){
+    const s=STATE.saju, lack=lackingOH(s);
+    tags=`<div class="imgtags"><span>용신 · ${OH[lack]}(${OHH[lack]})</span><span>이름 각인</span><span>${spec[0]}×${spec[1]} PNG</span></div>`;
+  }else if(kind==='clover'){
+    tags=`<div class="imgtags"><span>오늘 ${todayStr()}</span><span>행운의 색 · 숫자</span><span>${spec[0]}×${spec[1]} PNG</span></div>`;
+  }else{
+    tags=`<div class="imgtags"><span>${STATE.saju?JJ_ANIMAL[STATE.saju.yearJi]:''}띠</span><span>2025~2027 삼재</span><span>${spec[0]}×${spec[1]} PNG</span></div>`;
+  }
+  return `${unlocked?`<div class="imgown">✓ 구매 완료${st.orderId?' · '+st.orderId:''}</div>`:''}
+    <div class="imgprod">
+      <div class="imgshot ${kind==='clover'?'r45':''} ${unlocked?'':'locked'}" id="shot-${kind}">
+        <img id="prev-${kind}" alt="${P.name} 미리보기">
+        ${unlocked?'':`<div class="imgwm"><b>미리보기</b></div><div class="imgcv">🔒 ${fmtWon(P.price)} 결제 후 원본 저장</div>`}
+      </div>
+      ${tags}
+      ${unlocked
+        ? `<button class="btn imgbtn save" data-imgsave="${kind}">원본 PNG 저장</button>`
+        : `<button class="btn imgbtn" data-imgpay="${kind}">${fmtWon(P.price)} 결제 후 원본 저장</button>`}
+      <p class="hint" style="margin-top:10px">${unlocked
+        ? '저장한 이미지는 휴대폰 배경화면으로 바로 쓸 수 있어요.'
+        : '미리보기는 흐리게 표시됩니다. 결제 후 원본 고화질 PNG를 저장할 수 있어요.'}</p>
+    </div>`;
+}
+function amuletCardHTML(){
+  if(!STATE) return '';
+  const P=IMG_PRODUCTS.amulet;
+  return `<div class="card" id="amuletCard">
+    <h3>사주 맞춤 액땜 부적</h3>
+    <p class="lead">${P.cardLead}</p>
+    ${imgPreviewHTML('amulet')}
+  </div>`;
+}
+function samjaeCardHTML(){
+  if(!STATE) return '';
+  const s=STATE.saju, P=IMG_PRODUCTS.samjae;
+  if(!samjaeOn()){
+    return `<div class="samjaeNone" id="samjaeCard">삼재 안내 · <b>${JJ_ANIMAL[s.yearJi]}띠</b>는 현재(2025~2027) 삼재에 해당하지 않는 띠입니다.</div>`;
+  }
+  return `<div class="card" id="samjaeCard">
+    <h3>삼재 액막이 특별 부적</h3>
+    <div class="samjaeAlert">⚠️ <b>삼재 해당 사주</b> · ${JJ_ANIMAL[s.yearJi]}띠(${JJH[s.yearJi]})는 2025~2027년 삼재 3년에 들어 있습니다. 새 일을 크게 벌이기보다 지키고 다지는 쪽이 좋은 3년이라, 액을 막는 특별 부적을 따로 준비했습니다.</div>
+    ${imgPreviewHTML('samjae')}
+  </div>`;
+}
+function cloverCardHTML(){
+  if(!STATE) return '';
+  const P=IMG_PRODUCTS.clover;
+  return `<div class="card" id="cloverCard">
+    <h3>행운의 네잎클로버 · ${P.price?fmtWon(P.price):''}</h3>
+    <p class="lead">${P.cardLead}</p>
+    ${imgPreviewHTML('clover')}
+  </div>`;
+}
+function refreshProductCards(){
+  const wrap=document.getElementById('imgCards');
+  if(wrap && STATE) wrap.innerHTML=amuletCardHTML()+samjaeCardHTML();
+  schedulePreviews();
+}
+
 /* ===================== 생년월일 선택 (년·월·일 한 번에) ===================== */
 const BIRTH_MIN=1900, BIRTH_MAX=2050;
 function birthDaysInMonth(y,m){ return new Date(y,m,0).getDate(); }
@@ -3234,6 +3975,10 @@ document.getElementById('tabbar').addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const t=e.target;
   if(!(t instanceof Element)) return;
+  const ip=t.closest('[data-imgpay]');
+  if(ip){ openPay(ip.dataset.imgpay); return; }
+  const isv=t.closest('[data-imgsave]');
+  if(isv){ saveProductImage(isv.dataset.imgsave); return; }
   const tsp=t.closest('[data-tspread]');
   if(tsp){
     const n=Number(tsp.dataset.tspread)||1;
@@ -3276,7 +4021,7 @@ document.getElementById('result').addEventListener('click',e=>{
   if(mchip){ focusMonth(Number(mchip.dataset.month)); return; }
   const mstep=e.target.closest('#moBody [data-mstep]');
   if(mstep){ focusMonth((MCUR||new Date().getMonth()+1)+Number(mstep.dataset.mstep)); return; }
-  if(e.target.closest('[data-pay]')){ openPay(); return; }
+  if(e.target.closest('[data-pay]')){ openPay('premium'); return; }
 });
 
 (function(){
@@ -3312,10 +4057,12 @@ document.getElementById('result').addEventListener('click',e=>{
 })();
 
 // 샘플 채우기 (검증용)
-window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES};
+window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES,
+  IMG_PRODUCTS,PREMIUM_PRODUCT,productOf,getIMG:()=>IMG_STATE,samjaeOn,renderProductCanvas,saveProductImage,refreshProductCards,paintPreviews};
 
 mbtiLoad();
 PREMIUM=loadPremium();
+IMG_STATE=loadImgStates();
 updateLocks();
 setTab('basic',{scroll:false});
 
