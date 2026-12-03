@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b09">
 <title>사주팔자 · 四柱八字</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='11' r='8' fill='%23fffaf1'/%3E%3Ccircle cx='11.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='28.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='20' cy='23' r='11' fill='%23f6ecdb'/%3E%3Ccircle cx='16.4' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Ccircle cx='23.6' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Cpath d='M18 27.4c1.1 1.4 2.9 1.4 4 0' stroke='%233a2b20' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,6 +14,7 @@
   --bg:#0d0b09; --panel:#16120e; --panel2:#1d1811; --line:#342b21; --line2:#4a3d2c;
   --gold:#c9a24a; --gold2:#e9cd8b; --text:#f0e7d7; --muted:#a3927f; --muted2:#7d6f60;
   --mok:#5fbb8b; --hwa:#e26a58; --to:#d9a94e; --geum:#c6cfd8; --su:#5f92da;
+  --yang:#cf5a3e; --yang2:#f0b48f; --cream:#f7ecd9;
   --radius:18px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -24,16 +26,44 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   background-image:
-    radial-gradient(1100px 600px at 50% -12%, rgba(201,162,74,.16), transparent 62%),
-    radial-gradient(700px 500px at 100% 100%, rgba(95,146,218,.07), transparent 60%);
+    radial-gradient(1100px 600px at 50% -12%, rgba(201,162,74,.18), transparent 62%),
+    radial-gradient(700px 500px at 100% 100%, rgba(95,146,218,.07), transparent 60%),
+    radial-gradient(620px 430px at 6% 6%, rgba(207,90,62,.11), transparent 66%),
+    radial-gradient(560px 380px at 96% 24%, rgba(233,205,139,.09), transparent 70%),
+    radial-gradient(720px 460px at 50% 108%, rgba(207,90,62,.07), transparent 68%);
   background-attachment:fixed;
   min-height:100vh;
 }
-.app{max-width:520px;margin:0 auto;padding:26px 16px 64px}
+/* 한지 결 — 아주 옅은 종이 섬유 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.55'/></svg>");
+  background-size:120px 120px;opacity:.055;mix-blend-mode:screen;
+}
+/* 구름문 — 금박 실선이 아주 은은하게 흐르는 결 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='none' stroke='%23e9cd8b' stroke-width='1.3' stroke-linecap='round' opacity='.55'><path d='M34 92c0-13 10-23 23-23 4-10 13-17 24-17 12 0 22 7 26 18 11 0 19 8 19 18s-8 18-19 18H57c-13 0-23-7-23-14z'/><path d='M212 236c0-11 8-20 20-20 4-8 11-14 20-14 10 0 18 6 22 15 9 0 16 7 16 15s-7 16-16 16h-45c-10 0-17-6-17-12z'/><path d='M58 262c0-7 5-12 12-12 3-5 7-9 13-9 6 0 11 4 13 9 5 0 9 4 9 10s-4 10-9 10H68c-6 0-10-4-10-8z'/><path d='M246 66c0-6 5-11 11-11 2-4 6-7 11-7 5 0 9 3 11 7 5 0 8 4 8 8s-3 9-8 9h-25c-5 0-8-3-8-6z'/></g></svg>");
+  background-size:340px 340px;opacity:.13;
+}
+.bgart{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgart svg{position:absolute;opacity:.035}
+.bgart .s1{width:340px;left:-90px;bottom:-70px}
+.bgart .s2{width:200px;right:-50px;top:90px;opacity:.03}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 16px 64px}
 .serif{font-family:"Noto Serif KR","Apple SD Gothic Neo",serif}
 
 /* header */
-.brand{text-align:center;margin:8px 0 26px}
+.brand{text-align:center;margin:8px 0 26px;position:relative}
+.mascot{display:block;width:104px;height:104px;margin:0 auto -4px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite;
+  background:radial-gradient(closest-side,rgba(233,205,139,.16),rgba(207,90,62,.10) 55%,transparent 74%);border-radius:50%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}
+.seasonbadge{display:inline-flex;align-items:center;gap:7px;margin:11px auto 0;padding:5px 14px 5px 8px;border-radius:999px;
+  border:1px solid rgba(233,205,139,.36);background:linear-gradient(180deg,rgba(207,90,62,.24),rgba(207,90,62,.10));
+  font-size:11.5px;color:#f6e2cd;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 16px -12px #000}
+.seasonbadge svg{width:21px;height:21px;flex:none}
+.seasonbadge b{color:var(--gold2);font-weight:600}
 .brand .han{font-family:"Noto Serif KR",serif;font-size:13px;letter-spacing:.55em;color:var(--gold);opacity:.85;margin-left:.55em}
 .brand h1{font-family:"Noto Serif KR",serif;font-size:28px;margin:10px 0 6px;letter-spacing:.06em;font-weight:700;color:#f6eedd}
 .brand p{margin:0;color:var(--muted);font-size:13px;letter-spacing:.02em}
@@ -71,6 +101,11 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .seg input{display:none}
 .seg input:checked + span{color:#1a1409}
 .seg label:has(input:checked){background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:600}
+.datepick{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:8px}
+.datepick select{padding:13px 28px 13px 12px;font-size:15px;background-position:right 10px center;text-align:center;text-align-last:center}
+.datepick select:invalid,.datepick select option[value=""]{color:var(--muted2)}
+.datepick select.ph{color:var(--muted2)}
+.datepick select option{color:var(--text);background:#100d0a}
 .two{display:flex;gap:10px}
 .two > .field{flex:1}
 .chk{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:-6px;margin-bottom:14px;cursor:pointer}
@@ -229,6 +264,24 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .yearseg button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:9px 0;border-radius:9px;cursor:pointer;white-space:nowrap}
 .yearseg button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:700}
 
+/* 월 바로 고르기 */
+.mnav{margin:2px 0 12px}
+.mgsel{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:7px}
+.mgsel button{border:1px solid var(--line2);background:#100d0a;color:var(--muted);font-family:inherit;font-size:11.5px;padding:8px 0;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums;transition:.14s}
+.mgsel button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:700;border-color:transparent}
+.mctl{display:flex;align-items:center;gap:8px}
+.mctl button{flex:1;border:1px solid var(--line2);background:#16120e;color:var(--muted);font-family:inherit;font-size:11.5px;padding:8px 0;border-radius:9px;cursor:pointer}
+.mctl button:active{background:#201a13}
+.mctl .mcur{flex:none;min-width:54px;text-align:center;font-family:"Noto Serif KR",serif;font-size:14px;color:var(--gold2)}
+.mcard.cur{outline:1px solid rgba(233,205,139,.55);box-shadow:0 0 0 3px rgba(201,162,74,.10)}
+.mtease .t.cur{border-color:rgba(233,205,139,.62);background:#1b1610}
+/* 정미년 양 배너 */
+.nysheep{display:flex;align-items:center;gap:10px;border:1px solid rgba(207,90,62,.32);
+  background:linear-gradient(100deg,rgba(207,90,62,.17),rgba(201,162,74,.06));border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.nysheep svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.nysheep .nys-t{font-size:12px;color:#f2ddc9;line-height:1.45}
+.nysheep .nys-t b{color:var(--gold2);font-weight:600}
+
 /* ===================== 결제 모달 ===================== */
 .modal{position:fixed;inset:0;z-index:100;display:none}
 .modal.on{display:block}
@@ -308,12 +361,49 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 </style>
 </head>
 <body>
+<div class="bgart" aria-hidden="true">
+  <svg class="s1" viewBox="0 0 120 120" fill="#e9cd8b"><circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/><circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/><circle cx="60" cy="40" r="16"/><circle cx="60" cy="66" r="22"/><ellipse cx="60" cy="62" rx="19" ry="18"/><rect x="45" y="88" width="8" height="15" rx="4"/><rect x="67" y="88" width="8" height="15" rx="4"/></svg>
+  <svg class="s2" viewBox="0 0 120 120" fill="#cf5a3e"><circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/><circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/><circle cx="60" cy="40" r="16"/><ellipse cx="60" cy="62" rx="19" ry="18"/></svg>
+</div>
 <div class="app">
 
   <div class="brand">
+    <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="mcWool" cx="42%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#fffdf6"/><stop offset=".62" stop-color="#f5ead6"/><stop offset="1" stop-color="#dcc7a4"/>
+        </radialGradient>
+        <linearGradient id="mcRib" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e37a5f"/><stop offset="1" stop-color="#b8452e"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="47" fill="none" stroke="#c9a24a" stroke-opacity=".28" stroke-width="1.1" stroke-dasharray="2 6"/>
+      <rect x="45" y="88" width="8" height="15" rx="4" fill="#40342a"/>
+      <rect x="67" y="88" width="8" height="15" rx="4" fill="#40342a"/>
+      <g fill="url(#mcWool)">
+        <circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/>
+        <circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/>
+        <circle cx="60" cy="40" r="16"/><circle cx="60" cy="66" r="22"/>
+      </g>
+      <ellipse cx="33" cy="60" rx="8" ry="5.5" fill="#e9d7ba" transform="rotate(-18 33 60)"/>
+      <ellipse cx="87" cy="60" rx="8" ry="5.5" fill="#e9d7ba" transform="rotate(18 87 60)"/>
+      <ellipse cx="60" cy="62" rx="19" ry="18" fill="#f6ecdb"/>
+      <ellipse cx="60" cy="57" rx="18" ry="13" fill="#fbf4e7"/>
+      <path d="M47 47c3-7 9-10 13-10s10 3 13 10c-4-3-8-4-13-4s-9 1-13 4z" fill="#fffdf6"/>
+      <ellipse cx="52" cy="62" rx="2.5" ry="3" fill="#3a2b20"/>
+      <ellipse cx="68" cy="62" rx="2.5" ry="3" fill="#3a2b20"/>
+      <circle cx="52.9" cy="60.9" r=".95" fill="#fff"/><circle cx="68.9" cy="60.9" r=".95" fill="#fff"/>
+      <ellipse cx="45" cy="69" rx="4" ry="2.6" fill="#e79b84" opacity=".5"/>
+      <ellipse cx="75" cy="69" rx="4" ry="2.6" fill="#e79b84" opacity=".5"/>
+      <path d="M57 69.5c1.6 2 4.4 2 6 0" stroke="#3a2b20" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M41 80c7 4 31 4 38 0l2 8c-9 4-33 4-42 0z" fill="url(#mcRib)"/>
+      <circle cx="60" cy="87" r="4.8" fill="#e9cd8b" stroke="#b99a4c" stroke-width=".8"/>
+      <circle cx="60" cy="87" r="1.5" fill="#b8452e" opacity=".45"/>
+    </svg>
     <div class="han serif">四柱八字</div>
     <h1>사주팔자</h1>
     <p>생년월일시로 읽는 나의 여덟 글자</p>
+    <div class="seasonbadge"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="11" r="8" fill="#fffaf1"/><circle cx="11.5" cy="17" r="6" fill="#fffaf1"/><circle cx="28.5" cy="17" r="6" fill="#fffaf1"/><circle cx="20" cy="23" r="11" fill="#f6ecdb"/><ellipse cx="13" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(-20 13 20)"/><ellipse cx="27" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(20 27 20)"/><circle cx="16.4" cy="23.5" r="1.5" fill="#3a2b20"/><circle cx="23.6" cy="23.5" r="1.5" fill="#3a2b20"/><path d="M18 27.4c1.1 1.4 2.9 1.4 4 0" stroke="#3a2b20" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span><b>2027 정미년</b> · 붉은 양의 해</span></div>
     <div class="rule"></div>
   </div>
 
@@ -333,8 +423,13 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     </div>
 
     <div class="field">
-      <label for="birth">생년월일</label>
-      <input type="date" id="birth" min="1900-01-01" max="2050-12-31">
+      <label>생년월일</label>
+      <div class="datepick" id="datePick">
+        <select id="birthY" aria-label="출생 연도"></select>
+        <select id="birthM" aria-label="출생 월"></select>
+        <select id="birthD" aria-label="출생 일"></select>
+      </div>
+      <input type="hidden" id="birth" value="">
     </div>
 
     <label class="chk" id="leapWrap"><input type="checkbox" id="leap"><span>윤달(閏月) 출생입니다</span></label>
@@ -531,7 +626,16 @@ function termTimes(y){
   return out;
 }
 const _tcache={};
-function TT(y){ return _tcache[y]||(_tcache[y]=termTimes(y)); }
+function TT(y){
+  if(_tcache[y]) return _tcache[y];
+  // 데이터는 1900~2050년분만 있다. 범위 밖은 가장 가까운 해의 절기 시각을 1년 단위로 옮겨 근사한다.
+  if(y<1900 || y>2050){
+    const base=y<1900?1900:2050;
+    const arr=TT(base).map(v=>v+(y-base)*365.2422*86400000);
+    return (_tcache[y]=arr);
+  }
+  return (_tcache[y]=termTimes(y));
+}
 
 function jdn(y,m,d){
   const a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3;
@@ -1393,6 +1497,8 @@ function newYearSections(s,info,y){
   return out;
 }
 
+const SHEEP_HEAD_SVG='<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="11" r="8" fill="#fffaf1"/><circle cx="11.5" cy="17" r="6" fill="#fffaf1"/><circle cx="28.5" cy="17" r="6" fill="#fffaf1"/><circle cx="20" cy="23" r="11" fill="#f6ecdb"/><ellipse cx="13" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(-20 13 20)"/><ellipse cx="27" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(20 27 20)"/><circle cx="16.4" cy="23.5" r="1.5" fill="#3a2b20"/><circle cx="23.6" cy="23.5" r="1.5" fill="#3a2b20"/><path d="M18 27.4c1.1 1.4 2.9 1.4 4 0" stroke="#3a2b20" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>';
+
 function renderNewYear(){
   const el=document.getElementById('nyBody'); if(!el||!STATE) return;
   const s=STATE.saju, info=yearInfo(s,YEAR,STATE.meta);
@@ -1400,6 +1506,7 @@ function renderNewYear(){
   const head=`<div class="card">
     <h3>${YEAR}년 신년운세</h3>
     ${yearSegHTML('ysegNY')}
+    ${YEAR===2027?`<div class="nysheep">${SHEEP_HEAD_SVG}<div class="nys-t"><b>2027 정미년(丁未)</b> · 붉은 양의 해<br>불기운이 안으로 익어 결실을 맺는 해, 조용하지만 단단하게 쌓아 올리는 한 해입니다.</div></div>`:''}
     <div class="todayTop" style="margin-bottom:2px">
       <div class="ring" style="--v:${secs[0].sc};width:92px;height:92px"><div class="in"><b>${secs[0].sc}</b><span>총운</span></div></div>
       <div class="tt">
@@ -1492,9 +1599,36 @@ function renderToday(){
 }
 
 /* ---- 월별운세 ---- */
+let MCUR=null;   // 월별운세에서 보고 있는 달(1~12)
+function monthNavHTML(){
+  const cur=MCUR||new Date().getMonth()+1;
+  const chips=Array.from({length:12},(_,i)=>`<button type="button" data-month="${i+1}" class="${cur===i+1?'on':''}">${i+1}월</button>`).join('');
+  return `<div class="mnav" id="mnav">
+    <div class="mgsel">${chips}</div>
+    <div class="mctl">
+      <button type="button" data-mstep="-1" aria-label="이전 달">◀ 이전 달</button>
+      <span class="mcur" id="mcur">${cur}월</span>
+      <button type="button" data-mstep="1" aria-label="다음 달">다음 달 ▶</button>
+    </div>
+  </div>`;
+}
+function focusMonth(m,scroll){
+  const n=Number(m);
+  if(!n||isNaN(n)) return;
+  MCUR=((n-1)%12+12)%12+1;   // 1~12로 돌려 붙임
+  document.querySelectorAll('#moBody [data-month]').forEach(b=>b.classList.toggle('on',Number(b.dataset.month)===MCUR));
+  const cur=document.getElementById('mcur'); if(cur) cur.textContent=MCUR+'월';
+  document.querySelectorAll('#moBody .mcard,#moBody .mtease .t').forEach(el=>el.classList.remove('cur'));
+  const t=document.getElementById('mo-'+MCUR)||document.getElementById('mot-'+MCUR);
+  if(t){
+    t.classList.add('cur');
+    if(scroll!==false) t.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
 function renderMonthly(){
   const el=document.getElementById('moBody'); if(!el||!STATE) return;
   const s=STATE.saju;
+  if(!MCUR) MCUR=new Date().getMonth()+1;
   const rows=[];
   for(let m=1;m<=12;m++){
     const mi=monthInfo(s,YEAR,m);
@@ -1505,14 +1639,16 @@ function renderMonthly(){
     <h3>${YEAR}년 월별 운세</h3>
     ${yearSegHTML('ysegMO')}
     <p class="lead">각 달 15일 기준 월건(月建)으로 그 달의 기운을 봅니다.</p>
+    ${monthNavHTML()}
     ${PREMIUM.unlocked?'':`<div class="mtease">
-      ${rows.map(r=>`<div class="t"><span>${r.m}월 <b>${CG[r.mi.gan]}${JJ[r.mi.ji]}</b></span><span>${r.sc}</span></div>`).join('')}
+      ${rows.map(r=>`<div class="t" id="mot-${r.m}" data-month="${r.m}"><span>${r.m}월 <b>${CG[r.mi.gan]}${JJ[r.mi.ji]}</b></span><span>${r.sc}</span></div>`).join('')}
     </div>`}
   </div>`;
 
   if(!PREMIUM.unlocked){
     el.innerHTML=head+lockPanel('월별운세 12개월',
       '1월부터 12월까지 달마다 들어오는 간지와 십성, 그 달에 해야 할 일과 피할 일을 12장으로 펼칩니다.', '');
+    focusMonth(MCUR,false);
     return;
   }
   el.innerHTML=head+`<div class="mgrid">
@@ -1522,7 +1658,7 @@ function renderMonthly(){
       if(mi.rel.length) p+=` ${relText(mi.rel)}`;
       if(s.strength==='신강') p+=' 이 달은 벌리기보다 굳히는 쪽이 남습니다.';
       else if(s.strength==='신약') p+=' 무리한 확장보다 나를 채우는 일정을 먼저 잡으세요.';
-      return `<div class="mcard">
+      return `<div class="mcard" id="mo-${r.m}" data-month="${r.m}">
         <div class="mhd">
           <span class="mn">${r.m}월</span>
           <span class="gz">${CGH[mi.gan]}${JJH[mi.ji]} · ${CG[mi.gan]}${JJ[mi.ji]}월</span>
@@ -1536,6 +1672,7 @@ function renderMonthly(){
     }).join('')}
   </div>
   <div class="note">월운은 그 달 15일의 월건을 기준으로 계산했습니다. 절입일(매달 4~8일) 전후로는 하루이틀 기운이 겹칠 수 있습니다.</div>`;
+  focusMonth(MCUR,false);
 }
 
 /* ---- 심층 사주 (프리미엄) ---- */
@@ -1994,9 +2131,49 @@ async function saveImage(){
   },'image/png');
 }
 
+/* ===================== 생년월일 선택 (년·월·일 한 번에) ===================== */
+const BIRTH_MIN=1900, BIRTH_MAX=2050;
+function birthDaysInMonth(y,m){ return new Date(y,m,0).getDate(); }
+function birthEls(){ return {Y:document.getElementById('birthY'),M:document.getElementById('birthM'),D:document.getElementById('birthD')}; }
+function fillBirthDays(){
+  const {Y,M,D}=birthEls(); if(!Y||!M||!D) return;
+  const y=Number(Y.value)||new Date().getFullYear();
+  const m=Number(M.value)||1;
+  const calEl=document.querySelector('input[name=cal]:checked');
+  const lunar=!!calEl && calEl.value==='lunar';
+  const last=lunar?30:birthDaysInMonth(y,m);
+  const keep=Math.min(Number(D.value)||0,last);
+  let h='<option value="">일</option>';
+  for(let d=1;d<=last;d++) h+=`<option value="${d}"${d===keep?' selected':''}>${d}일</option>`;
+  D.innerHTML=h;
+  if(keep) D.value=String(keep);
+}
+function syncBirth(){
+  const {Y,M,D}=birthEls(); if(!Y||!M||!D) return;
+  const ok=!!(Y.value&&M.value&&D.value);
+  document.getElementById('birth').value = ok?`${Y.value}-${pad(M.value)}-${pad(D.value)}`:'';
+  [Y,M,D].forEach(el=>el.classList.toggle('ph',!el.value));
+}
+function initBirth(){
+  const {Y,M,D}=birthEls(); if(!Y||!M||!D) return;
+  let h='<option value="">년도</option>';
+  for(let y=BIRTH_MAX;y>=BIRTH_MIN;y--) h+=`<option value="${y}">${y}년</option>`;
+  Y.innerHTML=h;
+  h='<option value="">월</option>';
+  for(let m=1;m<=12;m++) h+=`<option value="${m}">${m}월</option>`;
+  M.innerHTML=h;
+  fillBirthDays();
+  syncBirth();
+  [Y,M].forEach(el=>el.addEventListener('change',()=>{ fillBirthDays(); syncBirth(); }));
+  D.addEventListener('change',syncBirth);
+}
+initBirth();
+
 /* ===================== 이벤트 ===================== */
 document.querySelectorAll('input[name=cal]').forEach(el=>el.addEventListener('change',()=>{
   document.getElementById('leapWrap').classList.toggle('show', document.querySelector('input[name=cal]:checked').value==='lunar');
+  fillBirthDays();
+  syncBirth();
 }));
 document.getElementById('hour').addEventListener('change',e=>{
   document.getElementById('nightWrap').classList.toggle('show', e.target.value==='0');
@@ -2037,6 +2214,10 @@ document.getElementById('result').addEventListener('click',e=>{
   if(tb){ setTab(tb.dataset.tab); return; }
   const yb=e.target.closest('.yearseg button');
   if(yb){ YEAR=Number(yb.dataset.y); renderPanels(); return; }
+  const mchip=e.target.closest('#moBody .mgsel [data-month], #moBody .mtease [data-month]');
+  if(mchip){ focusMonth(Number(mchip.dataset.month)); return; }
+  const mstep=e.target.closest('#moBody [data-mstep]');
+  if(mstep){ focusMonth((MCUR||new Date().getMonth()+1)+Number(mstep.dataset.mstep)); return; }
   if(e.target.closest('[data-pay]')){ openPay(); return; }
 });
 
@@ -2073,7 +2254,15 @@ document.getElementById('result').addEventListener('click',e=>{
 })();
 
 // 샘플 채우기 (검증용)
-window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,getState:()=>STATE,getPremium:()=>PREMIUM};
+window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR};
+
+// 진단용: 화면에 나가지 않는 오류 수집기 (서버 전송 없음)
+window.__sajuDiag={errors:[]};
+window.addEventListener('error',e=>{
+  const t=e.target&&(e.target.src||e.target.href);
+  window.__sajuDiag.errors.push({type:t?'resource':'script',msg:(e.message||t||''),line:e.lineno||0});
+},true);
+window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push({type:'promise',msg:String((e.reason&&e.reason.message)||e.reason)}); });
 </script>
 </body>
 </html>
