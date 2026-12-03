@@ -4141,7 +4141,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push(
     try{
       if(document.visibilityState==='prerender') return true;
       var ua=navigator.userAgent||'';
-      if(/bot|crawler|spider|slurp|phantom|python-requests|curl\/|wget/i.test(ua)) return true;
+      if(/bot|crawler|spider|slurp|headless|phantom|python-requests|curl\/|wget/i.test(ua)) return true;
     }catch(e){}
     return false;
   }
