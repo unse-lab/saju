@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>counter selftest</title></head>
+<body style="font:14px/1.6 system-ui;padding:24px">
+<p>abacus /hit CORS 실동작 확인용 임시 페이지</p>
+<pre id="o">…</pre>
+<script>
+var log=[];
+function hit(p){
+  return fetch('https://abacus.jasoncameron.dev'+p,{cache:'no-store'})
+    .then(function(r){ return r.json().then(function(j){ log.push(p+' → '+r.status+' '+JSON.stringify(j)); return j; }); })
+    .catch(function(e){ log.push(p+' → ERROR '+e); });
+}
+document.getElementById('o').textContent='';
+hit('/hit/unse-lab.github.io.saju.selftest/total')
+ .then(function(){ return hit('/hit/unse-lab.github.io.saju.selftest/day-2026-12-03'); })
+ .then(function(){ return hit('/get/unse-lab.github.io.saju.selftest/total'); })
+ .then(function(){ document.getElementById('o').textContent=log.join('\n'); });
+</script>
+</body></html>
