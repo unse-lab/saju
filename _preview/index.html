@@ -513,9 +513,9 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .astatPanel input[type=date]{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:9px;border:1px solid var(--line2);
   background:#100d0a;color:var(--text);font-family:inherit;font-size:12.5px;line-height:1.25;margin:0;text-align:center}
 .astatPanel input[type=date]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,74,.12)}
-.astatPickRes{display:flex;align-items:baseline;gap:4px;margin:7px 0 0;font-size:10.3px;color:var(--muted);line-height:1.2}
+.astatPickRes{display:flex;align-items:baseline;gap:3px;margin:7px 0 0;font-size:10.3px;color:var(--muted);line-height:1.2}
 .astatPickRes b{font-size:15px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.astatPickRes .astatPickD{margin-left:auto;color:var(--muted2);font-variant-numeric:tabular-nums}
+.astatPickRes .astatPickD{margin-right:auto;color:var(--muted2);font-variant-numeric:tabular-nums}
 .astatLb{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 4px;padding-top:8px;
   border-top:1px dashed var(--line);font-size:9.8px;color:var(--muted);letter-spacing:.02em}
 .astatLb span:last-child{color:var(--muted2);letter-spacing:0}
@@ -4203,7 +4203,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push(
       '<button type="button" class="astatMore" aria-expanded="false" aria-controls="astatPanel"><span>날짜별 조회</span><span class="astatCaret">▼</span></button>'+
       '<div class="astatPanel" id="astatPanel" hidden>'+
         '<input type="date" class="astatDate" aria-label="조회할 날짜" max="'+kstDay()+'">'+
-        '<div class="astatPickRes"><b class="astatPickN">·</b><span>명</span><span class="astatPickD"></span></div>'+
+        '<div class="astatPickRes"><span class="astatPickD"></span><b class="astatPickN">·</b><span>명</span></div>'+
         '<div class="astatLb"><span>최근 7일</span><span>오늘 포함</span></div>'+
         '<div class="astatWeek"></div>'+
       '</div>'+
