@@ -706,6 +706,8 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 <div class="toast" id="toast"></div>
 
 <script>
+/* 최초 접속 쿼리 보존 — setTab이 해시로 replaceState를 하면서 ?admin= 값을 지워 버리므로 먼저 붙잡아 둡니다 */
+var INITIAL_SEARCH=(function(){ try{ return location.search||''; }catch(e){ return ''; } })();
 /* ================================================================
    1) BANK_CONFIG — 계좌이체 / 송금 설정
    ----------------------------------------------------------------
@@ -4208,7 +4210,11 @@ window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push(
   }
 
   var asked='';
-  try{ asked=new URLSearchParams(location.search).get('admin')||''; }catch(e){ asked=''; }
+  try{ asked=new URLSearchParams(INITIAL_SEARCH||location.search).get('admin')||''; }catch(e){ asked=''; }
+  try{
+    if(asked) sessionStorage.setItem('saju_admin_view',asked);   // 새로고침·탭 이동 후에도 같은 탭에서는 유지
+    else asked=sessionStorage.getItem('saju_admin_view')||'';
+  }catch(e){}
 
   if(asked){
     sha256(asked).then(function(h){
