@@ -43,13 +43,9 @@ body::before{
 /* 구름문 — 금박 실선이 아주 은은하게 흐르는 결 */
 body::after{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='none' stroke='%23e9cd8b' stroke-width='1.3' stroke-linecap='round' opacity='.55'><path d='M34 92c0-13 10-23 23-23 4-10 13-17 24-17 12 0 22 7 26 18 11 0 19 8 19 18s-8 18-19 18H57c-13 0-23-7-23-14z'/><path d='M212 236c0-11 8-20 20-20 4-8 11-14 20-14 10 0 18 6 22 15 9 0 16 7 16 15s-7 16-16 16h-45c-10 0-17-6-17-12z'/><path d='M58 262c0-7 5-12 12-12 3-5 7-9 13-9 6 0 11 4 13 9 5 0 9 4 9 10s-4 10-9 10H68c-6 0-10-4-10-8z'/><path d='M246 66c0-6 5-11 11-11 2-4 6-7 11-7 5 0 9 3 11 7 5 0 8 4 8 8s-3 9-8 9h-25c-5 0-8-3-8-6z'/></g></svg>");
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='none' stroke='%23e9cd8b' stroke-width='1.3' stroke-linecap='round' opacity='.55'><path d='M34 92c0-13 10-23 23-23 4-10 13-17 24-17 12 0 22 7 26 18 11 0 19 8 19 18s-8 18-19 18H57c-13 0-23-7-23-14z'/><path d='M212 236c0-11 8-20 20-20 4-8 11-14 20-14 10 0 18 6 22 15 9 0 16 7 16 15s-7 16-16 16h-45c-10 0-17-6-17-12z'/><path d='M58 262c0-7 5-12 12-12 3-5 7-9 13-9 6 0 11 4 13 9 5 0 9 4 9 10s-4 10-9 10H68c-6 0-10-4-10-8z'/><path d='M246 66c0-6 5-11 11-11 2-4 6-7 11-7 5 0 9 3 11 7 5 0 8 4 8 8s-3 9-8 9h-25c-5 0-8-3-8-6z'/></g><g fill='%23e9cd8b' opacity='.5'><circle cx='116' cy='168' r='7'/><circle cx='127' cy='164' r='6.5'/><circle cx='138' cy='168' r='7'/><circle cx='127' cy='175' r='9'/><ellipse cx='116' cy='176' rx='2.2' ry='1.4'/><ellipse cx='138' cy='176' rx='2.2' ry='1.4'/><rect x='120' y='181' width='3' height='7' rx='1.5'/><rect x='132' y='181' width='3' height='7' rx='1.5'/></g></svg>");
   background-size:340px 340px;opacity:.13;
 }
-.bgart{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgart svg{position:absolute;opacity:.035}
-.bgart .s1{width:340px;left:-90px;bottom:-70px}
-.bgart .s2{width:200px;right:-50px;top:90px;opacity:.03}
 .app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 16px 64px}
 .serif{font-family:"Noto Serif KR","Apple SD Gothic Neo",serif}
 
@@ -247,7 +243,8 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
 /* ===================== 월별 ===================== */
 .mgrid{display:grid;gap:9px}
-.mcard{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#191410,#120f0b);padding:12px 14px}
+.mcard{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#191410,#120f0b);padding:12px 14px;scroll-margin-top:78px}
+.mnav{scroll-margin-top:78px}
 .mhd{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .mhd .mn{font-family:"Noto Serif KR",serif;font-size:15px;color:#f6eedd;min-width:36px}
 .mhd .gz{font-family:"Noto Serif KR",serif;font-size:12.5px;color:var(--gold2)}
@@ -361,10 +358,6 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 </style>
 </head>
 <body>
-<div class="bgart" aria-hidden="true">
-  <svg class="s1" viewBox="0 0 120 120" fill="#e9cd8b"><circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/><circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/><circle cx="60" cy="40" r="16"/><circle cx="60" cy="66" r="22"/><ellipse cx="60" cy="62" rx="19" ry="18"/><rect x="45" y="88" width="8" height="15" rx="4"/><rect x="67" y="88" width="8" height="15" rx="4"/></svg>
-  <svg class="s2" viewBox="0 0 120 120" fill="#cf5a3e"><circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/><circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/><circle cx="60" cy="40" r="16"/><ellipse cx="60" cy="62" rx="19" ry="18"/></svg>
-</div>
 <div class="app">
 
   <div class="brand">
@@ -1116,7 +1109,7 @@ function ilganCard(saju){
   const il=ILGAN[saju.dayGan];
   return `<div class="card">
     <h3>일간 · 나의 본바탕</h3>
-    <div class="big serif">${CGH[saju.dayGan]}${OHH[saju.meOH]}<span class="sub2">${CG[saju.dayGan]}${OH[saju.meOH]} · ${il.t}</span></div>
+    <div class="big serif">${CGH[saju.dayGan]}${OHH[saju.meOH]} <span class="sub2">${CG[saju.dayGan]}${OH[saju.meOH]} · ${il.t}</span></div>
     <div class="kv" style="margin-top:6px">${il.kw.map(k=>`<span class="tag">${k}</span>`).join('')}</div>
     <p class="txt">${il.d}</p>
     <p class="txt">${il.w}</p>
@@ -1134,8 +1127,8 @@ function ohengCard(saju,ohPct){
         <div class="pct">${ohPct[i]}%</div></div>`).join('')}
     </div>
     <p class="txt">${OH_READ(saju,ohPct,lack)}</p>
-    <p class="txt"><b style="color:var(--gold2)">${saju.strength}</b>한 사주입니다. ${STRENGTH_READ[saju.strength]}</p>
-    <p class="txt"><b style="color:var(--gold2)">보완하면 좋은 기운</b> · ${OH_TIP[lack].n} — ${OH_TIP[lack].color} 계열, ${OH_TIP[lack].dir} 방향, ${OH_TIP[lack].item}. 생활에서는 ${OH_TIP[lack].life}, 음식은 ${OH_TIP[lack].food}을 곁들이면 좋습니다.</p>
+    <p class="txt"><b style="color:var(--gold2)">${saju.strength==='중화'?'중화에 가까운':saju.strength+'한'} 사주입니다.</b> ${STRENGTH_READ[saju.strength]}</p>
+    <p class="txt"><b style="color:var(--gold2)">보완하면 좋은 기운</b> · ${OH_TIP[lack].n} — ${OH_TIP[lack].color} 계열, ${OH_TIP[lack].dir} 방향, ${OH_TIP[lack].item}. 생활에서는 ${OH_TIP[lack].life} 같은 습관이, 음식은 ${OH_TIP[lack].food} 쪽이 좋습니다.</p>
   </div>`;
 }
 function daeunCard(saju,meta){
@@ -1530,7 +1523,7 @@ function renderNewYear(){
   el.innerHTML=head+`<div class="card">
     <h3>${YEAR}년 운세 · 6개 항목</h3>
     ${secs.map(x=>fblock(x.t,x.sc,x.txt)).join('')}
-    <div class="note">세운은 ${YEAR}년 입춘 이후 기준 간지로 계산했고, 각 항목은 원국의 ${s.strength} 여부와 세운 천간·지지의 십성, 합·충·형·해 관계를 함께 반영해 산출했습니다.</div>
+    <div class="note">세운은 ${YEAR}년 입춘 이후 기준 간지로 계산했고, 각 항목은 원국의 강약과 세운 천간·지지의 십성, 합·충·형·해 관계를 함께 반영해 산출했습니다.</div>
   </div>`;
 }
 
@@ -1563,7 +1556,7 @@ function renderToday(){
 
   let th;
   if(yoh===lack) th=`오늘은 부족했던 ${OH[yoh]}(${OHH[yoh]}) 기운이 들어오는 날이라 몸이 가볍고 회복이 빠릅니다. 미뤄 둔 운동을 시작하기 좋습니다.`;
-  else th=`오늘은 ${OH[yoh]}(${OHH[yoh]}) 기운이 강한 날이라 ${OH_ORGAN[yoh].organ} 쪽이 피로를 먼저 느낍니다. ${OH_ORGAN[yoh].care}을 조심하고 물을 자주 드세요.`;
+  else th=`오늘은 ${OH[yoh]}(${OHH[yoh]}) 기운이 강한 날이라 ${OH_ORGAN[yoh].organ} 쪽이 피로를 먼저 느낍니다. ${OH_ORGAN[yoh].care} 같은 증상을 조심하고 물을 자주 드세요.`;
   if(sc.health<65) th+=' 컨디션 점수가 낮은 날이니 늦은 약속은 하나만 남기세요.';
 
   el.innerHTML=`
@@ -1613,9 +1606,10 @@ function monthNavHTML(){
   </div>`;
 }
 function focusMonth(m,scroll){
-  const n=Number(m);
-  if(!n||isNaN(n)) return;
-  MCUR=((n-1)%12+12)%12+1;   // 1~12로 돌려 붙임
+  const raw=Number(m);
+  if(!isFinite(raw)) return;
+  const n=Math.round(raw);
+  MCUR=((n-1)%12+12)%12+1;   // 1~12로 돌려 붙임 (0→12, 13→1)
   document.querySelectorAll('#moBody [data-month]').forEach(b=>b.classList.toggle('on',Number(b.dataset.month)===MCUR));
   const cur=document.getElementById('mcur'); if(cur) cur.textContent=MCUR+'월';
   document.querySelectorAll('#moBody .mcard,#moBody .mtease .t').forEach(el=>el.classList.remove('cur'));
@@ -1655,7 +1649,7 @@ function renderMonthly(){
     ${rows.map(r=>{
       const mi=r.mi, info=SS_MONTH[mi.ss];
       let p=info.t;
-      if(mi.rel.length) p+=` ${relText(mi.rel)}`;
+      if(mi.rel.length) p+=` ${relText(mi.rel)}.`;
       if(s.strength==='신강') p+=' 이 달은 벌리기보다 굳히는 쪽이 남습니다.';
       else if(s.strength==='신약') p+=' 무리한 확장보다 나를 채우는 일정을 먼저 잡으세요.';
       return `<div class="mcard" id="mo-${r.m}" data-month="${r.m}">
@@ -1712,7 +1706,7 @@ function renderDeep(){
     <div class="fortune">
       <div class="ft"><span class="t">1. 성격의 결</span><span class="s">${CGH[s.dayGan]}${JJH[s.dayJi]}日</span></div>
       <p>${CG[s.dayGan]}(${CGH[s.dayGan]}) 일간에 ${JJ[s.dayJi]}(${JJH[s.dayJi]}) 일지가 앉았습니다. ${il.d}</p>
-      <p style="margin-top:6px">${ILJI_READ[s.dayJi]} ${s.strength}한 사주로, ${STRENGTH_READ[s.strength]}</p>
+      <p style="margin-top:6px">${ILJI_READ[s.dayJi]} ${s.strength==='중화'?'중화에 가까운':s.strength+'한'} 사주로, ${STRENGTH_READ[s.strength]}</p>
       <p style="margin-top:6px">십성에서는 ${top1}과 ${top2}이 두드러집니다. ${SS_INFO[top1]}이 앞에 서고 ${SS_INFO[top2]}이 뒤를 받치는 사람이라, 이 두 기운을 살리는 방향으로 일과 관계를 잡으면 훨씬 편하게 흘러갑니다.</p>
     </div>
     <div class="fortune">
@@ -1721,15 +1715,15 @@ function renderDeep(){
     </div>
     <div class="fortune">
       <div class="ft"><span class="t">3. 일의 방향</span><span class="s">관성 ${s.grp.gwanseong} · 식상 ${s.grp.siksang}</span></div>
-      <p>${il.j} 쪽이 본래 맞는 길입니다. ${FORT_WORK(s)}${s.grp.gwanseong>=2?' 특히 조직 안에서 자리를 잡고 인정받는 힘이 있으니, 규모 있는 곳에서 맡은 바를 확실히 해내는 방식이 잘 맞습니다.':' 전문성을 이름으로 걸 수 있는 자리에서 성취가 큽니다.'}</p>
+      <p>${il.j} 쪽이 본래 맞는 길입니다. ${FORT_WORK(s)}${s.grp.gwanseong>=2?'':' 전문성을 이름으로 걸 수 있는 자리에서 성취가 큽니다.'}</p>
     </div>
     <div class="fortune">
       <div class="ft"><span class="t">4. 인연과 가정</span><span class="s">${spouseName} ${s.grp[GRP_KEY[spouse]]}</span></div>
-      <p>${FORT_LOVE(s,meta.gender)} 일지 ${JJ[s.dayJi]}는 배우자 자리로, ${ILJI_READ[s.dayJi].split('—')[1]?ILJI_READ[s.dayJi].split('—')[1].trim():''} 그래서 가까운 사람에게는 표현을 아끼지 않는 편이 관계를 오래 가게 합니다.</p>
+      <p>${FORT_LOVE(s,meta.gender)} 일지 ${JJ[s.dayJi]}(${JJH[s.dayJi]})는 배우자 자리입니다. 그 자리에 앉은 기운이 가정의 분위기를 만드니, 가까운 사람에게는 표현을 아끼지 않는 편이 관계를 오래 가게 합니다.</p>
     </div>
     <div class="fortune">
       <div class="ft"><span class="t">5. 몸과 마음</span><span class="s">${OH[strong]} 과다 · ${OH[lack]} 부족</span></div>
-      <p>${OH[strong]}(${OHH[strong]}) 기운이 가장 강해 ${OH_ORGAN[strong].organ} 쪽에 부담이 몰리기 쉽고, ${OH[lack]}(${OHH[lack]}) 기운이 가장 약해 ${OH_ORGAN[lack].organ} 쪽이 먼저 지칩니다. ${OH_TIP[lack].life}을 생활에 넣고, ${OH_TIP[lack].food}을 자주 곁들이면 균형이 잡힙니다.</p>
+      <p>${OH[strong]}(${OHH[strong]}) 기운이 가장 강해 ${OH_ORGAN[strong].organ} 쪽에 부담이 몰리기 쉽고, ${OH[lack]}(${OHH[lack]}) 기운이 가장 약해 ${OH_ORGAN[lack].organ} 쪽이 먼저 지칩니다. 생활에서는 ${OH_TIP[lack].life} 같은 습관을 넣고, 음식은 ${OH_TIP[lack].food} 쪽을 자주 곁들이면 균형이 잡힙니다.</p>
     </div>
     <div class="fortune">
       <div class="ft"><span class="t">6. 대운의 흐름</span><span class="s">지금 ${nowAge}세</span></div>
@@ -1952,7 +1946,7 @@ function OH_READ(s,pct,lacking){
   const order=[...cnt.map((c,i)=>({c,i}))].sort((a,b)=>b.c-a.c);
   const most=order[0].i, sec=order[1].i;
   let t=`${OH[most]}(${OHH[most]}) 기운이 ${pct[most]}%로 가장 강하고, ${OH[sec]}(${OHH[sec]}) 기운이 뒤를 받칩니다. `;
-  if(pct[most]>=45) t+=`한쪽으로 크게 치우친 편이라 그 기운이 장점으로도, 부담으로도 작용합니다. `;
+  if(pct[most]>=52) t+=`한쪽으로 크게 치우친 편이라 그 기운이 장점으로도, 부담으로도 작용합니다. `;
   else if(pct[most]<=28) t+=`오행이 비교적 고르게 퍼져 있어 상황에 따라 유연하게 힘을 쓸 수 있습니다. `;
   else t+=`중심 기운이 뚜렷하면서도 나머지가 받쳐 주는 안정된 구성입니다. `;
   const zero=cnt.map((c,i)=>c===0?OH[i]:null).filter(Boolean);
@@ -2114,7 +2108,7 @@ async function saveImage(){
   ctx.fillStyle='#e9cd8b'; ctx.font='600 26px "Noto Serif KR",serif';
   ctx.fillText(CGH[saju.dayGan]+OHH[saju.meOH]+' · '+ILGAN[saju.dayGan].t,W/2,by+OH.length*36+64);
   ctx.fillStyle='#a3927f'; ctx.font='16px "Noto Sans KR",sans-serif';
-  ctx.fillText(saju.strength+'한 사주 · '+ILGAN[saju.dayGan].kw.join(' · '),W/2,by+OH.length*36+100);
+  ctx.fillText((saju.strength==='중화'?'중화 사주':saju.strength+'한 사주')+' · '+ILGAN[saju.dayGan].kw.join(' · '),W/2,by+OH.length*36+100);
   ctx.fillStyle='#5c5148'; ctx.font='14px "Noto Sans KR",sans-serif';
   ctx.fillText('사주팔자 · 四柱八字',W/2,H-46);
 
@@ -2179,7 +2173,7 @@ document.getElementById('hour').addEventListener('change',e=>{
   document.getElementById('nightWrap').classList.toggle('show', e.target.value==='0');
 });
 document.getElementById('go').onclick=()=>{
-  const name=(document.getElementById('name').value||'').trim()||'손님';
+  const name=(document.getElementById('name').value||'').trim()||'고객';
   const dv=document.getElementById('birth').value;
   if(!dv){ alert('생년월일을 입력해 주세요.'); return; }
   const [Y,M,D]=dv.split('-').map(Number);
