@@ -1431,7 +1431,7 @@ function setTab(name,opt){
   if(foot) foot.style.display=isSaju?'':'none';
   const tb=document.getElementById('tabbar');
   if(tb && opt.scroll!==false) tb.scrollIntoView({behavior:'smooth',block:'start'});
-  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  try{ history.replaceState(null,'',location.pathname+(INITIAL_SEARCH||'')+'#'+name); }catch(e){}
 }
 
 /* ---- 신년운세 ---- */
@@ -4211,10 +4211,6 @@ window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push(
 
   var asked='';
   try{ asked=new URLSearchParams(INITIAL_SEARCH||location.search).get('admin')||''; }catch(e){ asked=''; }
-  try{
-    if(asked) sessionStorage.setItem('saju_admin_view',asked);   // 새로고침·탭 이동 후에도 같은 탭에서는 유지
-    else asked=sessionStorage.getItem('saju_admin_view')||'';
-  }catch(e){}
 
   if(asked){
     sha256(asked).then(function(h){
