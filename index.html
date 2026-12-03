@@ -196,16 +196,19 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ===================== 탭 ===================== */
-.tabbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:rgba(13,11,9,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 0 14px}
-.tabbar button{position:relative;border:none;background:transparent;color:var(--muted);font-family:inherit;
-  font-size:12.5px;font-weight:500;padding:11px 2px;border-radius:10px;cursor:pointer;letter-spacing:-.02em;transition:.16s;white-space:nowrap}
-.tabbar button .lk{font-size:9px;margin-left:2px;opacity:.8;vertical-align:1px}
+.tabbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  background:rgba(13,11,9,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 0 14px;
+  box-shadow:0 10px 26px -20px #000}
+.tabbar button{position:relative;flex:1 1 calc(25% - 4px);min-width:0;border:none;background:transparent;color:var(--muted);font-family:inherit;
+  font-size:12px;font-weight:500;padding:9px 1px 10px;border-radius:10px;cursor:pointer;letter-spacing:-.03em;transition:.16s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabbar button .lk{font-size:9px;margin-left:1px;opacity:.8;vertical-align:1px}
 .tabbar button.on{background:linear-gradient(180deg,#2a2114,#1d1710);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
-.tabbar button.on::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;border-radius:2px;background:var(--gold);transform:translateX(-50%)}
+.tabbar button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:12px;height:2px;border-radius:2px;background:var(--gold);transform:translateX(-50%)}
 .panel{display:none}
 .panel.on{display:block;animation:fade .35s ease}
+.panel > .note{margin-top:18px}
+#result,#gyResult,#tread,#formCard,.panel{scroll-margin-top:102px}
 
 /* ===================== 프리미엄 잠금 ===================== */
 .lock{border:1px dashed var(--line2);border-radius:var(--radius);padding:22px 18px;text-align:center;
@@ -349,6 +352,110 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .receipt .r:last-child{margin:0}
 .receipt .r b{color:#e9dcc4;font-weight:500;text-align:right}
 
+/* ===================== 궁합 ===================== */
+.gypair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:14px}
+.gyp{border:1px solid var(--line);border-radius:12px;background:#100d0a;padding:10px 8px;text-align:center;min-width:0}
+.gyp .gyb{display:block;font-size:12.5px;color:var(--gold2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gyp .gzg{font-family:"Noto Serif KR",serif;font-size:14px;color:#f0e7d7;margin:3px 0 2px;letter-spacing:.06em}
+.gyp .gzs{font-size:10.5px;color:var(--muted2);line-height:1.4}
+.gyheart{font-size:15px;color:var(--rose,#cf5a3e);opacity:.85;padding:0 1px}
+.gygrade{font-family:"Noto Serif KR",serif;font-size:16px;color:var(--gold2);margin:3px 0 4px}
+.gyperson{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#171310,#100d0a);padding:14px 13px 4px;margin-bottom:12px}
+.gyhd{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.gybadge{font-size:10.5px;font-weight:700;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;border-radius:999px;padding:3px 10px;letter-spacing:.02em}
+.gybadge.b2{background:linear-gradient(180deg,#f0b48f,#cf5a3e);color:#2a1208}
+.gyhd b{font-family:"Noto Serif KR",serif;font-size:14.5px;color:#f6eedd;font-weight:600}
+.gyhd .s{font-size:11px;color:var(--muted2);margin-left:auto}
+.gyremember{font-size:11.5px;color:var(--gold2);background:rgba(201,162,74,.08);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;margin:-4px 0 12px;line-height:1.55}
+.gyremember b{color:#f2dfae}
+.gykw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.gymini{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.gymini .m{border:1px solid var(--line);border-radius:9px;background:#0f0c09;padding:7px 2px;text-align:center}
+.gymini .m .k{font-size:9.5px;color:var(--muted2)}
+.gymini .m .v{font-family:"Noto Serif KR",serif;font-size:12.5px;margin-top:2px}
+.gymini .m .p{font-size:9.5px;color:var(--muted);margin-top:1px}
+
+/* ===================== 타로 ===================== */
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 13px}
+.tchip{border:1px solid var(--line2);background:#100d0a;color:var(--muted);font-family:inherit;font-size:12.2px;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+.tchip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:700;border-color:transparent}
+.tseg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#100d0a;border:1px solid var(--line2);border-radius:12px;padding:4px;margin-bottom:4px}
+.tseg2 button{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;padding:10px 0;border-radius:9px;cursor:pointer}
+.tseg2 button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:700}
+.tstage{display:grid;gap:9px;margin:16px 0 4px;grid-template-columns:1fr;max-width:190px;margin-left:auto;margin-right:auto}
+.tstage.three{grid-template-columns:repeat(3,1fr);max-width:none}
+.tslot{position:relative;min-width:0}
+.tpos{font-size:10.5px;color:var(--muted2);text-align:center;margin-bottom:5px;letter-spacing:.06em;white-space:nowrap}
+.tcard{position:relative;width:100%;aspect-ratio:2/3.15;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.25,.8,.25,1)}
+.tcard.flip .tcard-in{transform:rotateY(180deg)}
+.tface{position:absolute;inset:0;border-radius:11px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line2);box-shadow:0 10px 20px -14px #000}
+.tback{background:linear-gradient(155deg,#2a2015,#120e0a 52%,#2d2116);display:flex;align-items:center;justify-content:center}
+.tback::after{content:"";position:absolute;inset:5px;border:1px solid rgba(233,205,139,.28);border-radius:8px;pointer-events:none}
+.tback svg{width:74%;height:auto;opacity:.92}
+.tfront{transform:rotateY(180deg);background:linear-gradient(180deg,#fbf3e2,#ecdcbd);color:#3a2b20;display:flex;flex-direction:column;align-items:center;padding:7% 5% 6%}
+.tnum{font-size:8px;letter-spacing:.18em;opacity:.55;font-variant-numeric:tabular-nums}
+.tart{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;padding:1px 0}
+.tart svg{width:100%;height:100%;max-height:100%;display:block}
+.tfront.rev .tart svg{transform:rotate(180deg)}
+.tname{font-family:"Noto Serif KR",serif;font-size:10px;text-align:center;line-height:1.25;margin-top:2px;font-weight:600;letter-spacing:-.02em}
+.tstage.three .tname{font-size:9px}
+.trevbadge{position:absolute;right:4px;top:4px;font-size:7.5px;background:rgba(58,43,32,.86);color:#f7ecd9;border-radius:999px;padding:1.5px 5px;letter-spacing:.02em}
+.tempty{border:1px dashed var(--line2);border-radius:11px;aspect-ratio:2/3.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted2);font-size:11px;background:rgba(255,255,255,.014);text-align:center;line-height:1.45;padding:8px;cursor:pointer;transition:.15s}
+.tempty:hover{border-color:var(--gold);color:var(--muted)}
+.tempty .tp{font-size:20px;line-height:1;opacity:.55}
+.tactions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.tactions .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.thint{font-size:11.5px;color:var(--muted2);text-align:center;margin-top:10px;line-height:1.6}
+.treading{margin-top:16px}
+.treadcard{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#191410,#120f0b);padding:14px;margin-bottom:10px}
+.treadhd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.treadhd .p{font-size:11px;color:var(--gold);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+.treadhd .n{font-family:"Noto Serif KR",serif;font-size:15px;color:#f6eedd}
+.treadhd .o{font-size:11.5px;color:var(--muted);margin-left:auto}
+.treadcard p{margin:0;font-size:13.4px;color:#ded3c1;line-height:1.75}
+.treadcard p + p{margin-top:8px}
+.treadcard .talk{margin-top:10px;font-family:"Noto Serif KR",serif;font-size:12.8px;color:var(--gold2);border-left:2px solid var(--gold);padding-left:11px;line-height:1.65}
+
+/* ===================== MBTI ===================== */
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted2);margin-bottom:7px;letter-spacing:.03em}
+.qmeta b{color:var(--gold2);font-variant-numeric:tabular-nums}
+.prog{height:7px;border-radius:6px;background:#0e0b08;border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#a9873c,var(--gold2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.qwrap{margin-top:18px}
+.qtext{font-family:"Noto Serif KR",serif;font-size:17px;line-height:1.6;color:#f6eedd;margin:0 0 6px;min-height:82px;word-break:keep-all}
+.qsub{font-size:11.5px;color:var(--muted2);margin:0 0 16px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;border:1px solid var(--line2);background:#100d0a;color:var(--text);font-family:inherit;font-size:13.5px;padding:12px 14px;border-radius:12px;text-align:left;cursor:pointer;transition:.14s}
+.opt:active{transform:scale(.99)}
+.opt .dt{width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);flex:none;position:relative}
+.opt.on{border-color:var(--gold);background:rgba(201,162,74,.12);color:#f7efdf}
+.opt.on .dt{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 3px #171310}
+.opt.sel{background:linear-gradient(180deg,#2a2114,#1d1710);border-color:var(--gold);color:var(--gold2)}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:14px}
+.qfoot .btn{flex:1;padding:12px;font-size:13px}
+.mtype{font-family:"Noto Serif KR",serif;font-size:46px;letter-spacing:.1em;color:var(--gold2);text-align:center;line-height:1.05;margin:6px 0 4px}
+.mtype.lead{letter-spacing:.06em}
+.mnick{text-align:center;font-size:13px;color:var(--muted);margin-bottom:2px}
+.axisbar{margin-top:14px}
+.axisbar .row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.axisbar .side{width:82px;font-size:11px;color:var(--muted);flex:none;letter-spacing:-.02em;line-height:1.3}
+.axisbar .side b{color:var(--gold2);font-weight:600}
+.axisbar .side.r{text-align:right}
+.axisbar .tr{flex:1;height:10px;border-radius:6px;background:#0e0b08;border:1px solid var(--line);overflow:hidden;display:flex}
+.axisbar .fl{height:100%;display:block}
+.axisbar .pc{width:34px;font-size:11.5px;color:var(--gold2);font-variant-numeric:tabular-nums;flex:none}
+.axisbar .pc.r{text-align:right}
+.msect{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.msect:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.msect .h{font-family:"Noto Serif KR",serif;font-size:13.5px;color:var(--gold2);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.msect p{margin:0;font-size:13.2px;color:#ded3c1;line-height:1.72}
+.mfit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mfit .b{border:1px solid var(--line);border-radius:11px;background:#100d0a;padding:10px 11px}
+.mfit .b .k{font-size:10.5px;color:var(--muted2);margin-bottom:3px}
+.mfit .b .v{font-size:12.8px;color:#e9dcc4;line-height:1.5}
+.mfit .b .v b{color:var(--gold2);font-weight:600}
+
 @media print{
   body{background:#fff;color:#000}
   #formCard,.actions,.hint,.brand p{display:none}
@@ -398,6 +505,16 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     <p>생년월일시로 읽는 나의 여덟 글자</p>
     <div class="seasonbadge"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="11" r="8" fill="#fffaf1"/><circle cx="11.5" cy="17" r="6" fill="#fffaf1"/><circle cx="28.5" cy="17" r="6" fill="#fffaf1"/><circle cx="20" cy="23" r="11" fill="#f6ecdb"/><ellipse cx="13" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(-20 13 20)"/><ellipse cx="27" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(20 27 20)"/><circle cx="16.4" cy="23.5" r="1.5" fill="#3a2b20"/><circle cx="23.6" cy="23.5" r="1.5" fill="#3a2b20"/><path d="M18 27.4c1.1 1.4 2.9 1.4 4 0" stroke="#3a2b20" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span><b>2027 정미년</b> · 붉은 양의 해</span></div>
     <div class="rule"></div>
+  </div>
+
+  <div class="tabbar" id="tabbar" role="tablist" aria-label="사주 서비스 메뉴">
+    <button data-tab="basic" class="on" role="tab">기본 사주</button>
+    <button data-tab="newyear" role="tab">신년운세<span class="lk">🔒</span></button>
+    <button data-tab="today" role="tab">오늘의 운세</button>
+    <button data-tab="monthly" role="tab">월별운세<span class="lk">🔒</span></button>
+    <button data-tab="gyunghap" role="tab">궁합</button>
+    <button data-tab="tarot" role="tab">타로</button>
+    <button data-tab="mbti" role="tab">MBTI</button>
   </div>
 
   <div class="card" id="formCard">
@@ -461,7 +578,11 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
   <div id="result"></div>
 
-  <div class="note" style="text-align:center;margin-top:26px">
+  <div class="panel" id="panel-gyunghap"></div>
+  <div class="panel" id="panel-tarot"></div>
+  <div class="panel" id="panel-mbti"></div>
+
+  <div class="note" id="footNote" style="text-align:center;margin-top:26px">
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
     표준시(동경 135도) 기준이며, 출생지의 진태양시 보정은 하지 않습니다.
   </div>
@@ -1170,13 +1291,6 @@ function render(name,birth,saju,meta){
     <div id="pchipWrap">${premiumChipHTML()}</div>
   </div>
 
-  <div class="tabbar" id="tabbar">
-    <button data-tab="basic" class="on">기본 사주</button>
-    <button data-tab="newyear">신년운세${lockLk()}</button>
-    <button data-tab="today">오늘의 운세</button>
-    <button data-tab="monthly">월별운세${lockLk()}</button>
-  </div>
-
   <div class="panel on" id="panel-basic">
     ${chartCard(saju)}
     ${ilganCard(saju)}
@@ -1193,7 +1307,7 @@ function render(name,birth,saju,meta){
     <button class="btn ghost" id="copyBtn">텍스트 복사</button>
     <button class="btn ghost" id="shareBtn">공유하기</button>
     <button class="btn" id="imgBtn" style="padding:14px;font-size:14px">이미지 저장</button>
-    <button class="btn ghost" id="againBtn">다시 보기</button>
+    <button class="btn ghost" id="againBtn">정보 수정</button>
   </div>
 
   <div class="note">
@@ -1204,8 +1318,11 @@ function render(name,birth,saju,meta){
   LAST={name,birth,saju,meta};
   renderPanels();
   wire();
-  document.getElementById('result').classList.add('on');
-  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+  FORM_OPEN=false;
+  setTab('basic',{scroll:false});
+  try{ gyPrefillFromState(); }catch(e){}
+  const rz=document.getElementById('result');
+  if(rz) rz.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function renderPanels(){
@@ -1227,11 +1344,34 @@ function updateLocks(){
   const w=document.getElementById('pchipWrap');
   if(w) w.innerHTML=premiumChipHTML();
 }
-function setTab(name){
-  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
-  document.querySelectorAll('#result .panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+name));
+const SAJU_TABS=['basic','newyear','today','monthly'];
+let CUR_TAB='basic';
+let FORM_OPEN=true;
+function setTab(name,opt){
+  opt=opt||{};
+  if(SAJU_TABS.indexOf(name)>=0 && name!=='basic' && !STATE){
+    toast('생년월일을 먼저 입력해 주세요');
+    name='basic';
+  }
+  CUR_TAB=name;
+  document.querySelectorAll('#tabbar button').forEach(b=>{
+    const on=b.dataset.tab===name;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+name));
+  const isSaju=SAJU_TABS.indexOf(name)>=0;
+  const res=document.getElementById('result');
+  if(res) res.classList.toggle('on', isSaju && !!STATE);
+  const form=document.getElementById('formCard');
+  if(form) form.style.display=((name==='basic')&&(FORM_OPEN||!STATE))?'':'none';
+  if(name==='gyunghap') renderGyunghap();
+  if(name==='tarot') renderTarot();
+  if(name==='mbti') renderMbti();
+  const foot=document.getElementById('footNote');
+  if(foot) foot.style.display=isSaju?'':'none';
   const tb=document.getElementById('tabbar');
-  if(tb) tb.scrollIntoView({behavior:'smooth',block:'start'});
+  if(tb && opt.scroll!==false) tb.scrollIntoView({behavior:'smooth',block:'start'});
   try{ history.replaceState(null,'','#'+name); }catch(e){}
 }
 
@@ -1737,6 +1877,886 @@ function renderDeep(){
   </div>`;
 }
 
+/* ===================== 궁합 ===================== */
+const GAN_HAP_OH=[2,3,4,0,1];   // 甲己土 乙庚金 丙辛水 丁壬木 戊癸火
+const GY={built:false,last:null};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function clampNum(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function ganRelation(a,b){
+  const d=Math.abs(a-b);
+  if(d===5) return {k:'합',oh:GAN_HAP_OH[Math.min(a,b)]};
+  if(d===6) return {k:'충'};
+  if(a===b) return {k:'동일'};
+  const ea=CG_OH[a], eb=CG_OH[b];
+  if(ea===eb) return {k:'비화'};
+  if((ea+1)%5===eb) return {k:'상생',who:'A'};
+  if((eb+1)%5===ea) return {k:'상생',who:'B'};
+  if((ea+2)%5===eb) return {k:'상극',who:'A'};
+  return {k:'상극',who:'B'};
+}
+function ssClassOf(s){
+  if(['비견','겁재'].indexOf(s)>=0) return 'bi';
+  if(['식신','상관'].indexOf(s)>=0) return 'sik';
+  if(['편재','정재'].indexOf(s)>=0) return 'jae';
+  if(['편관','정관'].indexOf(s)>=0) return 'gwan';
+  return 'in';
+}
+function branchMatrix(A,B){
+  const la=[], lb=[];
+  ['year','month','day','hour'].forEach(k=>{ if(A.pillars[k]) la.push(A.pillars[k].ji); });
+  ['year','month','day','hour'].forEach(k=>{ if(B.pillars[k]) lb.push(B.pillars[k].ji); });
+  const cnt={육합:0,삼합:0,충:0,형:0,파:0,해:0,자형:0};
+  for(const x of la) for(const y of lb){
+    const r=branchRelations(x,y);
+    for(const t of r){ if(cnt[t]!=null) cnt[t]++; }
+  }
+  return cnt;
+}
+function compatOf(A,B,gA,gB){
+  const ga=A.dayGan,gb=B.dayGan,ja=A.dayJi,jb=B.dayJi;
+  const gr=ganRelation(ga,gb);
+  const jr=branchRelations(ja,jb);
+  const has=x=>jr.indexOf(x)>=0;
+  let s1,s2,s3,s4;
+  if(gr.k==='합') s1=93; else if(gr.k==='상생') s1=85; else if(gr.k==='비화') s1=74;
+  else if(gr.k==='동일') s1=68; else if(gr.k==='충') s1=41; else s1=48;
+  if(has('육합')) s2=94; else if(has('삼합')) s2=88; else if(has('충')) s2=39;
+  else if(has('형')) s2=49; else if(has('파')) s2=54; else if(has('해')) s2=52;
+  else if(ja===jb) s2=71; else s2=60;
+  const lackA=lackingOH(A), lackB=lackingOH(B);
+  const fillA=B.cnt[lackA]||0, fillB=A.cnt[lackB]||0;
+  s3=55;
+  s3 += fillA>=2?13:(fillA===1?7:-5);
+  s3 += fillB>=2?13:(fillB===1?7:-5);
+  if(CG_OH[gb]===lackA) s3+=5;
+  if(CG_OH[ga]===lackB) s3+=5;
+  s3=clampNum(s3,28,97);
+  const sAB=sipseong(ga,gb), sBA=sipseong(gb,ga);
+  const spA=(gA==='M')?['편재','정재']:['편관','정관'];
+  const spB=(gB==='M')?['편재','정재']:['편관','정관'];
+  const cAB=ssClassOf(sAB), cBA=ssClassOf(sBA);
+  const val=(st,sp,c)=>sp.indexOf(st)>=0?15:(c==='jae'||c==='gwan'?9:(c==='sik'?8:(c==='in'?7:5)));
+  s4=56;
+  s4 += val(sAB,spA,cAB);
+  s4 += val(sBA,spB,cBA);
+  s4=clampNum(s4,30,97);
+  const bm=branchMatrix(A,B);
+  let total=0.26*s1+0.30*s2+0.20*s3+0.24*s4;
+  total += Math.min(4,bm.육합*1.1+bm.삼합*0.9);
+  total -= Math.min(7,bm.충*2+bm.형*1.2+bm.파*0.7+bm.해*0.5);
+  total=Math.round(clampNum(total,32,98));
+  return {score:total,s1,s2,s3,s4,gr,jr,bm,lackA,lackB,fillA,fillB,sAB,sBA,
+    spouseA:spA.indexOf(sAB)>=0, spouseB:spB.indexOf(sBA)>=0};
+}
+function loveStyle(s){
+  const g=s.grp;
+  if(g.siksang>=2) return '감정을 분명히 표현하고 함께하는 시간을 즐기는 편';
+  if(g.inseong>=2) return '천천히 마음을 열고 상대를 오래 살피는 편';
+  if(g.bigyeop>=2) return '먼저 다가가 관계를 이끄는 편';
+  if(g.gwanseong>=2) return '예의와 책임을 앞세우고 쉽게 가볍게 하지 않는 편';
+  if(g.jaeseong>=2) return '현실적인 안정과 앞으로의 계획을 함께 그리는 편';
+  return '상황에 맞춰 유연하게 관계를 이끄는 편';
+}
+function gyGrade(sc){
+  if(sc>=90) return '천생연분';
+  if(sc>=82) return '아주 좋은 인연';
+  if(sc>=72) return '잘 맞는 궁합';
+  if(sc>=62) return '노력으로 깊어지는 인연';
+  if(sc>=52) return '서로 배우는 사이';
+  return '다름을 이해해야 하는 사이';
+}
+function gyOneLine(gr){
+  if(gr.k==='합') return '처음부터 서로가 편안한, 이유 없이 끌리는 사이';
+  if(gr.k==='상생') return '한쪽이 건네고 다른 쪽이 피워 내는 사이';
+  if(gr.k==='비화'||gr.k==='동일') return '닮은 결이라 통하는 것이 많고, 고집도 닮은 사이';
+  if(gr.k==='충') return '끌림과 부딪힘이 함께 오는 사이';
+  return '서로를 눌러 주는 긴장이 있는 사이';
+}
+function gyChemText(a,b,c){
+  const A=a.saju,B=b.saju,ga=A.dayGan,gb=B.dayGan;
+  const nmA=a.name,nmB=b.name;
+  let t=`${nmA}님은 ${CG[ga]}${CGH[ga]} 일간으로 ${ILGAN[ga].t} 기운을 타고났습니다. ${ILGAN[ga].kw.join('·')}이 앞서는 사람입니다. ${nmB}님은 ${CG[gb]}${CGH[gb]} 일간으로 ${ILGAN[gb].t} 기운이라 ${ILGAN[gb].kw.join('·')}이 두드러집니다. `;
+  const gr=c.gr;
+  if(gr.k==='합'){
+    t+=`두 일간은 ${CGH[ga]}${CGH[gb]} 천간합으로 ${OH[gr.oh]}(${OHH[gr.oh]}) 기운으로 화합니다. 애써 맞춘 것이 아니라 처음부터 서로의 빈자리를 알아보는 합이라, 말하지 않아도 상대의 기분이 먼저 읽히고 함께 있으면 마음이 느슨해집니다.`;
+  } else if(gr.k==='상생'){
+    t+= (gr.who==='A')
+      ? `${nmA}님의 ${OH[CG_OH[ga]]} 기운이 ${nmB}님의 ${OH[CG_OH[gb]]} 기운을 살리는 상생입니다. ${nmA}님이 먼저 건네고 ${nmB}님이 그것을 꽃피우는 구조라 역할이 자연스럽게 나뉘고, 한 사람만 애쓰는 일이 줄어듭니다.`
+      : `${nmB}님의 ${OH[CG_OH[gb]]} 기운이 ${nmA}님의 ${OH[CG_OH[ga]]} 기운을 살리는 상생입니다. ${nmB}님이 먼저 건네고 ${nmA}님이 그것을 키우는 구조라 기대고 기대어 주는 흐름이 자연스럽습니다.`;
+  } else if(gr.k==='비화'||gr.k==='동일'){
+    t+=`두 사람의 일간이 같은 ${OH[CG_OH[ga]]} 기운입니다. 좋아하는 것도 싫어하는 것도 비슷해 설명이 필요 없는 편안함이 있습니다. 다만 같은 자리에서 고집을 세우면 물러설 사람이 없어 한 번 부딪히면 오래 갑니다.`;
+  } else if(gr.k==='충'){
+    t+=`두 일간은 ${CGH[ga]}${CGH[gb]} 천간충입니다. 정면으로 마주 서는 기운이라 첫인상이 강렬하고, 상대에게 없는 것을 가진 사람에게 끌립니다. 다만 말투와 속도가 정반대라 사소한 일에서 날이 서기 쉽습니다.`;
+  } else {
+    t+=`두 일간은 ${OH[CG_OH[ga]]}와 ${OH[CG_OH[gb]]}로 서로를 극하는 관계입니다. 한쪽이 다른 쪽을 누르는 힘이 있어 상대의 속도를 이해하려는 노력이 관계의 성패를 가릅니다. 대신 서로에게 없는 것을 정확히 채워 주는 긴장감이 있습니다.`;
+  }
+  return t;
+}
+function gyBaseText(a,b,c){
+  const A=a.saju,B=b.saju;
+  const jr=c.jr;
+  let t='';
+  const JR_MAP={
+    '육합':'일지가 육합으로 묶였습니다. 잠자는 시간, 식사 습관처럼 매일 반복되는 생활 리듬이 잘 맞고, 함께 있는 시간이 길어질수록 편안해지는 조합입니다.',
+    '삼합':'일지가 삼합으로 모입니다. 각자 다른 방향을 보다가도 결정적인 순간에 같은 곳을 바라보게 되고, 함께하면 판이 커집니다.',
+    '충':'일지가 정면으로 충합니다. 끌림이 강한 만큼 생활 방식의 차이가 뚜렷해 가까워질수록 부딪히는 일이 생깁니다. 거리를 두는 규칙 하나만 정해 두면 오히려 오래 갑니다.',
+    '형':'일지가 형을 이룹니다. 서로를 신경 쓰는 마음이 지나쳐 간섭으로 느껴질 수 있으니, 잔소리보다 침묵이 관계를 지킵니다.',
+    '파':'일지가 파를 이룹니다. 좋은 흐름이 중간에 한 번씩 틀어지기 쉬워 약속과 계획을 구두로만 두지 말고 확인하는 습관이 필요합니다.',
+    '해':'일지가 해를 이룹니다. 가까운 사이일수록 서운함이 쌓이기 쉬운 구조라 작은 감정도 그날그날 말로 풀어야 합니다.',
+    '자형':'일지가 자형을 이룹니다. 같은 성향이 서로를 옥죄는 때가 있어 각자 혼자만의 시간을 확보해 두는 것이 좋습니다.'
+  };
+  if(jr.length) t+=JR_MAP[jr[0]]||'';
+  else if(A.dayJi===B.dayJi) t+=`두 사람의 일지가 같은 ${JJH[A.dayJi]}(${JJ[A.dayJi]})입니다. 생활의 결이 비슷해 함께 살아갈 때 큰 마찰이 적고 취향도 자연스럽게 겹칩니다.`;
+  else t+=`일지 사이에 두드러진 합이나 충이 없습니다. 극적인 끌림이나 날카로운 충돌 없이 담백하게 이어지는 조합이라, 감정보다 신뢰가 쌓이는 쪽으로 발전합니다.`;
+  t+=' ';
+  const nmA=a.name,nmB=b.name;
+  if(c.fillA>0&&c.fillB>0){
+    t+=`오행도 서로의 빈자리를 채워 줍니다. ${nmA}님에게 부족한 ${OH[c.lackA]} 기운을 ${nmB}님이 ${c.fillA}개, ${nmB}님에게 부족한 ${OH[c.lackB]} 기운을 ${nmA}님이 ${c.fillB}개 가지고 있습니다. 이런 조합은 함께 있을 때 각자 혼자일 때보다 컨디션이 좋아지고, 상대의 말이 이상하게 위로가 되는 경험으로 나타납니다.`;
+  } else if(c.fillA>0){
+    t+=`${nmA}님에게 부족한 ${OH[c.lackA]} 기운을 ${nmB}님이 채워 줍니다. ${nmA}님이 상대 곁에서 안정을 느끼는 대신, ${nmB}님은 자기 기운을 나눠 주는 쪽이라 가끔 지칠 수 있습니다.`;
+  } else if(c.fillB>0){
+    t+=`${nmB}님에게 부족한 ${OH[c.lackB]} 기운을 ${nmA}님이 채워 줍니다. ${nmB}님이 상대에게 기대는 만큼 ${nmA}님은 든든한 역할을 맡게 되니, 그 역할을 당연하게 여기지 않는 것이 중요합니다.`;
+  } else {
+    t+=`다만 두 사람 모두 상대의 부족한 오행을 크게 채워 주지는 않습니다. 에너지의 방향이 비슷해 편안한 대신, 한쪽이 지칠 때 다른 쪽이 대신 끌어 주기는 어렵습니다. 각자 회복하는 시간을 챙겨야 합니다.`;
+  }
+  const nmB2=b.name;
+  t+=` 그리고 ${nmB2}님의 일간은 ${nmA}님에게 ${c.sAB} 자리, ${nmA}님의 일간은 ${nmB2}님에게 ${c.sBA} 자리입니다.`;
+  return t;
+}
+function gySipseongLine(c){
+  const m={
+    sik:'내가 표현하고 나누고 싶은 대상이라, 함께 만들고 알리는 일에서 잘 맞습니다.',
+    in:'배우고 의지하고 싶은 대상이라, 상대의 말이 오래 남고 조언이 힘이 됩니다.',
+    bi:'친구이자 동료 같은 자리라, 편하게 웃을 수 있고 의리로 이어집니다.',
+    jae:'현실과 살림을 맡는 자리라, 함께하면 생활이 구체적으로 안정됩니다.',
+    gwan:'나를 세워 주고 긴장시키는 자리라, 상대 앞에서 조금 더 단단해지고 싶어집니다.'
+  };
+  return m[ssClassOf(c.sAB)];
+}
+function gyLoveText(a,b,c){
+  const A=a.saju,B=b.saju;
+  let t=`${a.name}님은 ${loveStyle(A)}, ${b.name}님은 ${loveStyle(B)}입니다. `;
+  if(c.spouseA&&c.spouseB) t+=`그리고 두 사람 모두 상대의 일간을 배우자성으로 받고 있습니다. 서로를 인연으로 알아보는 관계라 친구로 오래 지내기도 전에 마음이 먼저 움직일 수 있습니다.`;
+  else if(c.spouseA) t+=`${b.name}님은 ${a.name}님에게 배우자성 자리입니다. ${a.name}님이 먼저 마음을 정할 가능성이 크고, 상대는 그 마음을 알아차리는 데 시간이 걸릴 수 있습니다.`;
+  else if(c.spouseB) t+=`${a.name}님은 ${b.name}님에게 배우자성 자리입니다. 상대가 먼저 다가오는 쪽이고, ${a.name}님은 그 속도를 살펴보면 됩니다.`;
+  else t+=`서로에게 배우자성이 뚜렷하게 걸리지는 않아, 끌림보다 대화와 시간이 마음을 만드는 쪽입니다.`;
+  t+=' ';
+  if(c.jr.indexOf('육합')>=0||c.jr.indexOf('삼합')>=0) t+=`일지가 합을 이루고 있어 스킨십과 일상의 온도가 잘 맞습니다. 손을 잡고 걷는 것 같은 편안함이 오래갑니다.`;
+  else if(c.jr.indexOf('충')>=0) t+=`일지가 충이라 가까워질수록 서로의 속도 차이가 드러납니다. 자주 만나기보다 집중해서 만나는 편이 오히려 관계를 살립니다.`;
+  else if(c.jr.indexOf('형')>=0) t+=`일지가 형이라 애정이 깊어질수록 서로의 생활에 개입하게 됩니다. 상대의 시간을 존중하는 것이 애정의 표현이 됩니다.`;
+  else if(c.jr.indexOf('파')>=0||c.jr.indexOf('해')>=0) t+=`일지에 파·해가 있어 좋은 타이밍이 한 번씩 어긋납니다. 약속을 잡을 때 여유를 두면 그 어긋남이 줄어듭니다.`;
+  else t+=`일지에 큰 부딪힘이 없어 연애의 온도가 급격히 오르내리지 않습니다. 천천히 깊어지는 쪽을 좋아한다면 오히려 유리합니다.`;
+  if(A.grp.bigyeop>=3) t+=` ${a.name}님은 비겁이 강해 사람에게 잘 맞춰 주다가도 자기 자리를 침범당하면 단호해집니다.`;
+  if(B.grp.inseong>=3) t+=` ${b.name}님은 인성이 강해 마음을 쉽게 열지 않으니, 조급해하지 않는 편이 좋습니다.`;
+  return t;
+}
+function gyMarryText(a,b,c){
+  const A=a.saju,B=b.saju;
+  const spA=A.grp[a.gender==='M'?'jaeseong':'gwanseong'];
+  const spB=B.grp[b.gender==='M'?'jaeseong':'gwanseong'];
+  const jjA=JJ[A.dayJi],jjB=JJ[B.dayJi];
+  let t='';
+  if(spA>=2&&spB>=2) t=`두 사람 모두 배우자성이 뚜렷해 결혼을 진지하게 생각하는 편입니다. 서로의 자리와 책임을 인정하는 방식으로 살림이 잡히고, 한쪽이 희생하는 구조가 아니라 역할을 나누는 구조가 됩니다.`;
+  else if(spA>=2||spB>=2) t=`한쪽의 배우자성이 뚜렷해 관계를 현실로 옮기는 힘이 있습니다. 상대가 결혼을 서두르지 않아도, 생활의 문제를 함께 풀어 가는 과정에서 자연스럽게 자리가 잡힙니다.`;
+  else t=`두 사람 모두 배우자성이 크게 드러나지 않아, 제도보다 관계 자체를 중요하게 여깁니다. 결혼을 서두르기보다 함께 사는 리듬을 먼저 맞춰 보는 편이 안전합니다.`;
+  t+=` 일지는 ${a.name}님이 ${jjA}(${JJH[A.dayJi]}), ${b.name}님이 ${jjB}(${JJH[B.dayJi]})로, 배우자 자리에 앉은 기운이 가정의 분위기를 만듭니다.`;
+  if(c.jr.indexOf('육합')>=0) t+=` 합이 들어와 부부로서의 생활 궁합이 특히 좋습니다.`;
+  else if(c.jr.indexOf('충')>=0) t+=` 충이 있어 동거·이사·재정 같은 현실 문제에서 의견이 갈릴 수 있으니, 큰 결정은 문서로 남기세요.`;
+  if(A.strength!==B.strength) t+=` 한쪽은 ${A.strength}, 다른 쪽은 ${B.strength}이라 생활을 끌고 가는 사람과 받쳐 주는 사람이 자연스럽게 나뉩니다.`;
+  else t+=` 두 사람의 강약이 비슷해 힘의 균형이 잡혀 있습니다.`;
+  return t;
+}
+function gyTalkText(a,b,c){
+  let t='';
+  if(c.gr.k==='합') t='말이 통하는 것보다 기분이 통하는 사이입니다. 상대가 말을 꺼내기 전에 표정으로 먼저 알아차리는 편이라 다툼도 오래가지 않습니다.';
+  else if(c.gr.k==='충') t='하고 싶은 말이 동시에 튀어나오는 사이입니다. 한 사람이 말할 때 다른 한 사람이 세 박자만 기다리는 규칙을 정하면 대화의 절반이 해결됩니다.';
+  else if(c.gr.k==='상극') t='한쪽이 설명하고 다른 쪽이 결론을 내리는 식으로 대화가 흐르기 쉽습니다. 상대가 말을 끝낼 때까지 듣는 것만으로 오해가 크게 줄어듭니다.';
+  else if(c.gr.k==='상생') t='한쪽이 말을 꺼내면 다른 쪽이 자연스럽게 받아 주는 대화입니다. 다만 받아 주는 쪽이 자기 의견을 미루다 쌓이지 않게 해야 합니다.';
+  else t='비슷한 언어를 쓰는 사이입니다. 말이 짧아도 통하고, 농담의 코드도 맞습니다.';
+  const A=a.saju,B=b.saju;
+  if(A.grp.siksang>=3||B.grp.siksang>=3) t+=' 둘 중 한 사람의 식상(食傷)이 강해 말발이 세니, 이긴 말이 관계를 잃는 경우를 조심하세요.';
+  if(A.grp.inseong>=3||B.grp.inseong>=3) t+=' 인성이 강한 쪽은 서운함을 말하지 않고 오래 기억하는 편이라, 물어봐 주는 쪽이 필요합니다.';
+  if(A.grp.bigyeop>=3&&B.grp.bigyeop>=3) t+=' 둘 다 비겁이 강해 자존심 싸움이 붙기 쉽습니다. 누가 맞는지보다 무엇이 문제인지로 말을 옮기세요.';
+  return t;
+}
+function gyCareList(a,b,c){
+  const out=[];
+  const A=a.saju,B=b.saju;
+  const jr=c.jr;
+  if(jr.indexOf('충')>=0) out.push('일지 충이 있어 이사·이직·큰 지출이 겹치면 관계도 함께 흔들립니다. 큰 변화는 한 번에 몰아서 결정하지 마세요.');
+  else if(jr.indexOf('형')>=0) out.push('형의 기운은 잔소리와 간섭으로 나타납니다. 상대의 일에 먼저 조언하기 전에 물어보는 습관을 들이세요.');
+  else if(jr.indexOf('파')>=0||jr.indexOf('해')>=0) out.push('약속이 어긋나거나 서운함이 쌓이기 쉽습니다. 기념일과 약속은 미리 확인하고, 서운한 일은 그날 안에 말하세요.');
+  else out.push('큰 충돌은 없지만 편안함에 기대어 표현을 줄이면 서운함이 쌓입니다. 고마운 일은 말로 꺼내세요.');
+  if(c.fillA===0&&c.fillB===0) out.push('서로의 부족한 기운을 크게 채워 주지 않으니, 각자 지칠 때는 혼자 회복하는 시간을 반드시 확보하세요.');
+  else out.push(`서로 채워 주는 기운이 있어도 한쪽만 계속 나눠 주면 지칩니다. ${OH[c.lackA]}·${OH[c.lackB]} 기운을 각자의 생활에서도 채워 주세요.`);
+  if(A.grp.bigyeop>=3||B.grp.bigyeop>=3) out.push('비겁이 강한 쪽은 고집이 세고 자존심이 강합니다. 다툼이 길어지면 먼저 사과하는 쪽이 결국 더 강한 사람입니다.');
+  else if(A.strength==='신약'||B.strength==='신약') out.push('신약한 쪽은 감정을 참다가 한 번에 터뜨리는 편입니다. 평소에 작은 불만을 자주 꺼내 두면 큰일로 번지지 않습니다.');
+  else out.push('두 사람 모두 기운이 강해 물러서지 않으려는 순간이 옵니다. 싸움의 결론을 오늘 내지 않아도 된다는 규칙을 정해 두세요.');
+  return out.slice(0,3);
+}
+function gyResultHTML(a,b,c){
+  const A=a.saju,B=b.saju;
+  const nmA=esc(a.name),nmB=esc(b.name);
+  const parts=[['일간',c.s1,'천간의 합·생·극'],['일지',c.s2,'배우자 자리'],['오행',c.s3,'서로 채워 주는 기운'],['십성',c.s4,'서로에게 주는 역할']];
+  const care=gyCareList(a,b,c);
+  const tags=[];
+  if(c.gr.k==='합') tags.push('천간합');
+  if(c.gr.k==='상생') tags.push('일간 상생');
+  if(c.jr.length) tags.push('일지 '+c.jr.join('·'));
+  if(c.fillA>0||c.fillB>0) tags.push('오행 보완');
+  if(c.spouseA&&c.spouseB) tags.push('쌍방 배우자성');
+  else if(c.spouseA||c.spouseB) tags.push('배우자성 인연');
+  return `
+  <div class="card">
+    <h3>궁합 결과</h3>
+    <div class="todayTop" style="margin-bottom:2px"><div class="ring" style="--v:${c.score};width:96px;height:96px"><div class="in"><b>${c.score}</b><span>궁합</span></div></div>
+      <div class="tt">
+        <div class="d">${CGH[A.dayGan]}${JJH[A.dayJi]}日 · ${CGH[B.dayGan]}${JJH[B.dayJi]}日</div>
+        <div class="gygrade">${gyGrade(c.score)}</div>
+        <div class="s">${gyOneLine(c.gr)}</div>
+      </div>
+    </div>
+    <div class="gypair">
+      <div class="gyp"><span class="gyb">${nmA}</span><div class="gzg">${CGH[A.dayGan]}${JJH[A.dayJi]}</div><div class="gzs">${CG[A.dayGan]}${JJ[A.dayJi]}일 · ${ILGAN[A.dayGan].t}</div></div>
+      <div class="gyheart">♥</div>
+      <div class="gyp"><span class="gyb">${nmB}</span><div class="gzg">${CGH[B.dayGan]}${JJH[B.dayJi]}</div><div class="gzs">${CG[B.dayGan]}${JJ[B.dayJi]}일 · ${ILGAN[B.dayGan].t}</div></div>
+    </div>
+    <div class="gykw">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="scorebar" style="margin-top:14px">
+      ${parts.map(([k,v,d])=>`<div class="row"><span class="lb" title="${d}">${k}</span><span class="tr"><i class="fl" style="width:${v}%"></i></span><span class="vl">${v}</span></div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h3>성향과 케미</h3>
+    <p class="txt">${gyChemText(a,b,c)}</p>
+    <p class="txt">${gyBaseText(a,b,c)}</p>
+    <p class="txt">${gySipseongLine(c)}</p>
+  </div>
+  <div class="card">
+    <h3>연애·결혼·소통</h3>
+    ${fblock('연애',c.s1==null?c.s1:c.s1,gyLoveText(a,b,c))}
+    ${fblock('결혼·생활',c.s2,gyMarryText(a,b,c))}
+    ${fblock('소통',Math.round((c.s1+c.s4)/2),gyTalkText(a,b,c))}
+  </div>
+  <div class="card">
+    <h3>주의할 점</h3>
+    ${care.map((v,i)=>`<p class="txt">${i+1}. ${v}</p>`).join('')}
+    <div class="quote">궁합은 정해진 운명이 아니라, 서로의 결을 아는 데 쓰는 지도입니다.</div>
+  </div>`;
+}
+const GY_HOURS=[[0,'자시 (23:00 ~ 01:00)'],[2,'축시 (01:00 ~ 03:00)'],[4,'인시 (03:00 ~ 05:00)'],[6,'묘시 (05:00 ~ 07:00)'],[8,'진시 (07:00 ~ 09:00)'],[10,'사시 (09:00 ~ 11:00)'],[12,'오시 (11:00 ~ 13:00)'],[14,'미시 (13:00 ~ 15:00)'],[16,'신시 (15:00 ~ 17:00)'],[18,'유시 (17:00 ~ 19:00)'],[20,'술시 (19:00 ~ 21:00)'],[22,'해시 (21:00 ~ 23:00)']];
+function hourOptionsHTML(){ return '<option value="">시간 모름</option>'+GY_HOURS.map(h=>`<option value="${h[0]}">${h[1]}</option>`).join(''); }
+function gyPersonHTML(p,kind,title,desc){
+  return `<div class="gyperson">
+    <div class="gyhd"><span class="gybadge ${kind==='B'?'b2':''}">${kind==='B'?'상대':'나'}</span><b>${title}</b><span class="s">${desc}</span></div>
+    <div class="field"><label for="${p}Name">이름</label><input type="text" id="${p}Name" placeholder="예: 홍길동" maxlength="20" autocomplete="off"></div>
+    <div class="field"><label>양력 / 음력</label><div class="seg">
+      <label><input type="radio" name="${p}cal" value="solar" checked><span>양력</span></label>
+      <label><input type="radio" name="${p}cal" value="lunar"><span>음력</span></label>
+    </div></div>
+    <div class="field"><label>생년월일</label><div class="datepick">
+      <select id="${p}Y" aria-label="출생 연도"></select><select id="${p}M" aria-label="출생 월"></select><select id="${p}D" aria-label="출생 일"></select>
+    </div></div>
+    <label class="chk" id="${p}LeapWrap"><input type="checkbox" id="${p}Leap"><span>윤달(閏月) 출생입니다</span></label>
+    <label class="chk" id="${p}NightWrap"><input type="checkbox" id="${p}Night"><span>밤 11시~12시 사이 출생 (일주를 다음날로)</span></label>
+    <div class="field"><label for="${p}Hour">태어난 시간</label><select id="${p}Hour">${hourOptionsHTML()}</select></div>
+    <div class="field"><label>성별</label><div class="seg">
+      <label><input type="radio" name="${p}gender" value="M" checked><span>남성</span></label>
+      <label><input type="radio" name="${p}gender" value="F"><span>여성</span></label>
+    </div></div>
+  </div>`;
+}
+function gyFillDays(p){
+  const Y=document.getElementById(p+'Y'); if(!Y) return;
+  const M=document.getElementById(p+'M'), D=document.getElementById(p+'D');
+  const y=Number(Y.value)||new Date().getFullYear(), m=Number(M.value)||1;
+  const cal=document.querySelector('input[name="'+p+'cal"]:checked');
+  const lunar=!!cal&&cal.value==='lunar';
+  const last=lunar?30:birthDaysInMonth(y,m);
+  const keep=Math.min(Number(D.value)||0,last);
+  let h='<option value="">일</option>';
+  for(let d=1;d<=last;d++) h+=`<option value="${d}"${d===keep?' selected':''}>${d}일</option>`;
+  D.innerHTML=h;
+}
+function gyInitPerson(p){
+  const Y=document.getElementById(p+'Y'); if(!Y) return;
+  const M=document.getElementById(p+'M'), D=document.getElementById(p+'D');
+  let h='<option value="">년도</option>';
+  for(let y=BIRTH_MAX;y>=BIRTH_MIN;y--) h+=`<option value="${y}">${y}년</option>`;
+  Y.innerHTML=h;
+  h='<option value="">월</option>';
+  for(let m=1;m<=12;m++) h+=`<option value="${m}">${m}월</option>`;
+  M.innerHTML=h;
+  gyFillDays(p);
+  Y.addEventListener('change',()=>gyFillDays(p));
+  M.addEventListener('change',()=>gyFillDays(p));
+  document.querySelectorAll('input[name="'+p+'cal"]').forEach(el=>el.addEventListener('change',()=>{
+    const w=document.getElementById(p+'LeapWrap');
+    if(w) w.classList.toggle('show', document.querySelector('input[name="'+p+'cal"]:checked').value==='lunar');
+    gyFillDays(p);
+  }));
+  const hsel=document.getElementById(p+'Hour');
+  if(hsel) hsel.addEventListener('change',e=>{
+    const w=document.getElementById(p+'NightWrap');
+    if(w) w.classList.toggle('show', e.target.value==='0');
+  });
+}
+function gyPrefill(p,info){
+  if(!info) return;
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v; };
+  const chk=(id,v)=>{ const el=document.getElementById(id); if(el) el.checked=!!v; };
+  if(info.name) set(p+'Name',info.name);
+  const cal=info.cal==='lunar'?'lunar':'solar';
+  const r=document.querySelector('input[name="'+p+'cal"][value="'+cal+'"]'); if(r) r.checked=true;
+  set(p+'Y',String(info.y)); set(p+'M',String(info.m)); gyFillDays(p); set(p+'D',String(info.d));
+  const lw=document.getElementById(p+'LeapWrap'); if(lw) lw.classList.toggle('show',cal==='lunar');
+  chk(p+'Leap',info.leap);
+  set(p+'Hour', info.hour==null?'':String(info.hour));
+  const nw=document.getElementById(p+'NightWrap'); if(nw) nw.classList.toggle('show',info.hour===0);
+  chk(p+'Night',info.night);
+  const g=document.querySelector('input[name="'+p+'gender"][value="'+(info.gender==='F'?'F':'M')+'"]'); if(g) g.checked=true;
+}
+function gyReadPerson(p,fallback){
+  const nm=(document.getElementById(p+'Name').value||'').trim();
+  const Y=Number(document.getElementById(p+'Y').value),M=Number(document.getElementById(p+'M').value),D=Number(document.getElementById(p+'D').value);
+  if(!Y||!M||!D) return {err:'생년월일을 선택해 주세요.'};
+  const cal=document.querySelector('input[name="'+p+'cal"]:checked').value;
+  const leap=document.getElementById(p+'Leap').checked;
+  const gender=document.querySelector('input[name="'+p+'gender"]:checked').value;
+  const hv=document.getElementById(p+'Hour').value;
+  const hour=hv===''?null:Number(hv);
+  const night=hour===0?document.getElementById(p+'Night').checked:false;
+  let solar={y:Y,m:M,d:D};
+  if(cal==='lunar'){
+    if(leap && leapMonthOf(Y)!==M) return {err:Y+'년 '+M+'월은 윤달이 없습니다. 윤달 표시를 해제해 주세요.'};
+    const s=lunarToSolar(Y,M,D,leap);
+    if(s.y<1900||s.y>2050) return {err:'음력 날짜를 확인해 주세요.'};
+    solar=s;
+  }
+  if(solar.y<1900||solar.y>2050) return {err:'1900년~2050년 사이 출생만 계산할 수 있습니다.'};
+  const saju=buildSaju({y:solar.y,m:solar.m,d:solar.d,hour,night,gender});
+  return {name:nm||fallback,gender,saju,solar,cal,leap,hour,night};
+}
+function renderGyunghap(){
+  const el=document.getElementById('panel-gyunghap'); if(!el) return;
+  if(!GY.built){
+    el.innerHTML=`
+    <div class="card">
+      <h3>궁합 · 宮合</h3>
+      <p class="lead">두 사람의 생년월일로 일간·일지·오행·십성을 맞춰 봅니다. 내 정보가 이미 입력되어 있으면 자동으로 채워집니다.</p>
+      <div class="kv"><span class="tag">일간 합·충</span><span class="tag">일지 삼합·육합</span><span class="tag">오행 보완</span><span class="tag">십성 관계</span></div>
+    </div>
+    <div class="card">
+      ${gyPersonHTML('gyA','A','내 정보','내 사주')}
+      ${gyPersonHTML('gyB','B','상대 정보','상대 사주')}
+      <button class="btn" id="gyGo" style="margin-top:4px">궁합 보기</button>
+      <div class="hint">입력한 정보는 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</div>
+    </div>
+    <div id="gyResult"></div>`;
+    gyInitPerson('gyA'); gyInitPerson('gyB');
+    if(STATE&&STATE.meta&&STATE.meta.input) gyPrefill('gyA',STATE.meta.input);
+    const btn=document.getElementById('gyGo');
+    if(btn) btn.onclick=()=>{
+      const A=gyReadPerson('gyA','나'), B=gyReadPerson('gyB','상대');
+      if(A.err){ toast(A.err); return; }
+      if(B.err){ toast(B.err); return; }
+      const res=compatOf(A.saju,B.saju,A.gender,B.gender);
+      GY.last={a:A,b:B,res};
+      const out=document.getElementById('gyResult');
+      out.innerHTML=gyResultHTML(A,B,res);
+      out.scrollIntoView({behavior:'smooth',block:'start'});
+      toast('궁합을 봤습니다');
+    };
+    GY.built=true;
+  }
+}
+function gyPrefillFromState(){
+  if(!GY.built||!STATE||!STATE.meta||!STATE.meta.input) return;
+  const el=document.getElementById('gyAName');
+  if(el && !el.value) gyPrefill('gyA',STATE.meta.input);
+}
+
+/* ===================== 타로 ===================== */
+const TAROT_TOPICS=[{k:'general',label:'종합운'},{k:'love',label:'연애·궁합'},{k:'money',label:'재물·금전'},{k:'work',label:'직장·학업'}];
+const TAROT_ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const TAROT_ART={
+ fool:`<circle cx="74" cy="26" r="10" fill="#f0c25a" stroke="#b58a33" stroke-width="1.2"/><g stroke="#b58a33" stroke-width="1.1" stroke-linecap="round"><path d="M74 10v-4M74 46v-4M58 26h-4M94 26h-4M63 15l-3-3M85 37l3 3M85 15l3-3M63 37l-3 3"/></g><path d="M8 118l26-12 10 8-4 14H6z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><circle cx="48" cy="52" r="6.5" fill="#f7ecd9" stroke="#3f3226" stroke-width="1.3"/><path d="M48 59v22M38 66l10-6 10 6M44 81l-6 15M52 81l7 15" stroke="#3f3226" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="68" cy="62" r="6" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><path d="M66 58l-12-8" stroke="#3f3226" stroke-width="1.3"/><path d="M22 32l1.6 4 4 .4-3 2.6.9 4-3.5-2.2-3.5 2.2.9-4-3-2.6 4-.4z" fill="#c9a24a"/>`,
+ magician:`<path d="M38 34c-9 0-9 14 0 14s12-14 24-14 9 14 0 14-15-14-24-14z" fill="none" stroke="#8a6a2f" stroke-width="1.8"/><path d="M50 96V52" stroke="#3f3226" stroke-width="2.2"/><circle cx="50" cy="47" r="4.5" fill="#f0c25a" stroke="#8a6a2f" stroke-width="1.2"/><rect x="20" y="96" width="60" height="6" rx="3" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><path d="M24 102v14M76 102v14" stroke="#3f3226" stroke-width="2"/><path d="M24 62v26M20 88h8" stroke="#3f3226" stroke-width="1.5"/><path d="M70 62v26M66 88h8" stroke="#3f3226" stroke-width="1.5"/><circle cx="34" cy="114" r="4" fill="#c9a24a"/><circle cx="66" cy="114" r="4" fill="#c9a24a"/>`,
+ priestess:`<path d="M50 14a18 18 0 1 0 0 36 22 22 0 0 1 0-36z" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><rect x="16" y="58" width="13" height="58" rx="2" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><rect x="71" y="58" width="13" height="58" rx="2" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><path d="M38 66h24v34a12 12 0 0 1-24 0z" fill="#f7ecd9" stroke="#3f3226" stroke-width="1.2"/><path d="M44 76h12M44 84h12M44 92h8" stroke="#8a6a2f" stroke-width="1.2"/><circle cx="50" cy="122" r="4" fill="#c9a24a"/>`,
+ empress:`<path d="M50 62c-13 0-24 11-24 24s11 24 24 24 24-11 24-24-11-24-24-24z" fill="#e9c9a0" stroke="#8a6a2f" stroke-width="1.2"/><path d="M50 100c-11-8-16-13-16-21 0-6 4-9 9-9 4 0 6 2 7 4 1-2 3-4 7-4 5 0 9 3 9 9 0 8-5 13-16 21z" fill="#cf5a3e"/><circle cx="50" cy="34" r="11" fill="#f0c25a" stroke="#b58a33" stroke-width="1.2"/><g stroke="#8a6a2f" stroke-width="1.4" fill="none"><path d="M26 52c6-10 12-14 18-4M74 52c-6-10-12-14-18-4"/><path d="M18 70c6 2 10 6 12 12M82 70c-6 2-10 6-12 12"/></g><path d="M30 24l1.4 3.6 3.6.4-2.7 2.3.8 3.6-3.1-2-3.1 2 .8-3.6-2.7-2.3 3.6-.4z" fill="#c9a24a"/><path d="M70 20l1.4 3.6 3.6.4-2.7 2.3.8 3.6-3.1-2-3.1 2 .8-3.6-2.7-2.3 3.6-.4z" fill="#c9a24a"/>`,
+ emperor:`<path d="M24 48c-8-6-6-18 3-18 5 0 8 4 8 9" fill="none" stroke="#3f3226" stroke-width="2"/><path d="M76 48c8-6 6-18-3-18-5 0-8 4-8 9" fill="none" stroke="#3f3226" stroke-width="2"/><rect x="26" y="56" width="48" height="54" rx="4" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><path d="M26 56l8-10h32l8 10" fill="#e0c184" stroke="#3f3226" stroke-width="1.2"/><circle cx="50" cy="72" r="8" fill="#f7ecd9" stroke="#3f3226" stroke-width="1.2"/><path d="M46 70h8M50 74v6" stroke="#3f3226" stroke-width="1.4"/><path d="M32 110l10-16 8 9 8-13 10 20z" fill="#a98d64"/><path d="M50 40v-8M46 34h8" stroke="#8a6a2f" stroke-width="1.6"/>`,
+ hierophant:`<path d="M50 18v66M36 36h28M38 52h24M40 68h20" stroke="#8a6a2f" stroke-width="2.4" stroke-linecap="round"/><path d="M34 92c-7 5-7 18 7 18s14-13 7-18" fill="none" stroke="#3f3226" stroke-width="1.5"/><path d="M66 92c7 5 7 18-7 18s-14-13-7-18" fill="none" stroke="#3f3226" stroke-width="1.5"/><circle cx="50" cy="26" r="3" fill="#c9a24a"/><path d="M24 116h52" stroke="#3f3226" stroke-width="1.4"/>`,
+ lovers:`<circle cx="50" cy="26" r="11" fill="#f0c25a" stroke="#b58a33" stroke-width="1.2"/><g stroke="#b58a33" stroke-width="1"><path d="M50 11v-4M50 45v-4M35 26h-4M69 26h-4M39 15l-3-3M61 37l3 3M61 15l3-3M39 37l-3 3"/></g><circle cx="36" cy="78" r="11" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><circle cx="64" cy="78" r="11" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><path d="M36 89v22M64 89v22M28 96l8-5 8 5M56 96l8-5 8 5" stroke="#3f3226" stroke-width="1.5" fill="none"/><path d="M50 56c-6-5-11-8-11-13 0-4 3-6 6-6 3 0 4 2 5 3 1-1 2-3 5-3 3 0 6 2 6 6 0 5-5 8-11 13z" fill="#cf5a3e"/>`,
+ chariot:`<path d="M22 58l8-18h40l8 18z" fill="#e0c184" stroke="#3f3226" stroke-width="1.2"/><rect x="26" y="58" width="48" height="30" rx="3" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><circle cx="36" cy="98" r="9" fill="none" stroke="#3f3226" stroke-width="2"/><circle cx="64" cy="98" r="9" fill="none" stroke="#3f3226" stroke-width="2"/><path d="M36 89v18M27 98h18M64 89v18M55 98h18" stroke="#3f3226" stroke-width="1"/><path d="M50 24l2 5 5 .5-4 3.5 1.2 5-4.2-2.6-4.2 2.6L47.9 33l-4-3.5 5-.5z" fill="#c9a24a"/><path d="M32 74h36" stroke="#8a6a2f" stroke-width="1.2"/><path d="M14 112h72" stroke="#3f3226" stroke-width="1.4"/>`,
+ strength:`<circle cx="50" cy="74" r="22" fill="#e9cd8b" stroke="#8a6a2f" stroke-width="1.4"/><path d="M50 52c11 0 20 9 20 20-3-6-8-9-13-9 3 3 4 7 3 11-2-5-6-8-10-8 2 3 2 6 1 9-2-5-6-7-11-7-5 0-9 3-11 8-1-12 9-24 21-24z" fill="#d9a94e"/><circle cx="43" cy="70" r="2.4" fill="#3f3226"/><circle cx="57" cy="70" r="2.4" fill="#3f3226"/><path d="M44 80c2 3 4 4 6 4s4-1 6-4" stroke="#3f3226" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M38 34c-7 0-7 11 0 11s9-11 19-11 6 11 0 11-12-11-19-11z" fill="none" stroke="#8a6a2f" stroke-width="1.6"/>`,
+ hermit:`<path d="M36 46c0-14 6-22 14-22s14 8 14 22v46H36z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><ellipse cx="50" cy="44" rx="7" ry="8" fill="#f7ecd9" stroke="#3f3226" stroke-width="1.1"/><circle cx="68" cy="72" r="10" fill="#f0c25a" stroke="#8a6a2f" stroke-width="1.2"/><path d="M68 60v-6M68 84v4" stroke="#8a6a2f" stroke-width="1.2"/><path d="M62 72h12M68 66v12" stroke="#b58a33" stroke-width="1"/><path d="M28 112h44M32 104l-6 8M68 104l6 8" stroke="#3f3226" stroke-width="1.4"/><path d="M50 16l1.4 3.6 3.6.4-2.7 2.3.8 3.6-3.1-2-3.1 2 .8-3.6-2.7-2.3 3.6-.4z" fill="#c9a24a"/>`,
+ wheel:`<circle cx="50" cy="66" r="32" fill="none" stroke="#8a6a2f" stroke-width="2.4"/><circle cx="50" cy="66" r="23" fill="none" stroke="#b58a33" stroke-width="1" stroke-dasharray="2 5"/><circle cx="50" cy="66" r="11" fill="#e9cd8b" stroke="#3f3226" stroke-width="1.3"/><g stroke="#8a6a2f" stroke-width="1.6"><path d="M50 34v64M18 66h64M27 43l46 46M73 43l-46 46"/></g><circle cx="50" cy="66" r="4" fill="#cf5a3e"/>`,
+ justice:`<path d="M50 20v86" stroke="#3f3226" stroke-width="2"/><path d="M34 30h32" stroke="#3f3226" stroke-width="2.4"/><path d="M50 20l4 6h-8z" fill="#c9a24a"/><path d="M34 30v10M66 30v10" stroke="#8a6a2f" stroke-width="1.2"/><path d="M22 40a12 12 0 0 0 24 0z" fill="none" stroke="#3f3226" stroke-width="1.4"/><path d="M54 40a12 12 0 0 0 24 0z" fill="none" stroke="#3f3226" stroke-width="1.4"/><path d="M22 40h24M54 40h24" stroke="#3f3226" stroke-width="1.2"/><circle cx="50" cy="112" r="5" fill="#c9a24a"/>`,
+ hanged:`<path d="M24 24h52M50 24v22" stroke="#3f3226" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="52" r="7" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><path d="M50 59v24M50 66l-11 12M50 66l11 12" stroke="#3f3226" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="50" cy="54" r="16" fill="none" stroke="#c9a24a" stroke-width="1" stroke-dasharray="2 3"/><path d="M22 66c6-4 10-4 14 0s10 4 14 0" stroke="#8a6a2f" stroke-width="1" fill="none"/>`,
+ death:`<path d="M24 96V72h12v24zM64 96V72h12v24z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><circle cx="50" cy="46" r="13" fill="#f7ecd9" stroke="#3f3226" stroke-width="1.3"/><circle cx="45" cy="44" r="2.2" fill="#3f3226"/><circle cx="55" cy="44" r="2.2" fill="#3f3226"/><path d="M46 52h8" stroke="#3f3226" stroke-width="1.4"/><path d="M30 116l18-40" stroke="#3f3226" stroke-width="2.4" stroke-linecap="round"/><path d="M22 78c14 6 28 6 42 0" stroke="#3f3226" stroke-width="2.4" fill="none"/><circle cx="50" cy="70" r="5" fill="#f0c25a"/><path d="M72 60c3-3 6 0 4 3-2 2-4 1-4-3z" fill="#fffaf1" stroke="#8a6a2f"/>`,
+ temperance:`<path d="M50 26v52" stroke="#3f3226" stroke-width="1.8"/><circle cx="50" cy="22" r="6" fill="#f0c25a" stroke="#8a6a2f" stroke-width="1.1"/><path d="M50 34l-16 12v10h32V46z" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><path d="M30 72h14l-7 16z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><path d="M56 72h14l-7 16z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><path d="M37 74c6 8 14 8 19 0" stroke="#4b6f9e" stroke-width="1.6" fill="none"/><path d="M38 96c-6 6-2 14 6 12M62 96c6 6 2 14-6 12" stroke="#8a6a2f" stroke-width="1.2" fill="none"/><path d="M26 112c8-4 14-4 24 0s16 4 24 0" stroke="#4b6f9e" stroke-width="1.4" fill="none"/>`,
+ devil:`<path d="M50 40l14 10-5 17H41l-5-17z" fill="none" stroke="#3f3226" stroke-width="2"/><path d="M41 67l9-14 9 14z" fill="#3f3226"/><path d="M26 34c-8-8-2-20 8-16M74 34c8-8 2-20-8-16" fill="none" stroke="#3f3226" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="52" r="2.6" fill="#3f3226"/><circle cx="66" cy="52" r="2.6" fill="#3f3226"/><path d="M32 96c5-7 12-7 18 0M50 96c5-7 12-7 18 0" fill="none" stroke="#8a6a2f" stroke-width="1.6"/><path d="M30 106h40" stroke="#3f3226" stroke-width="1.6"/><circle cx="50" cy="112" r="3" fill="#cf5a3e"/>`,
+ tower:`<path d="M34 112V50h32v62z" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.3"/><path d="M32 50l3-10h30l3 10" fill="#e0c184" stroke="#3f3226" stroke-width="1.2"/><path d="M58 14l-11 26h9l-7 22 20-30h-10z" fill="#f0c25a" stroke="#8a6a2f" stroke-width="1.2"/><path d="M42 68h8v12h-8z" fill="#8a6a2f"/><path d="M46 80v10" stroke="#8a6a2f" stroke-width="1.2"/><path d="M20 112h60" stroke="#3f3226" stroke-width="1.4"/><path d="M24 36l3 5M76 30l-3 5" stroke="#b58a33" stroke-width="1.2"/>`,
+ star:`<path d="M50 20l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" fill="#f0c25a" stroke="#b58a33" stroke-width="1.2"/><g fill="#c9a24a"><circle cx="24" cy="26" r="2"/><circle cx="76" cy="24" r="2"/><circle cx="20" cy="54" r="1.6"/><circle cx="82" cy="56" r="1.6"/><circle cx="34" cy="12" r="1.4"/><circle cx="66" cy="12" r="1.4"/><circle cx="50" cy="72" r="1.6"/></g><path d="M34 84v22M66 84v22" stroke="#4b6f9e" stroke-width="2"/><path d="M20 112c8-4 14-4 24 0s16 4 24 0 10-4 14-2" stroke="#4b6f9e" stroke-width="1.4" fill="none"/><circle cx="34" cy="80" r="4" fill="#e7d3ad" stroke="#3f3226"/><circle cx="66" cy="80" r="4" fill="#e7d3ad" stroke="#3f3226"/>`,
+ moon:`<path d="M50 14a20 20 0 1 0 0 40 24 24 0 0 1 0-40z" fill="#e9cd8b" stroke="#8a6a2f" stroke-width="1.2"/><circle cx="40" cy="30" r="1.8" fill="#3f3226"/><path d="M38 38c3 3 6 3 9 0" stroke="#3f3226" stroke-width="1.2" fill="none"/><rect x="18" y="64" width="10" height="34" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><rect x="72" y="64" width="10" height="34" fill="#dcc9a2" stroke="#3f3226" stroke-width="1.2"/><path d="M50 66c-8 12-14 22-24 42M50 66c8 12 14 22 24 42" stroke="#8a6a2f" stroke-width="1.2" fill="none"/><path d="M20 112c8-4 14-4 24 0s16 4 24 0 10-4 14-2" stroke="#4b6f9e" stroke-width="1.4" fill="none"/><circle cx="50" cy="84" r="3" fill="#c9a24a"/>`,
+ sun:`<circle cx="50" cy="48" r="19" fill="#f0c25a" stroke="#b58a33" stroke-width="1.3"/><g stroke="#b58a33" stroke-width="1.4" stroke-linecap="round"><path d="M50 20V10M50 76v10M22 48H12M78 48h10M30 28l-7-7M70 68l7 7M70 28l7-7M30 68l-7 7"/></g><circle cx="43" cy="44" r="2.4" fill="#3f3226"/><circle cx="57" cy="44" r="2.4" fill="#3f3226"/><path d="M43 55c3 3 8 3 11 0" stroke="#3f3226" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="7" fill="#d9a94e"/><g stroke="#8a6a2f" stroke-width="1.2"><path d="M50 107v14M42 100l-8-3M58 100l8-3M43 108l-6 6M57 108l6 6"/></g>`,
+ judgement:`<path d="M50 20c-8 0-14 6-16 14 6-4 12-4 16 0 4-4 10-4 16 0-2-8-8-14-16-14z" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.2"/><path d="M30 62l28-10 6 6-28 12z" fill="#e0c184" stroke="#3f3226" stroke-width="1.2"/><path d="M64 52l10-6v20l-10-6" fill="#e0c184" stroke="#3f3226" stroke-width="1.2"/><path d="M28 70l-6 12M40 74l-4 12" stroke="#b58a33" stroke-width="1.4"/><circle cx="38" cy="94" r="5" fill="#f7ecd9" stroke="#3f3226"/><circle cx="58" cy="94" r="5" fill="#f7ecd9" stroke="#3f3226"/><path d="M38 99v13M58 99v13M30 112h16M50 112h16" stroke="#3f3226" stroke-width="1.5"/>`,
+ world:`<ellipse cx="50" cy="66" rx="27" ry="40" fill="none" stroke="#b58a33" stroke-width="2"/><g stroke="#4f7d5c" stroke-width="1.6" fill="none"><path d="M26 40c4 4 4 10 0 14M74 40c-4 4-4 10 0 14M24 66c4 4 4 10 0 14M76 66c-4 4-4 10 0 14"/></g><circle cx="50" cy="44" r="8" fill="#e7d3ad" stroke="#3f3226" stroke-width="1.1"/><path d="M50 52v22M41 60l9-6 9 6M45 74l-5 14M55 74l5 14" stroke="#3f3226" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="22" r="3.4" fill="#c9a24a"/><circle cx="70" cy="22" r="3.4" fill="#c9a24a"/><circle cx="30" cy="112" r="3.4" fill="#c9a24a"/><circle cx="70" cy="112" r="3.4" fill="#c9a24a"/>`
+};
+const TAROT_CARDS=[
+{n:0,ko:'바보',en:'THE FOOL',art:'fool',kwU:['새로운 시작','순수','모험'],kwR:['무모함','회피','경솔'],
+ up:'아직 아무것도 정해지지 않았다는 것이 이 카드의 힘입니다. 짐을 가볍게 하고 첫걸음을 떼면, 걱정했던 것보다 길이 순하게 열립니다. 완벽한 준비보다 지금의 용기가 먼저입니다.',
+ revText:'시작하려다 멈춰 있거나, 반대로 아무 생각 없이 뛰어들고 있습니다. 두 경우 모두 중심이 흔들린 상태라, 하루만 더 살펴보고 결정해도 늦지 않습니다.',
+loveU:'새로운 인연이 예고됩니다. 계산 없이 다가갈 때 마음이 통합니다.',loveR:'설렘에 앞서 상대를 너무 이상하게 그려 두고 있지는 않은지 돌아보세요.',
+moneyU:'작게 시작한 일이 뜻밖의 수입으로 이어집니다. 첫 지출은 가볍게.',moneyR:'충동 지출과 즉흥 투자를 조심하세요. 오늘은 지갑을 닫아 두는 편이 낫습니다.',
+workU:'새 프로젝트, 새 자리, 새 공부를 시작하기에 가장 좋은 때입니다.',workR:'준비 없는 도전은 시간만 잃습니다. 계획서 한 장을 먼저 쓰세요.',
+advU:'오늘은 ‘일단 해 보는’ 쪽이 답입니다.',advR:'멈춰야 할 때와 나아가야 할 때를 구분하세요.'},
+{n:1,ko:'마법사',en:'THE MAGICIAN',art:'magician',kwU:['의지','창조','실행력'],kwR:['속임수','분산','말뿐'],
+ up:'필요한 도구는 이미 당신 손안에 있습니다. 무엇을 만들지 분명히 정하면 생각이 곧 결과로 바뀌는 시기입니다. 말과 행동이 일치할 때 가장 강한 힘이 나옵니다.',
+ revText:'재주는 많은데 방향이 없어 힘이 흩어지고 있습니다. 또는 말은 앞서는데 실행이 따라오지 않습니다. 하나만 골라 끝까지 밀어 보세요.',
+loveU:'먼저 다가가고 먼저 표현할 때 관계가 열립니다. 솔직한 말이 무기입니다.',loveR:'말로만 하는 약속은 관계를 식게 합니다. 행동으로 보여 주세요.',
+moneyU:'내 기술과 아이디어를 값으로 바꾸기 좋은 때입니다. 견적을 내 보세요.',moneyR:'큰 수익을 약속하는 제안은 한 번 더 의심해 보세요.',
+workU:'기획·발표·협상에서 능력이 드러납니다. 이름을 걸고 나서세요.',workR:'여러 일을 동시에 벌이면 어느 것도 남지 않습니다.',
+advU:'오늘 하나만 정해서 끝까지 해 보세요.',advR:'재주를 자랑하기보다 결과로 말하세요.'},
+{n:2,ko:'여사제',en:'THE HIGH PRIESTESS',art:'priestess',kwU:['직관','침묵','내면'],kwR:['불안','회피','숨김'],
+ up:'아직 말할 때가 아닙니다. 답은 이미 마음속에 있으니, 밖에서 확인받으려 애쓰지 않아도 됩니다. 조용히 관찰하는 시간이 다음 수를 정확하게 만듭니다.',
+ revText:'직감을 무시하고 남의 말에 휘둘리고 있습니다. 또는 중요한 것을 숨기고 있습니다. 숨길수록 불안이 커지니, 신뢰하는 한 사람에게는 털어놓으세요.',
+loveU:'말보다 분위기로 통하는 단계입니다. 서두르지 말고 상대를 관찰하세요.',loveR:'숨기는 마음이 관계를 어렵게 만듭니다. 작은 것부터 솔직해지세요.',
+moneyU:'섣불리 결정하지 말고 정보를 모으세요. 곧 답이 보입니다.',moneyR:'확인되지 않은 정보로 움직이면 손해가 생깁니다.',
+workU:'조용히 실력을 쌓는 시기입니다. 드러내기보다 준비하세요.',workR:'회피하던 일이 있다면 오늘 하나는 마주해야 합니다.',
+advU:'오늘은 말보다 듣는 쪽이 유리합니다.',advR:'직감이 경고하면 그 신호를 무시하지 마세요.'},
+{n:3,ko:'여황제',en:'THE EMPRESS',art:'empress',kwU:['풍요','돌봄','결실'],kwR:['과잉','의존','정체'],
+ up:'심고 가꾼 것이 눈에 보이게 자라는 시기입니다. 사람과 일 모두에 온기를 나누면 그만큼 돌아옵니다. 몸과 마음을 채우는 일도 성과의 일부입니다.',
+ revText:'돌봄이 지나쳐 상대를 막거나, 반대로 나를 돌보지 못해 비어 있습니다. 주는 만큼 받는 연습이 필요합니다.',
+loveU:'관계가 무르익고 애정이 깊어집니다. 함께 먹고 쉬는 시간이 약이 됩니다.',loveR:'과한 간섭과 의존이 서로를 지치게 합니다. 적당한 거리를 두세요.',
+moneyU:'수입이 늘고 씀씀이도 자연스럽게 커집니다. 좋은 소비입니다.',moneyR:'쾌락적 지출이 새는 구멍이 됩니다. 예산을 먼저 정하세요.',
+workU:'사람을 키우고 결과를 거두는 자리에서 성과가 납니다.',workR:'혼자 다 하려는 마음이 일을 정체시킵니다.',
+advU:'오늘은 나와 가까운 사람을 먼저 챙기세요.',advR:'주는 것만큼 받는 것도 허락하세요.'},
+{n:4,ko:'황제',en:'THE EMPEROR',art:'emperor',kwU:['질서','책임','안정'],kwR:['고집','통제','경직'],
+ up:'기준을 세우고 규칙을 정할 때 일이 안정됩니다. 책임을 지는 자리에 서면 사람들이 따릅니다. 오늘은 결정을 미루지 말고 선을 그으세요.',
+ revText:'통제하려는 마음이 강해지거나, 반대로 책임을 회피하고 있습니다. 내 방식만 옳다는 생각을 한 번 의심해 보세요.',
+loveU:'관계를 안정시키고 약속을 분명히 하기 좋습니다. 책임 있는 태도가 매력입니다.',loveR:'고집과 통제가 상대를 숨 막히게 합니다. 한 번 양보해 보세요.',
+moneyU:'장기 계획과 고정 수입을 다지기 좋은 날입니다.',moneyR:'큰 지출을 혼자 결정하지 마세요. 검토가 필요합니다.',
+workU:'조직·관리·책임의 자리에서 힘이 납니다. 결단을 내리세요.',workR:'규칙만 앞세우면 사람이 떠납니다. 설명을 곁들이세요.',
+advU:'오늘은 선을 긋고 지킬 것을 지키세요.',advR:'유연함이 강함보다 오래갑니다.'},
+{n:5,ko:'교황',en:'THE HIEROPHANT',art:'hierophant',kwU:['배움','전통','조언'],kwR:['형식','고정관념','반항'],
+ up:'혼자 답을 찾기보다 배운 사람의 조언이 힘이 됩니다. 검증된 방식으로 가면 실수가 줄어듭니다. 배움에 쓴 시간이 곧 자산이 됩니다.',
+ revText:'형식에 매여 본질을 놓치고 있거나, 반대로 무조건 틀을 깨려 합니다. 둘 다 손해입니다. 왜 그 규칙이 생겼는지 먼저 물어보세요.',
+loveU:'소개나 주선으로 인연이 닿기 좋습니다. 진지한 관계로 가는 흐름입니다.',loveR:'형식적인 관계에 머물러 마음이 깊어지지 않고 있습니다.',
+moneyU:'자격·교육·계약처럼 검증된 통로에서 이득이 옵니다.',moneyR:'검증되지 않은 조언에 돈을 걸지 마세요.',
+workU:'선배·멘토의 도움이 결정적입니다. 먼저 물어보세요.',workR:'관행이 발목을 잡으면 이유를 확인하고 바꾸세요.',
+advU:'오늘은 물어보는 사람이 이깁니다.',advR:'틀을 깨기 전에 틀을 이해하세요.'},
+{n:6,ko:'연인',en:'THE LOVERS',art:'lovers',kwU:['선택','인연','조화'],kwR:['갈등','우유부단','불균형'],
+ up:'마음이 가는 쪽을 고르는 순간입니다. 논리보다 진심이 답이 될 때이며, 그 선택이 사람과의 인연을 깊게 만듭니다. 관계에서는 솔직함이 가장 좋은 전략입니다.',
+ revText:'두 마음 사이에서 결정을 미루고 있습니다. 또는 관계의 균형이 무너져 한쪽만 애쓰고 있습니다. 불편해도 말해야 오래갑니다.',
+loveU:'인연이 깊어지는 때입니다. 마음을 분명히 표현하세요.',loveR:'갈등을 피하려다 더 멀어집니다. 지금 말해야 합니다.',
+moneyU:'함께하는 일에서 이득이 납니다. 공동의 목표를 세우세요.',moneyR:'이해관계가 엇갈립니다. 몫을 미리 정하세요.',
+workU:'협업과 파트너십이 잘 풀립니다. 역할을 나누면 두 배입니다.',workR:'어느 쪽도 결정하지 못해 일이 멈춰 있습니다.',
+advU:'오늘은 마음이 가는 쪽을 고르세요.',advR:'미루는 것도 하나의 선택입니다. 그 결과를 받아들이세요.'},
+{n:7,ko:'전차',en:'THE CHARIOT',art:'chariot',kwU:['추진','승부','집중'],kwR:['폭주','방향 상실','지연'],
+ up:'속도를 내면 이기는 시기입니다. 목표를 하나로 좁히고 앞만 보면 장애물이 비켜 갑니다. 오늘의 결단이 흐름을 바꿉니다.',
+ revText:'속도만 앞서 방향을 잃었거나, 반대로 힘이 빠져 멈춰 있습니다. 잠깐 세워 지도를 확인하세요.',
+loveU:'먼저 고백하고 먼저 움직이면 관계가 진전됩니다.',loveR:'밀어붙이면 상대가 물러납니다. 속도를 줄이세요.',
+moneyU:'목표 금액을 정하면 달성이 빨라집니다.',moneyR:'급한 투자·결제는 손실로 이어집니다.',
+workU:'경쟁에서 앞서기 좋은 날입니다. 마감을 걸고 밀어붙이세요.',workR:'무리한 일정이 실수를 만듭니다. 우선순위를 다시 정하세요.',
+advU:'오늘은 하나에 집중해 끝내세요.',advR:'멈춰서 방향을 확인하는 것도 전진입니다.'},
+{n:8,ko:'힘',en:'STRENGTH',art:'strength',kwU:['용기','인내','다스림'],kwR:['자신감 저하','조급함','소모'],
+ up:'세게 누르는 힘이 아니라 부드럽게 다스리는 힘이 통하는 때입니다. 감정을 알아차리고 달래면, 어려운 일도 생각보다 수월하게 풀립니다.',
+ revText:'자신감이 흔들리거나 조급함이 앞서고 있습니다. 스스로를 몰아세우면 더 힘들어지니, 작은 성취부터 쌓으세요.',
+loveU:'기다림과 인내가 관계를 깊게 만듭니다. 부드러운 표현이 통합니다.',loveR:'불안을 상대에게 쏟아내면 관계가 지칩니다. 먼저 나를 다독이세요.',
+moneyU:'꾸준함이 결국 이깁니다. 지금의 저축을 유지하세요.',moneyR:'조급한 투자와 과소비를 경계하세요.',
+workU:'어려운 협상·갈등을 부드럽게 풀어낼 수 있습니다.',workR:'체력과 집중력이 떨어져 있습니다. 쉬어 가세요.',
+advU:'오늘은 부드럽게, 그러나 포기하지 마세요.',advR:'나 자신에게 먼저 친절하세요.'},
+{n:9,ko:'은둔자',en:'THE HERMIT',art:'hermit',kwU:['성찰','거리두기','지혜'],kwR:['고립','회피','정체'],
+ up:'잠시 물러나 자신을 들여다볼 때입니다. 사람들 사이에서보다 혼자 정리할 때 답이 보입니다. 오늘의 침묵이 다음 달의 방향을 만듭니다.',
+ revText:'혼자 있는 시간이 지나쳐 사람과 멀어지고 있거나, 반대로 혼자를 두려워해 계속 밖으로 나가고 있습니다. 균형이 필요합니다.',
+loveU:'관계를 잠시 정리하고 마음을 확인하기 좋습니다.',loveR:'회피가 습관이 되면 상대는 기다리다 지칩니다.',
+moneyU:'지출을 점검하고 새는 곳을 찾기 좋은 때입니다.',moneyR:'혼자 판단한 결정이 후회로 남을 수 있습니다.',
+workU:'연구·정리·기획처럼 혼자 깊이 파는 일에 좋습니다.',workR:'도움을 거절하면 일이 더뎌집니다.',
+advU:'오늘은 한 시간만 조용히 나를 들여다보세요.',advR:'혼자가 편하다는 이유로 사람을 밀어내지 마세요.'},
+{n:10,ko:'운명의 수레바퀴',en:'WHEEL OF FORTUNE',art:'wheel',kwU:['전환','기회','흐름'],kwR:['정체','반복','타이밍 어긋남'],
+ up:'흐름이 바뀌는 지점에 와 있습니다. 노력의 방향이 맞으면 한 번에 판이 뒤집힐 수 있으니, 오는 기회를 잡으세요. 운은 준비된 사람에게 붙습니다.',
+ revText:'같은 자리에서 맴돌고 있거나 타이밍이 어긋나고 있습니다. 흐름을 거스르지 말고 잠시 기다렸다 다시 움직이세요.',
+loveU:'뜻밖의 만남이나 관계의 전환이 생깁니다. 열린 태도가 인연을 부릅니다.',loveR:'반복되는 갈등의 고리를 끊어야 합니다. 같은 방식은 같은 결과를 냅니다.',
+moneyU:'뜻밖의 수입이나 기회가 옵니다. 준비되어 있으면 잡습니다.',moneyR:'운에 기대는 결정은 위험합니다. 계산기부터 두드리세요.',
+workU:'자리나 환경이 바뀌는 신호입니다. 변화를 두려워하지 마세요.',workR:'때가 아닙니다. 실력을 쌓으며 기다리세요.',
+advU:'오늘은 오는 기회를 놓치지 마세요.',advR:'같은 실수를 반복하고 있지 않은지 돌아보세요.'},
+{n:11,ko:'정의',en:'JUSTICE',art:'justice',kwU:['균형','공정','결과'],kwR:['편향','회피','불균형'],
+ up:'원인과 결과가 정직하게 돌아오는 때입니다. 감정보다 사실로 판단하면 옳은 결론이 나옵니다. 계약과 약속은 문서로 남기세요.',
+ revText:'한쪽으로 치우친 판단이나 회피가 문제를 키우고 있습니다. 불리하더라도 사실을 인정하는 것이 가장 빠른 길입니다.',
+loveU:'관계의 균형을 맞추기 좋은 때입니다. 서로의 조건을 솔직히 이야기하세요.',loveR:'한쪽만 참는 관계는 오래가지 않습니다. 불균형을 말로 꺼내세요.',
+moneyU:'계약·정산·세금처럼 정확함이 필요한 일에 좋습니다.',moneyR:'부정확한 계산이 손실을 부릅니다. 영수증을 확인하세요.',
+workU:'평가와 심사에서 공정한 결과가 나옵니다.',workR:'편법은 결국 돌아옵니다. 정석으로 가세요.',
+advU:'오늘은 사실과 감정을 분리해서 판단하세요.',advR:'회피하지 말고 마주 앉으세요.'},
+{n:12,ko:'매달린 사람',en:'THE HANGED MAN',art:'hanged',kwU:['멈춤','관점 전환','기다림'],kwR:['헛된 희생','답답함','미련'],
+ up:'지금은 움직이지 않는 것이 답입니다. 멈춰서 다른 각도로 보면 전혀 다른 해결책이 보입니다. 기다림도 전략입니다.',
+ revText:'의미 없는 희생을 계속하고 있거나, 이미 끝난 일에 미련이 남아 있습니다. 놓아야 다음이 열립니다.',
+loveU:'관계를 서두르지 말고 상대의 입장에서 보세요. 그 사이 답이 옵니다.',loveR:'참기만 하는 관계라면 이유를 물어야 합니다.',
+moneyU:'투자 결정을 미루고 관망하기 좋습니다.',moneyR:'손절할 때를 놓치고 있지 않은지 확인하세요.',
+workU:'당장 결론을 내지 않아도 됩니다. 정보를 더 모으세요.',workR:'헛수고가 반복되고 있다면 방식을 바꾸세요.',
+advU:'오늘은 아무것도 하지 않는 선택을 해 보세요.',advR:'붙잡고 있는 것을 하나 놓아 보세요.'},
+{n:13,ko:'죽음',en:'DEATH',art:'death',kwU:['끝과 시작','정리','변화'],kwR:['미련','정체','두려움'],
+ up:'하나가 끝나야 다음이 시작됩니다. 오래된 습관·관계·일을 정리하면 그 자리에 새것이 들어옵니다. 두려워하지 않아도 되는 변화입니다.',
+ revText:'끝난 것을 붙잡고 있어 새로운 것이 들어오지 못합니다. 또는 변화가 두려워 제자리에 머물고 있습니다.',
+loveU:'관계의 국면이 바뀝니다. 끝날 것은 끝내야 새 인연이 옵니다.',loveR:'미련이 다음을 막고 있습니다. 정리할 마음부터 정리하세요.',
+moneyU:'불필요한 지출과 구독을 정리하면 돈이 보입니다.',moneyR:'손실을 인정하지 못해 더 잃고 있습니다.',
+workU:'역할이나 환경이 바뀌는 전환점입니다. 받아들이세요.',workR:'떠날 때를 놓치면 더 힘들어집니다.',
+advU:'오늘 하나를 정리하고 버리세요.',advR:'끝을 두려워하지 말고 마무리하세요.'},
+{n:14,ko:'절제',en:'TEMPERANCE',art:'temperance',kwU:['조화','균형','회복'],kwR:['과함','불균형','조급함'],
+ up:'섞어서 알맞게 맞추는 힘이 필요한 때입니다. 일과 휴식, 주는 것과 받는 것의 균형을 잡으면 컨디션도 관계도 좋아집니다.',
+ revText:'한쪽으로 과하게 쏠려 있거나 회복이 늦어지고 있습니다. 무리한 일정 하나를 빼면 절반이 해결됩니다.',
+loveU:'서로의 속도를 맞추면 관계가 편안해집니다.',loveR:'감정 기복과 과한 요구가 관계를 흔듭니다.',
+moneyU:'수입과 지출의 균형을 맞추기 좋은 날입니다.',moneyR:'과소비와 과도한 절약 모두 좋지 않습니다.',
+workU:'여러 일을 조율하는 자리에서 능력이 드러납니다.',workR:'일정이 과부하입니다. 하나를 미루세요.',
+advU:'오늘은 일과 휴식의 비율을 맞추세요.',advR:'무리한 일정을 하나 줄이세요.'},
+{n:15,ko:'악마',en:'THE DEVIL',art:'devil',kwU:['집착','욕망','유혹'],kwR:['해방','깨달음','단절'],
+ up:'끊고 싶은데 끊지 못하는 것이 있다면, 그것이 지금 당신을 묶고 있습니다. 욕망 자체가 나쁜 것이 아니라 그것에 지배당하는 것이 문제입니다.',
+ revText:'묶여 있던 것에서 벗어나는 힘이 생깁니다. 습관을 끊거나 관계의 그늘에서 나올 수 있는 때입니다.',
+loveU:'강한 끌림이 있지만 집착으로 변하지 않도록 조심하세요.',loveR:'의존적인 관계에서 벗어날 용기가 생깁니다.',
+moneyU:'쉽게 오는 돈에는 대가가 따릅니다. 유혹을 경계하세요.',moneyR:'빚이나 구독 같은 고정 지출을 정리할 때입니다.',
+workU:'성과에 대한 압박이 큽니다. 목표를 다시 정의하세요.',workR:'묶여 있던 조건에서 벗어날 수 있습니다.',
+advU:'오늘은 끊고 싶은 것 하나를 정하세요.',advR:'이제는 놓아도 됩니다.'},
+{n:16,ko:'탑',en:'THE TOWER',art:'tower',kwU:['충격','붕괴','깨어남'],kwR:['위기 회피','점진적 변화','불안'],
+ up:'예상하지 못한 일이 흔들어 놓을 수 있습니다. 하지만 무너지는 것은 원래 단단하지 않았던 것입니다. 재건축의 시작으로 보세요.',
+ revText:'큰 충격은 피했지만 불안이 남아 있습니다. 스스로 손볼 수 있는 부분을 지금 고치면 더 큰 일을 막습니다.',
+loveU:'쌓아 온 오해가 한 번에 드러날 수 있습니다. 숨기지 마세요.',loveR:'관계의 균열을 외면하지 말고 지금 보수하세요.',
+moneyU:'예상 밖 지출에 대비해 여유 자금을 두세요.',moneyR:'작은 균열이 큰 손실이 되기 전에 점검하세요.',
+workU:'갑작스러운 변경이 생깁니다. 유연하게 대응하세요.',workR:'무너진 것을 탓하기보다 다시 세우세요.',
+advU:'오늘은 계획에 여유를 두세요.',advR:'작은 균열을 오늘 메우세요.'},
+{n:17,ko:'별',en:'THE STAR',art:'star',kwU:['희망','치유','영감'],kwR:['실망','회의','기대 과다'],
+ up:'어둠이 걷히고 방향이 보입니다. 바라는 일이 서서히 현실로 다가오니, 조급해하지 말고 한 걸음씩 가세요. 치유가 필요한 때이기도 합니다.',
+ revText:'기대가 컸던 만큼 실망이 남아 있거나, 스스로를 믿지 못하고 있습니다. 작은 것부터 다시 해 보세요.',
+loveU:'진심이 통하는 인연이 다가옵니다. 있는 그대로의 모습이 매력입니다.',loveR:'이상과 현실의 간격을 인정해야 관계가 편해집니다.',
+moneyU:'서서히 회복되는 흐름입니다. 꾸준함이 답입니다.',moneyR:'한 번에 만회하려는 마음이 위험합니다.',
+workU:'오래 준비한 일이 빛을 보기 시작합니다.',workR:'자신감을 회복하는 것이 먼저입니다.',
+advU:'오늘은 작은 희망 하나를 붙잡으세요.',advR:'기대를 낮추면 회복이 빨라집니다.'},
+{n:18,ko:'달',en:'THE MOON',art:'moon',kwU:['불안','직감','무의식'],kwR:['혼란 해소','진실','해방'],
+ up:'보이는 것이 전부가 아닙니다. 불안과 오해가 겹쳐 있는 때라, 확인하지 않은 것을 사실로 단정하지 마세요. 직감은 맞지만 상상이 덧붙여집니다.',
+ revText:'흐릿하던 것이 서서히 밝혀집니다. 오해가 풀리고 두려움에서 벗어나는 흐름입니다.',
+loveU:'상대의 속마음이 잘 보이지 않습니다. 추측보다 질문하세요.',loveR:'숨겨진 것이 드러나 관계가 정리됩니다.',
+moneyU:'불명확한 정보에 돈을 걸지 마세요.',moneyR:'숨은 지출을 찾아내기 좋은 때입니다.',
+workU:'확인 절차를 두 번 하세요. 오해가 생기기 쉽습니다.',workR:'혼란이 걷히고 판단이 서면 움직이세요.',
+advU:'오늘은 확인하지 않은 것을 믿지 마세요.',advR:'두려움의 실체를 들여다보세요.'},
+{n:19,ko:'태양',en:'THE SUN',art:'sun',kwU:['성취','기쁨','명확'],kwR:['지연','과신','기운 저하'],
+ up:'가장 밝은 카드입니다. 하던 일이 결실을 맺고, 관계도 숨김없이 드러납니다. 자신 있게 나서면 사람들이 따라옵니다.',
+ revText:'기쁨이 조금 늦어지거나, 반대로 지나친 자신감이 발목을 잡습니다. 결과를 서두르지 마세요.',
+loveU:'관계가 밝고 즐거워집니다. 함께 웃는 시간이 사랑을 키웁니다.',loveR:'과한 자신감이나 무관심이 상대를 서운하게 합니다.',
+moneyU:'성과가 수입으로 이어집니다. 당당히 요구하세요.',moneyR:'과신한 투자는 금물입니다.',
+workU:'발표·평가·면접에서 좋은 결과가 나옵니다.',workR:'자만하지 말고 마무리를 확인하세요.',
+advU:'오늘은 자신 있게 나아가세요.',advR:'기쁨을 서두르지 마세요. 곧 옵니다.'},
+{n:20,ko:'심판',en:'JUDGEMENT',art:'judgement',kwU:['부활','소명','결단'],kwR:['후회','미련','판단 보류'],
+ up:'지난 일이 매듭지어지고 새 단계로 넘어가는 때입니다. 미뤄 둔 결정을 지금 내리면 오히려 마음이 가벼워집니다.',
+ revText:'후회가 발목을 잡고 있거나 남의 평가를 지나치게 의식하고 있습니다. 과거의 판결을 다시 쓰지 마세요.',
+loveU:'관계를 재정의할 때입니다. 진심을 말하면 새 국면이 열립니다.',loveR:'지난 일을 계속 꺼내면 관계가 제자리입니다.',
+moneyU:'밀린 정산과 정리가 좋은 결과를 냅니다.',moneyR:'과거의 손실을 만회하려 하지 마세요.',
+workU:'평가·승진·재도전에 좋은 흐름입니다.',workR:'남의 기준보다 내 기준을 세우세요.',
+advU:'오늘 미뤄 둔 결정 하나를 내리세요.',advR:'후회는 결론이 아니라 지나간 감정입니다.'},
+{n:21,ko:'세계',en:'THE WORLD',art:'world',kwU:['완성','성취','순환'],kwR:['미완성','지연','새 출발 준비'],
+ up:'하나의 순환이 완성되는 때입니다. 오래 준비한 일이 마무리되고, 다음 단계로 넘어갈 준비가 됩니다. 이 성취를 충분히 누리세요.',
+ revText:'거의 다 왔는데 마지막 한 걸음이 남아 있습니다. 마무리를 서두르지 말고 끝까지 확인하세요.',
+loveU:'관계가 한 단계 완성됩니다. 결혼·동거 같은 다음 장이 보입니다.',loveR:'마음의 정리가 끝나야 다음으로 갈 수 있습니다.',
+moneyU:'큰 목표의 마무리가 보입니다. 유지가 중요합니다.',moneyR:'마지막 확인을 빠뜨리면 아쉬움이 남습니다.',
+workU:'프로젝트가 마무리되고 성과가 인정받습니다.',workR:'마감 점검을 한 번 더 하세요.',
+advU:'오늘은 해낸 일을 스스로 인정해 주세요.',advR:'마지막 한 조각을 끝내세요.'}
+];
+const TAROT={topic:'general',n:1,cards:[],revealed:[],uid:0};
+function tarotCardByNum(n){ return TAROT_CARDS[n]; }
+function tarotBackSVG(){
+  return `<svg viewBox="0 0 100 130" aria-hidden="true"><rect x="6" y="6" width="88" height="118" rx="6" fill="none" stroke="#e9cd8b" stroke-opacity=".45"/><circle cx="50" cy="65" r="25" fill="none" stroke="#e9cd8b" stroke-opacity=".55"/><path d="M50 40l4 12 12 1-10 7 3 12-9-7-9 7 3-12-10-7 12-1z" fill="#e9cd8b" opacity=".7"/><g fill="#e9cd8b" opacity=".55"><circle cx="50" cy="20" r="1.6"/><circle cx="50" cy="110" r="1.6"/><circle cx="20" cy="65" r="1.6"/><circle cx="80" cy="65" r="1.6"/></g><path d="M28 100c6-4 10-4 14 0s10 4 14 0 8-4 12 0" stroke="#e9cd8b" stroke-opacity=".45" fill="none"/></svg>`;
+}
+function tarotCardHTML(card,flipped,idx,pos){
+  const rev=!!card.rev;
+  const roman=TAROT_ROMAN[card.n];
+  return `<div class="tslot">
+    <div class="tpos">${pos}</div>
+    <div class="tcard ${flipped?'flip':''}" data-tflip="${idx}" role="button" tabindex="0" aria-label="${card.ko} 카드 뒤집기">
+      <div class="tcard-in">
+        <div class="tface tback">${tarotBackSVG()}</div>
+        <div class="tface tfront ${rev?'rev':''}">
+          ${rev?'<span class="trevbadge">역방향</span>':''}
+          <div class="tnum">${roman}</div>
+          <div class="tart"><svg viewBox="0 0 100 132" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${TAROT_ART[card.art]||''}</svg></div>
+          <div class="tname">${card.ko}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function tarotSlotsHTML(){
+  const pos=TAROT.n===1?['오늘의 카드']:['과거','현재','조언'];
+  let h='';
+  for(let i=0;i<TAROT.n;i++){
+    if(TAROT.cards[i]) h+=tarotCardHTML(TAROT.cards[i],TAROT.revealed[i],i,pos[i]);
+    else h+=`<div class="tslot" data-tdraw="1" role="button" tabindex="0"><div class="tpos">${pos[i]}</div><div class="tempty"><span class="tp">✦</span>탭해서<br>카드 뽑기</div></div>`;
+  }
+  return h;
+}
+function tarotReadingHTML(){
+  const n=TAROT.cards.length;
+  if(!n||TAROT.revealed.filter(Boolean).length<n) return '';
+  const pos=n===1?['오늘의 카드']:['과거','현재','조언'];
+  const topic=TAROT.topic;
+  const blocks=TAROT.cards.map((c,i)=>{
+    const rev=!!c.rev;
+    const base=rev?c.revText:c.up;
+    const tline= topic==='love'?(rev?c.loveR:c.loveU) : topic==='money'?(rev?c.moneyR:c.moneyU) : topic==='work'?(rev?c.workR:c.workU) : '';
+    const kws=(rev?c.kwR:c.kwU).map(k=>`<span class="tag">${k}</span>`).join('');
+    return `<div class="treadcard">
+      <div class="treadhd"><span class="p">${pos[i]}</span><span class="n">${c.ko}</span><span class="o">${rev?'역방향':'정방향'}</span></div>
+      <div class="kv" style="margin-top:0;margin-bottom:9px">${kws}</div>
+      <p>${base}</p>
+      ${tline?`<p>${tline}</p>`:''}
+      <div class="talk">${rev?c.advR:c.advU}</div>
+    </div>`;
+  }).join('');
+  let close='';
+  if(n===3){
+    close=`<div class="card" style="margin-top:4px"><h3>세 장을 함께 읽으면</h3><p class="txt">과거의 카드가 지나온 자리를, 현재의 카드가 지금의 상태를, 조언의 카드가 다음 한 걸음을 말합니다. 세 장의 방향이 같다면 그 흐름을 믿고 움직이고, 서로 다르다면 조언의 카드를 기준으로 삼으세요.</p><div class="quote">${TAROT.cards[2].rev?TAROT.cards[2].advR:TAROT.cards[2].advU}</div></div>`;
+  }
+  return `<div class="treading">${blocks}</div>${close}`;
+}
+function renderTarot(){
+  const el=document.getElementById('panel-tarot'); if(!el) return;
+  const topic=TAROT.topic;
+  const done=TAROT.cards.length===TAROT.n && TAROT.revealed.filter(Boolean).length===TAROT.n;
+  const drawn=TAROT.cards.length;
+  el.innerHTML=`
+  <div class="card">
+    <h3>타로 · 22장의 메이저 아르카나</h3>
+    <p class="lead">오늘의 주제를 고르고 카드를 한 장씩 뽑아 보세요. 생년월일 없이 바로 볼 수 있습니다.</p>
+    <div class="tchips">${TAROT_TOPICS.map(t=>`<button type="button" class="tchip ${topic===t.k?'on':''}" data-ttopic="${t.k}">${t.label}</button>`).join('')}</div>
+    <div class="tseg2">
+      <button type="button" class="${TAROT.n===1?'on':''}" data-tspread="1">원카드</button>
+      <button type="button" class="${TAROT.n===3?'on':''}" data-tspread="3">쓰리카드 · 과거·현재·조언</button>
+    </div>
+    <div class="tstage ${TAROT.n===3?'three':''}">${tarotSlotsHTML()}</div>
+    <div class="tactions">
+      ${drawn<TAROT.n?`<button class="btn" data-tdraw="1">카드 뽑기 (${drawn} / ${TAROT.n})</button>
+      <button class="btn ghost" data-tshuffle="1">카드 섞기</button>`
+      :`<button class="btn" data-tshuffle="1">다시 뽑기</button>`}
+    </div>
+    <p class="thint">${drawn<TAROT.n?'덱에서 한 장씩 뽑고, 뽑힌 카드를 탭하면 뒤집힙니다.':'모두 뽑았습니다. 카드를 눌러 해석을 확인하세요.'}</p>
+  </div>
+  <div id="tread">${tarotReadingHTML()}</div>`;
+}
+function tarotReset(reshuffle){
+  TAROT.cards=[]; TAROT.revealed=[]; TAROT.uid++;
+  if(reshuffle) toast('카드를 다시 섞었습니다');
+  renderTarot();
+}
+function tarotDraw(){
+  if(TAROT.cards.length>=TAROT.n){ toast('카드를 모두 뽑았습니다'); return; }
+  const used=TAROT.cards.map(c=>c.n);
+  let pool=TAROT_CARDS.filter(c=>used.indexOf(c.n)<0);
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  TAROT.cards.push(Object.assign({},pick,{rev:Math.random()<0.32}));
+  TAROT.revealed.push(false);
+  renderTarot();
+}
+function tarotFlip(i){
+  if(TAROT.cards[i]==null) return;
+  if(TAROT.revealed[i]) return;
+  TAROT.revealed[i]=true;
+  const cardEl=document.querySelector('.tcard[data-tflip="'+i+'"]');
+  if(cardEl) cardEl.classList.add('flip');
+  const all=TAROT.cards.length===TAROT.n && TAROT.revealed.filter(Boolean).length===TAROT.n;
+  if(all){
+    const tr=document.getElementById('tread');
+    if(tr) tr.innerHTML=tarotReadingHTML();
+    setTimeout(()=>{ const r=document.getElementById('tread'); if(r&&r.firstChild) r.scrollIntoView({behavior:'smooth',block:'start'}); },620);
+  }
+}
+
+/* ===================== MBTI ===================== */
+const MBTI_Q=[
+ {t:'모임에서 처음 보는 사람에게 먼저 말을 거는 편이다.',ax:'EI',d:1},
+ {t:'하루 종일 사람을 상대하면 저녁에는 혼자 있고 싶다.',ax:'EI',d:-1},
+ {t:'생각을 정리할 때 말로 꺼내면서 정리하는 편이다.',ax:'EI',d:1},
+ {t:'약속이 갑자기 취소되면 오히려 편안하다.',ax:'EI',d:-1},
+ {t:'여럿이 모인 자리에서 대화를 이끄는 쪽이다.',ax:'EI',d:1},
+ {t:'전화 통화보다 문자나 메시지가 편하다.',ax:'EI',d:-1},
+ {t:'새로운 장소나 모임에 가면 설렘이 먼저 든다.',ax:'EI',d:1},
+ {t:'사람이 많은 곳에 오래 있으면 기운이 빠진다.',ax:'EI',d:-1},
+ {t:'고민이 생기면 누군가에게 바로 이야기한다.',ax:'EI',d:1},
+ {t:'휴가 때는 조용한 곳에서 혼자 쉬는 게 좋다.',ax:'EI',d:-1},
+ {t:'나는 눈앞의 사실과 경험을 더 믿는 편이다.',ax:'SN',d:1},
+ {t:'대화할 때 비유와 상징을 즐겨 쓴다.',ax:'SN',d:-1},
+ {t:'일을 할 때 이미 검증된 방법을 선호한다.',ax:'SN',d:1},
+ {t:'앞으로 일어날 일을 상상하며 계획을 세우는 걸 좋아한다.',ax:'SN',d:-1},
+ {t:'설명을 들으면 구체적인 예시가 있어야 이해된다.',ax:'SN',d:1},
+ {t:'전체적인 의미와 숨은 뜻을 먼저 읽는다.',ax:'SN',d:-1},
+ {t:'세부 사항을 놓치더라도 큰 그림을 잘 그린다.',ax:'SN',d:-1},
+ {t:'새로운 아이디어보다 실제로 쓸 수 있는지가 중요하다.',ax:'SN',d:1},
+ {t:'같은 일도 다른 관점에서 새로 보는 걸 즐긴다.',ax:'SN',d:-1},
+ {t:'지금 벌어지는 일을 있는 그대로 정확히 기억한다.',ax:'SN',d:1},
+ {t:'결정을 내릴 때 논리와 근거를 우선한다.',ax:'TF',d:1},
+ {t:'친구가 힘들어하면 해결책보다 먼저 마음을 헤아린다.',ax:'TF',d:-1},
+ {t:'옳고 그름이 분명해야 넘어간다.',ax:'TF',d:1},
+ {t:'분위기를 해치지 않으려고 내 의견을 한 번 접는 편이다.',ax:'TF',d:-1},
+ {t:'피드백은 솔직하고 정확해야 도움이 된다고 생각한다.',ax:'TF',d:1},
+ {t:'사람의 감정이 상할 수 있는 말은 돌려서 한다.',ax:'TF',d:-1},
+ {t:'효율이 떨어지는 방식은 참기 어렵다.',ax:'TF',d:1},
+ {t:'영화나 책을 보고 감정에 오래 잠기는 편이다.',ax:'TF',d:-1},
+ {t:'토론에서 이기는 것보다 관계가 더 중요하다.',ax:'TF',d:-1},
+ {t:'비판을 받으면 감정보다 내용부터 따져 본다.',ax:'TF',d:1},
+ {t:'여행을 갈 때 일정표를 미리 짜 두는 편이다.',ax:'JP',d:1},
+ {t:'마감이 임박해야 집중이 잘 된다.',ax:'JP',d:-1},
+ {t:'해야 할 일은 미리 끝내 두어야 마음이 편하다.',ax:'JP',d:1},
+ {t:'계획이 갑자기 바뀌면 오히려 재미있다.',ax:'JP',d:-1},
+ {t:'책상이나 서랍이 정리되어 있어야 일이 잘 된다.',ax:'JP',d:1},
+ {t:'선택지가 여러 개 열려 있는 편이 좋다.',ax:'JP',d:-1},
+ {t:'결정을 빨리 내리고 다음 일로 넘어가는 편이다.',ax:'JP',d:1},
+ {t:'충동적으로 떠나거나 사는 일이 종종 있다.',ax:'JP',d:-1},
+ {t:'마무리보다 시작하는 순간이 더 설렌다.',ax:'JP',d:-1},
+ {t:'해야 할 일 목록을 만들어 체크하는 걸 좋아한다.',ax:'JP',d:1}
+];
+const MBTI_OPTS=['매우 그렇다','그런 편이다','반반이다','아닌 편이다','전혀 아니다'];
+const MBTI_AXES=[{k:'EI',a:'E',b:'I',la:'외향',lb:'내향'},{k:'SN',a:'S',b:'N',la:'감각',lb:'직관'},{k:'TF',a:'T',b:'F',la:'사고',lb:'감정'},{k:'JP',a:'J',b:'P',la:'판단',lb:'인식'}];
+const MBTI_TYPES={
+ ISTJ:{nick:'청렴한 현실주의자',core:'약속과 절차를 지키는 것이 몸에 밴 사람입니다. 말보다 행동으로 신뢰를 쌓고, 한 번 맡은 일은 끝까지 확인합니다.',strong:'정확함과 책임감, 꾸준함. 기록과 관리가 필요한 자리에서 대체하기 어려운 힘을 냅니다.',weak:'변화가 갑자기 오면 몸이 먼저 굳고, 감정 표현이 적어 무뚝뚝하다는 말을 듣습니다.',love:'마음을 정하는 데 오래 걸리지만 정하면 흔들리지 않습니다. 말보다 함께 있어 주는 방식으로 사랑합니다.',good:'ESFP · ESTP',bad:'ENFP · INFJ',job:'회계·감사·공무·엔지니어·품질관리·의료기록',tip:'사주에서 관성(官星)이 강한 편이라면 이 성향이 더 또렷합니다. 규칙을 세우되 자신에게도 예외를 조금 허락하세요.'},
+ ISFJ:{nick:'용감한 수호자',core:'겉은 조용한데 곁에 있는 사람을 끝까지 챙깁니다. 기억력이 좋아 상대의 작은 취향까지 기억합니다.',strong:'배려와 성실, 섬세한 관찰. 사람을 편안하게 만드는 능력이 조직의 접착제가 됩니다.',weak:'부탁을 거절하지 못해 혼자 떠안고, 서운함을 말하지 않아 속으로 삭입니다.',love:'헌신적이고 안정적입니다. 다만 상대가 당연하게 여기면 조용히 지칩니다.',good:'ESTP · ESFP',bad:'ENTP · ENTJ',job:'간호·교육·상담·행정·서비스 기획·인사',tip:'사주에 인성(印星)이 많다면 남을 돌보는 힘이 곧 재능입니다. 그 힘을 나에게도 쓰세요.'},
+ INFJ:{nick:'선의의 옹호자',core:'사람의 마음을 읽는 눈이 깊고, 겉으로 드러나지 않은 의미를 먼저 알아차립니다. 소수의 관계를 오래 지킵니다.',strong:'통찰과 공감, 글로 설득하는 힘. 사람과 일의 본질을 꿰뚫습니다.',weak:'완벽한 그림을 그려 놓고 시작을 미루며, 상처를 오래 곱씹습니다.',love:'깊은 대화에서 사랑이 시작됩니다. 가벼운 만남에는 금방 흥미를 잃습니다.',good:'ENFP · ENTP',bad:'ESTJ · ESTP',job:'상담·작가·기획·교육·브랜딩·비영리',tip:'사주에 편인(偏印)이 강하면 이 통찰이 더 예리합니다. 생각을 글로 남기면 재능이 됩니다.'},
+ INTJ:{nick:'용의주도한 전략가',core:'목표가 정해지면 지도부터 그리는 사람입니다. 감정보다 구조로 세상을 이해합니다.',strong:'전략과 독립심, 장기 계획. 남들이 못 보는 판을 읽습니다.',weak:'사람의 감정을 계산에서 빼먹어 차갑다는 말을 듣고, 혼자 다 하려 합니다.',love:'관심 있는 사람에게는 의외로 직진합니다. 다만 마음을 말로 표현하는 일이 서툽니다.',good:'ENFP · ENTP',bad:'ESFJ · ISFJ',job:'전략기획·연구·개발·투자·건축·데이터',tip:'사주에서 관성과 인성이 함께 있으면 이 전략성이 더 강합니다. 결론만 말하지 말고 과정을 한 줄 덧붙이세요.'},
+ ISTP:{nick:'만능 재주꾼',core:'말보다 손이 먼저 나가는 사람입니다. 문제가 생기면 감정 없이 원인부터 찾습니다.',strong:'순발력과 위기 대응, 기계와 도구를 다루는 감각.',weak:'계획을 세우는 일을 답답해하고, 관계의 감정선을 놓칠 때가 있습니다.',love:'간섭 없는 편안함을 원합니다. 함께 뭔가를 하면서 가까워지는 타입입니다.',good:'ESFJ · ESTJ',bad:'ENFJ · INFJ',job:'엔지니어·정비·응급·스포츠·파일럿·보안',tip:'사주에 식상(食傷)이 강하면 손으로 만드는 재능이 큽니다. 말로 한 번 더 설명하는 습관을 들이세요.'},
+ ISFP:{nick:'호기심 많은 예술가',core:'감각이 예민하고 자기만의 취향이 분명합니다. 싫은 것은 겉으로 티가 납니다.',strong:'미적 감각과 섬세함, 지금 이 순간을 즐기는 힘.',weak:'결정을 미루고, 갈등이 생기면 자리를 피합니다.',love:'표현은 서툴지만 다정합니다. 함께 있는 공간과 분위기를 중요하게 봅니다.',good:'ESFJ · ESTJ',bad:'ENTJ · ESTJ',job:'디자인·사진·뷰티·요리·공예·반려동물',tip:'사주에 목(木)이나 화(火) 기운이 많다면 감각이 더 살아납니다. 취향을 기록해 두면 재능이 됩니다.'},
+ INFP:{nick:'열정적인 중재자',core:'마음속에 자기만의 세계가 있고, 그 세계에 어긋나는 일은 오래 견디지 못합니다.',strong:'공감과 상상력, 진정성. 사람의 가능성을 믿어 주는 힘이 있습니다.',weak:'현실의 잔무를 미루고, 이상과 현실의 간격에 스스로 지칩니다.',love:'한 사람에게 깊게 몰입합니다. 사랑을 이상화해 실망이 크기도 합니다.',good:'ENFJ · ENTJ',bad:'ESTJ · ESTP',job:'작가·번역·상담·교육·콘텐츠·비영리',tip:'사주에 인성(印星)이 많으면 생각이 깊어지는 대신 행동이 늦어집니다. 작은 마감 하나를 정해 두세요.'},
+ INTP:{nick:'논리적인 사색가',core:'궁금한 것이 생기면 끝까지 파고듭니다. 정답보다 더 나은 질문을 좋아합니다.',strong:'분석력과 아이디어, 개념을 정리하는 힘.',weak:'시작은 많은데 마무리가 적고, 감정 표현이 건조합니다.',love:'대화가 통하는 사람에게 끌립니다. 애정 표현은 생각보다 서툽니다.',good:'ENTJ · ENFJ',bad:'ESFJ · ISFJ',job:'연구·개발·데이터·글쓰기·보안·철학',tip:'사주에 편인(偏印)이 강하면 이 사색이 무기가 됩니다. 다만 결론을 내는 날을 정해 두세요.'},
+ ESTP:{nick:'모험을 즐기는 사업가',core:'일단 부딪혀 보고 몸으로 배웁니다. 판이 벌어지면 오히려 힘이 납니다.',strong:'추진력과 순발력, 현장 감각. 위기를 기회로 바꿉니다.',weak:'지루한 과정을 못 견디고, 말이 앞서 실수가 생깁니다.',love:'밀당보다 직진입니다. 함께 신나는 일을 할 때 마음이 움직입니다.',good:'ISFJ · ISTJ',bad:'INFJ · INFP',job:'영업·사업·스포츠·이벤트·중개·구조',tip:'사주에 비겁(比劫)이 강하면 이 추진력이 두 배가 됩니다. 큰 지출은 하루 묵혀 결정하세요.'},
+ ESFP:{nick:'자유로운 영혼의 연예인',core:'지금 이 순간을 즐기는 데 진심입니다. 분위기를 밝히는 재주가 타고났습니다.',strong:'친화력과 표현력, 사람을 끌어당기는 에너지.',weak:'계획과 저축이 약하고, 감정 기복이 그대로 드러납니다.',love:'사랑에 빠지는 속도가 빠르고 표현이 풍부합니다. 다만 권태를 조심해야 합니다.',good:'ISFJ · ISTJ',bad:'INTJ · INTP',job:'방송·공연·서비스·마케팅·뷰티·요식',tip:'사주에 화(火) 기운이 강하면 무대 체질입니다. 수입의 일부를 자동이체로 떼어 두세요.'},
+ ENFP:{nick:'재기발랄한 활동가',core:'사람과 아이디어에 쉽게 불이 붙습니다. 가능성을 보는 눈이 밝습니다.',strong:'열정과 공감, 새로운 것을 시작하는 힘.',weak:'벌여 놓은 일이 많아 마무리가 약하고, 감정 소모가 큽니다.',love:'설렘을 중요하게 여기고 표현이 적극적입니다. 다만 상대에게 이상을 투영하기 쉽습니다.',good:'INFJ · INTJ',bad:'ISTJ · ESTJ',job:'기획·마케팅·교육·콘텐츠·창업·상담',tip:'사주에 식상(食傷)이 강하면 아이디어가 곧 재산입니다. 시작한 것 하나를 끝내는 연습이 관건입니다.'},
+ ENTP:{nick:'뜨거운 논쟁을 즐기는 변론가',core:'반대 의견을 들으면 일단 뒤집어 봅니다. 토론 자체가 즐겁습니다.',strong:'순발력과 아이디어, 설득력.',weak:'지루해지면 흐지부지되고, 말로 이기려다 관계를 잃습니다.',love:'대화가 즐거운 사람에게 끌립니다. 다만 상대의 감정보다 논리를 앞세웁니다.',good:'INFJ · INTJ',bad:'ISFJ · ISFP',job:'창업·기획·컨설팅·PD·변호·개발',tip:'사주에 상관(傷官)이 강하면 말발이 무기입니다. 한 번 더 삼키면 사람이 남습니다.'},
+ ESTJ:{nick:'엄격한 관리자',core:'해야 할 일을 정하고 사람을 움직이는 데 능합니다. 기준이 분명합니다.',strong:'실행력과 조직력, 책임감.',weak:'감정보다 결과를 앞세워 주변을 지치게 하고, 융통성이 부족합니다.',love:'관계도 계획대로 가길 바랍니다. 표현보다 책임으로 사랑을 증명합니다.',good:'ISFP · ISTP',bad:'INFP · ENFP',job:'관리·영업·행정·물류·금융·법무',tip:'사주에 관성(官星)이 강하면 조직을 이끄는 힘이 큽니다. 상대의 속도를 기다려 주세요.'},
+ ESFJ:{nick:'사교적인 외교관',core:'사람들 사이의 온도를 세심하게 살피고 분위기를 맞춥니다.',strong:'공감과 책임, 관계를 유지하는 힘.',weak:'남의 평가에 민감하고, 거절을 못 해 지칩니다.',love:'헌신적이고 표현이 따뜻합니다. 다만 인정받지 못하면 크게 상처받습니다.',good:'ISFP · ISTP',bad:'INTP · ENTP',job:'인사·서비스·교육·의료·영업·이벤트',tip:'사주에 인성(印星)이 많으면 돌보는 힘이 큽니다. 그 돌봄의 절반은 나에게 쓰세요.'},
+ ENFJ:{nick:'정의로운 사회운동가',core:'사람의 가능성을 믿고 끌어올리는 데 보람을 느낍니다. 말에 힘이 있습니다.',strong:'리딩과 공감, 사람을 움직이는 설득.',weak:'남의 문제를 자기 일처럼 떠안고, 자기 감정은 뒤로 미룹니다.',love:'상대를 성장시키려 애쓰고 표현이 풍부합니다. 다만 과한 개입이 부담이 됩니다.',good:'INFP · ISFP',bad:'ISTP · ESTP',job:'교육·상담·기획·HR·비영리·방송',tip:'사주에 정관(正官)이 있으면 사람을 이끄는 자리가 어울립니다. 내 에너지를 채우는 시간도 일정에 넣으세요.'},
+ ENTJ:{nick:'대담한 통솔자',core:'목표가 보이면 길을 만들고 사람을 배치합니다. 결단이 빠릅니다.',strong:'리더십과 전략, 실행력.',weak:'속도를 맞추지 못하는 사람에게 냉정하고, 감정을 뒤로 미룹니다.',love:'상대를 성장시키는 방식으로 사랑합니다. 다만 지시처럼 들릴 수 있습니다.',good:'INTP · INFP',bad:'ISFP · ISFJ',job:'경영·전략·투자·법무·창업·프로젝트 총괄',tip:'사주에 편관(偏官)이 강하면 이 결단력이 더 날카롭습니다. 결론 앞에 한마디 공감을 붙이세요.'}
+};
+const MB={i:0,ans:new Array(40).fill(null),done:false,type:'',pct:{},lock:false};
+function mbtiLoad(){
+  try{
+    const v=JSON.parse(localStorage.getItem('saju_mbti_v1')||'null');
+    if(v&&v.ans&&v.ans.length===40&&v.type){ MB.ans=v.ans.slice(); MB.type=v.type; MB.pct=v.pct||{}; MB.done=true; MB.i=39; }
+  }catch(e){}
+}
+function mbtiSave(){
+  try{ localStorage.setItem('saju_mbti_v1',JSON.stringify({ans:MB.ans,type:MB.type,pct:MB.pct,at:Date.now()})); }catch(e){}
+}
+function mbtiCompute(){
+  const sum={EI:0,SN:0,TF:0,JP:0};
+  MBTI_Q.forEach((q,i)=>{
+    const a=MB.ans[i];
+    if(a==null) return;
+    sum[q.ax]+= (2-a)*q.d;
+  });
+  const pct={};
+  MBTI_AXES.forEach(ax=>{
+    const s=sum[ax.k];
+    const p=Math.round(clampNum(50+s*2.5,0,100));
+    pct[ax.k]=p;
+  });
+  const type=MBTI_AXES.map(ax=>(pct[ax.k]>=50?ax.a:ax.b)).join('');
+  return {pct,type,sum};
+}
+function mbtiProgress(){
+  const answered=MB.ans.filter(v=>v!=null).length;
+  return {answered,total:MBTI_Q.length};
+}
+function mbtiShellHTML(){
+  const pr=mbtiProgress();
+  return `<div class="card">
+    <h3>MBTI 40문항 테스트</h3>
+    <p class="lead">생년월일 없이 바로 할 수 있습니다. 네 가지 지표를 10문항씩, 약 4분이면 끝납니다.</p>
+    <div class="qmeta"><span>진행률</span><span><b id="mNow">${MB.i+1}</b> / 40 · 응답 ${pr.answered}</span></div>
+    <div class="prog"><i id="mBar" style="width:${pr.answered/40*100}%"></i></div>
+    <div class="qwrap" id="mbtiQ"></div>
+  </div>`;
+}
+function mbtiQuestionHTML(){
+  const q=MBTI_Q[MB.i];
+  const cur=MB.ans[MB.i];
+  return `<div class="qtext">${q.t}</div>
+    <p class="qsub">얼마나 가까운지 골라 주세요. 정답은 없습니다.</p>
+    <div class="opts">${MBTI_OPTS.map((o,k)=>`<button type="button" class="opt ${cur===k?'on':''}" data-mopt="${k}"><span class="dt"></span><span>${o}</span></button>`).join('')}</div>
+    <div class="qfoot">
+      <button type="button" class="btn ghost" data-mprev="1" ${MB.i===0?'disabled':''} style="flex:0 0 34%">← 이전</button>
+      <button type="button" class="btn ghost" data-mretry="1" style="flex:1">처음부터</button>
+    </div>`;
+}
+function mbtiRenderQuestion(){
+  const el=document.getElementById('mbtiQ'); if(!el) return;
+  el.innerHTML=mbtiQuestionHTML();
+  const now=document.getElementById('mNow'); if(now) now.textContent=Math.min(MB.i+1,40);
+  const bar=document.getElementById('mBar');
+  if(bar) bar.style.width=(mbtiProgress().answered/40*100)+'%';
+}
+function mbtiResultHTML(){
+  const t=MBTI_TYPES[MB.type]||MBTI_TYPES.ISTJ;
+  const pct=MB.pct||{};
+  const bars=MBTI_AXES.map(ax=>{
+    const p=clampNum(pct[ax.k]||50,0,100);
+    const q=100-p;
+    return `<div class="row">
+      <span class="side">${ax.la} ${ax.a} <b>${p}%</b></span>
+      <span class="tr"><i class="fl" style="width:${p}%;background:linear-gradient(90deg,#a9873c,#e9cd8b)"></i><i class="fl" style="width:${q}%;background:#3b3125"></i></span>
+      <span class="side r"><b>${q}%</b> ${ax.lb} ${ax.b}</span>
+    </div>`;
+  }).join('');
+  const sajuLine=(STATE&&STATE.saju)
+    ? `입력해 두신 사주는 일간 ${CG[STATE.saju.dayGan]}(${CGH[STATE.saju.dayGan]}) ${OH[STATE.saju.meOH]} · ${STATE.saju.strength}입니다. ${t.tip}`
+    : `생년월일을 입력하면 이 성향이 사주에서 어떻게 드러나는지 함께 볼 수 있습니다. ${t.tip}`;
+  return `<div class="card">
+    <h3>MBTI 진단 결과</h3>
+    <div class="mtype">${MB.type}</div>
+    <div class="mnick">${t.nick}</div>
+    <div class="axisbar">${bars}</div>
+  </div>
+  <div class="card">
+    <h3>${MB.type} · ${t.nick}</h3>
+    <div class="msect"><div class="h">핵심 성향</div><p>${t.core}</p></div>
+    <div class="msect"><div class="h">강점</div><p>${t.strong}</p></div>
+    <div class="msect"><div class="h">약점</div><p>${t.weak}</p></div>
+    <div class="msect"><div class="h">연애 스타일</div><p>${t.love}</p></div>
+    <div class="mfit">
+      <div class="b"><div class="k">잘 맞는 유형</div><div class="v"><b>${t.good}</b></div></div>
+      <div class="b"><div class="k">어려운 유형</div><div class="v">${t.bad}</div></div>
+    </div>
+    <div class="msect"><div class="h">추천 직업</div><p>${t.job}</p></div>
+  </div>
+  <div class="card">
+    <h3>사주와 함께 보기</h3>
+    <p class="txt">${sajuLine}</p>
+  </div>
+  <div class="actions" style="grid-template-columns:1fr">
+    <button class="btn ghost" data-mretry="1">다시 테스트하기</button>
+  </div>`;
+}
+function renderMbti(){
+  const el=document.getElementById('panel-mbti'); if(!el) return;
+  if(MB.done){ el.innerHTML=mbtiResultHTML(); return; }
+  el.innerHTML=mbtiShellHTML();
+  mbtiRenderQuestion();
+}
+function mbtiAnswer(k){
+  if(MB.lock) return;
+  MB.ans[MB.i]=k;
+  document.querySelectorAll('#mbtiQ .opt').forEach((o,i)=>o.classList.toggle('on',i===k));
+  const bar=document.getElementById('mBar');
+  if(bar) bar.style.width=(mbtiProgress().answered/40*100)+'%';
+  MB.lock=true;
+  setTimeout(()=>{
+    MB.lock=false;
+    if(MB.i<39){ MB.i++; mbtiRenderQuestion(); }
+    else{
+      const r=mbtiCompute();
+      MB.pct=r.pct; MB.type=r.type; MB.done=true; mbtiSave();
+      const el=document.getElementById('panel-mbti');
+      if(el) el.innerHTML=mbtiResultHTML();
+      const tb=document.getElementById('tabbar');
+      if(tb) tb.scrollIntoView({behavior:'smooth',block:'start'});
+      toast('40문항 완료 · '+MB.type);
+    }
+  },300);
+}
+
 /* ===================== 결제 ===================== */
 const PAY={mode:'bank',busy:false};
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
@@ -2014,7 +3034,8 @@ function wire(){
   if(imgBtn) imgBtn.onclick=saveImage;
   const againBtn=document.getElementById('againBtn');
   if(againBtn) againBtn.onclick=()=>{
-    document.getElementById('result').classList.remove('on');
+    FORM_OPEN=true;
+    setTab('basic');
     document.getElementById('formCard').scrollIntoView({behavior:'smooth'});
   };
 }
@@ -2197,12 +3218,55 @@ document.getElementById('go').onclick=()=>{
   const meta={
     gender, year:solar.y,
     solarText:`${solar.y}년 ${solar.m}월 ${solar.d}일${lunarText}`,
-    hourText
+    hourText,
+    input:{name,y:Y,m:M,d:D,cal,leap,hour,night,gender}
   };
   render(name, dv, saju, meta);
 };
 
 /* ===================== 전역 이벤트 ===================== */
+document.getElementById('tabbar').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]');
+  if(b) setTab(b.dataset.tab);
+});
+
+/* 궁합·타로·MBTI — 다시 그려져도 살아 있는 위임 처리 */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(!(t instanceof Element)) return;
+  const tsp=t.closest('[data-tspread]');
+  if(tsp){
+    const n=Number(tsp.dataset.tspread)||1;
+    if(n!==TAROT.n){ TAROT.n=n; tarotReset(false); toast(n===1?'원카드':'쓰리카드 · 과거·현재·조언'); }
+    return;
+  }
+  const tt=t.closest('[data-ttopic]');
+  if(tt&&TAROT_TOPICS.some(x=>x.k===tt.dataset.ttopic)){
+    if(TAROT.topic!==tt.dataset.ttopic){ TAROT.topic=tt.dataset.ttopic; renderTarot(); }
+    return;
+  }
+  const sh=t.closest('[data-tshuffle]');
+  if(sh){ tarotReset(true); return; }
+  const fl=t.closest('[data-tflip]');
+  if(fl){ tarotFlip(Number(fl.dataset.tflip)); return; }
+  const dr=t.closest('[data-tdraw]');
+  if(dr){ tarotDraw(); return; }
+  const mo=t.closest('[data-mopt]');
+  if(mo){ mbtiAnswer(Number(mo.dataset.mopt)); return; }
+  const mp=t.closest('[data-mprev]');
+  if(mp){
+    if(MB.i>0 && !MB.done){ MB.i--; mbtiRenderQuestion(); }
+    return;
+  }
+  const mr=t.closest('[data-mretry]');
+  if(mr){
+    MB.i=0; MB.ans=new Array(40).fill(null); MB.done=false; MB.type=''; MB.pct={}; MB.lock=false;
+    try{ localStorage.removeItem('saju_mbti_v1'); }catch(err){}
+    renderMbti();
+    return;
+  }
+});
+
 document.getElementById('result').addEventListener('click',e=>{
   const tb=e.target.closest('.tabbar button');
   if(tb){ setTab(tb.dataset.tab); return; }
@@ -2248,7 +3312,12 @@ document.getElementById('result').addEventListener('click',e=>{
 })();
 
 // 샘플 채우기 (검증용)
-window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR};
+window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES};
+
+mbtiLoad();
+PREMIUM=loadPremium();
+updateLocks();
+setTab('basic',{scroll:false});
 
 // 진단용: 화면에 나가지 않는 오류 수집기 (서버 전송 없음)
 window.__sajuDiag={errors:[]};
