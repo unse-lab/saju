@@ -375,6 +375,34 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .gymini .m .v{font-family:"Noto Serif KR",serif;font-size:12.5px;margin-top:2px}
 .gymini .m .p{font-size:9.5px;color:var(--muted);margin-top:1px}
 
+/* ===================== 오늘의 모임 ===================== */
+.mtperson{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#171310,#100d0a);padding:12px 12px 6px;margin-bottom:10px}
+.mthd{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.mtnum{flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.mthd input[type=text]{flex:1;min-width:0;padding:9px 11px;font-size:14.5px;border-radius:10px}
+.mtcal{display:flex;flex:none;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:#100d0a}
+.mtcal label{position:relative;display:block;margin:0}
+.mtcal input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.mtcal span{display:block;padding:8px 8px 7px;font-size:11.5px;color:var(--muted);cursor:pointer;line-height:1;transition:.15s}
+.mtcal label:has(input:checked) span{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:700}
+.mtdel{flex:none;width:28px;height:28px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;line-height:1;padding:0}
+.mtdel:hover{color:var(--yang2);border-color:var(--yang)}
+.mtperson .datepick{margin-bottom:8px}
+.mtperson .datepick select{padding:10px 24px 10px 8px;font-size:13.5px}
+.mthour{width:100%;padding:10px 26px 10px 10px;font-size:13px;text-align:center;text-align-last:center;margin-bottom:2px}
+.mtperson .chk{margin-top:0;margin-bottom:9px;font-size:12px}
+.mtcount{font-size:11.5px;color:var(--muted2);text-align:center;margin:2px 0 10px}
+.mtbar{display:flex;gap:8px}
+.mtbar .btn{flex:1;padding:12px;font-size:13.5px}
+.mtbar .btn[disabled]{opacity:.45}
+.mtrow{border-top:1px solid var(--line);padding:11px 0 10px}
+.mtrow:first-child{border-top:none;padding-top:2px}
+.mtrowhd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.mtrowhd b{font-family:"Noto Serif KR",serif;font-size:14px;color:#f6eedd}
+.mtgz{font-family:"Noto Serif KR",serif;font-size:12.5px;border:1px solid var(--line2);border-radius:6px;padding:1px 5px;letter-spacing:.04em}
+.mtss{font-size:11px;color:var(--gold2);background:rgba(201,162,74,.10);border:1px solid rgba(201,162,74,.22);border-radius:999px;padding:2px 8px}
+.mtrow p{margin:0;font-size:13px;color:#ddd2c0;line-height:1.62}
+
 /* ===================== 타로 ===================== */
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 13px}
 .tchip{border:1px solid var(--line2);background:#100d0a;color:var(--muted);font-family:inherit;font-size:12.2px;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
@@ -590,6 +618,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     <button data-tab="gyunghap" role="tab">궁합</button>
     <button data-tab="tarot" role="tab">타로</button>
     <button data-tab="mbti" role="tab">MBTI</button>
+    <button data-tab="meeting" role="tab">오늘의 모임</button>
   </div>
 
   <div class="card" id="formCard">
@@ -656,6 +685,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
   <div class="panel" id="panel-gyunghap"></div>
   <div class="panel" id="panel-tarot"></div>
   <div class="panel" id="panel-mbti"></div>
+  <div class="panel" id="panel-meeting"></div>
 
   <div class="note" id="footNote" style="text-align:center;margin-top:26px">
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
@@ -1455,6 +1485,7 @@ function setTab(name,opt){
   if(name==='gyunghap') renderGyunghap();
   if(name==='tarot') renderTarot();
   if(name==='mbti') renderMbti();
+  if(name==='meeting') renderMeeting();
   const foot=document.getElementById('footNote');
   if(foot) foot.style.display=isSaju?'':'none';
   const tb=document.getElementById('tabbar');
@@ -2363,6 +2394,577 @@ function gyPrefillFromState(){
   const el=document.getElementById('gyAName');
   if(el && !el.value) gyPrefill('gyA',STATE.meta.input);
 }
+
+/* ===================== 오늘의 모임 ===================== */
+const MEET={built:false,people:[],last:null};
+const MT_MIN=2, MT_MAX=8;
+const MT_WD=['일','월','화','수','목','금','토'];
+const MT_HOUR_SHORT=[[0,'자시 (23~01)'],[2,'축시 (01~03)'],[4,'인시 (03~05)'],[6,'묘시 (05~07)'],[8,'진시 (07~09)'],[10,'사시 (09~11)'],[12,'오시 (11~13)'],[14,'미시 (13~15)'],[16,'신시 (15~17)'],[18,'유시 (17~19)'],[20,'술시 (19~21)'],[22,'해시 (21~23)']];
+const MT_SAMHAP=[[8,0,4],[5,9,1],[2,6,10],[11,3,7]];
+const MT_SAMHAP_NM=['신자진(申子辰·수국)','사유축(巳酉丑·금국)','인오술(寅午戌·화국)','해묘미(亥卯未·목국)'];
+
+/* 모임 보완용 오행별 처방 */
+const MT_OH_PLAN={
+ 0:{mood:'조용히 앉아 오래 이야기하는 분위기',place:'창가나 나무 인테리어가 있는 조용한 곳',menu:'나물·쌈·샐러드에 신맛 한 잔(레몬물·유자차)',luck:'초록색 소품 하나, 동쪽 자리, 식전 산책 10분'},
+ 1:{mood:'밝고 말이 잘 오가는 분위기',place:'조명이 밝고 사람이 많은 홀 자리',menu:'따뜻한 국물·구이에 매콤한 안주 하나',luck:'붉은 립이나 빨간 지갑, 남쪽 자리, 햇빛 한 번'},
+ 2:{mood:'편하게 오래 앉아 있는 분위기',place:'룸이나 좌식, 늘 가던 익숙한 식당',menu:'전·떡·감자·고구마에 단맛 디저트',luck:'노란 소품, 가운데 자리, 제때 먹기'},
+ 3:{mood:'깔끔하고 예약된 느낌의 자리',place:'정갈한 일식이나 예약석',menu:'회·구이·배·무 절임',luck:'흰 셔츠나 금속 시계, 서쪽 자리, 긴 숨 한 번'},
+ 4:{mood:'물가에서 느긋하게',place:'바다나 강이 보이는 곳, 조용한 2층',menu:'국물·해산물·조개·콩 요리',luck:'파란 소품, 북쪽 자리, 자리 앉자마자 물 한 잔'}
+};
+const MT_OH_LACK={
+ 0:'이야기의 시작이 더딥니다. 누가 먼저 말을 꺼낼지 정해 가면 훨씬 편합니다.',
+ 1:'초반 분위기가 서늘하게 느껴질 수 있습니다. 따뜻한 국물이나 불 앞자리가 보약입니다.',
+ 2:'중심을 잡아 줄 자리가 비어 있습니다. 새로운 메뉴보다 익숙한 메뉴로 판을 안정시키세요.',
+ 3:'결정이 늦어집니다. 후보를 3개로 줄여 가고, 마지막에 자르는 역할을 한 사람에게 맡기세요.',
+ 4:'말이 마르기 쉽습니다. 물을 먼저 한 잔씩, 국물 요리를 곁들이면 대화가 길게 이어집니다.'
+};
+const MT_OH_OVER={
+ 0:'계획만 세우다 정작 주문을 못 할 수 있습니다. 메뉴는 30분 안에 정하세요.',
+ 1:'초반부터 흥이 앞섭니다. 첫 잔 속도를 늦추지 않으면 2차까지 갈 확률이 높습니다.',
+ 2:'고집이 세져 자리·메뉴에서 의견이 부딪힙니다. 한 사람이 정하고 나머지가 따르는 편이 빨리 끝납니다.',
+ 3:'판단이 날카로워져 남의 선택을 평가하는 말이 나옵니다. 그 한마디가 분위기를 한 번 식힙니다.',
+ 4:'이야기가 깊어져 새벽까지 이어질 수 있습니다. 마지막 시간을 미리 정해 두세요.'
+};
+const MT_SS_NOTE={
+ '비견':'주장이 세지는 날 — 메뉴 하나는 양보해 주세요',
+ '겁재':'지갑이 열리는 날 — 계산은 미리 정해 두세요',
+ '식신':'입이 즐거운 날 — 맛집 추천을 맡겨도 좋습니다',
+ '상관':'말이 앞서는 날 — 농담 한 번은 참아 주세요',
+ '편재':'바깥 기운이 좋은 날 — 자리 잡기·이동을 맡겨도 됩니다',
+ '정재':'안정적인 날 — 예약·계산처럼 정확한 일에 강합니다',
+ '편관':'책임이 무거운 날 — 일 이야기는 짧게 꺼내세요',
+ '정관':'예의가 빛나는 날 — 첫인사가 좋은 인상을 남깁니다',
+ '편인':'혼자 생각이 많은 날 — 대화에 한 번씩 불러 주세요',
+ '정인':'배려가 깊어지는 날 — 분위기를 정리해 주는 역할입니다'
+};
+const MT_REL_NOTE={
+ '육합':'오늘 일진과 잘 붙어 말이 잘 통합니다',
+ '삼합':'오늘 판을 키우는 쪽입니다',
+ '충':'오늘은 속도가 엇갈리기 쉽습니다',
+ '형':'신경이 곤두서기 쉽습니다',
+ '파':'약속이 한 번 틀어질 수 있습니다',
+ '해':'서운함이 남기 쉬운 날입니다',
+ '자형':'혼자 결론을 내리지 마세요'
+};
+
+function mtKST(){
+  const t=new Date(Date.now()+9*3600*1000);
+  return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:t.getUTCDay()};
+}
+function mtReadToday(){
+  const k=mtKST();
+  const s=buildSaju({y:k.y,m:k.m,d:k.d,hour:null,night:false,gender:'M'});
+  return {k,gan:s.dayGan,ji:s.dayJi,monthGan:s.monthGan,monthJi:s.monthJi,yearGan:s.yearGan,yearJi:s.yearJi};
+}
+function mtYearOpts(y){
+  let h='<option value="">년</option>';
+  for(let i=BIRTH_MAX;i>=BIRTH_MIN;i--) h+='<option value="'+i+'"'+(y===i?' selected':'')+'>'+i+'년</option>';
+  return h;
+}
+function mtMonthOpts(m){
+  let h='<option value="">월</option>';
+  for(let i=1;i<=12;i++) h+='<option value="'+i+'"'+(m===i?' selected':'')+'>'+i+'월</option>';
+  return h;
+}
+function mtDayOpts(y,m,d,lunar){
+  const last=(!y||!m)?31:(lunar?30:birthDaysInMonth(y,m));
+  let h='<option value="">일</option>';
+  for(let i=1;i<=last;i++) h+='<option value="'+i+'"'+(d===i?' selected':'')+'>'+i+'일</option>';
+  return h;
+}
+function mtHourOpts(v){
+  let h='<option value="">시간 모름</option>';
+  MT_HOUR_SHORT.forEach(x=>{ h+='<option value="'+x[0]+'"'+(v===x[0]?' selected':'')+'>'+x[1]+'</option>'; });
+  return h;
+}
+function mtBlank(){ return {name:'',cal:'solar',y:0,m:0,d:0,leap:false,hour:null,night:false}; }
+function mtPersonHTML(p,i){
+  const cal=p.cal==='lunar'?'lunar':'solar';
+  return '<div class="mtperson" data-mti="'+i+'">'
+    +'<div class="mthd"><span class="mtnum">'+(i+1)+'</span>'
+      +'<input type="text" id="mt'+i+'Name" value="'+esc(p.name||'')+'" placeholder="'+(i===0?'나 (비워도 됨)':'이름/별명')+'" maxlength="12" autocomplete="off">'
+      +'<div class="mtcal">'
+        +'<label><input type="radio" name="mt'+i+'cal" value="solar"'+(cal==='solar'?' checked':'')+'><span>양</span></label>'
+        +'<label><input type="radio" name="mt'+i+'cal" value="lunar"'+(cal==='lunar'?' checked':'')+'><span>음</span></label>'
+      +'</div>'
+      +(i>=2?'<button type="button" class="mtdel" data-mtdel="'+i+'" aria-label="'+(i+1)+'번째 친구 삭제">✕</button>':'')
+    +'</div>'
+    +'<div class="datepick">'
+      +'<select id="mt'+i+'Y" aria-label="출생 연도">'+mtYearOpts(p.y)+'</select>'
+      +'<select id="mt'+i+'M" aria-label="출생 월">'+mtMonthOpts(p.m)+'</select>'
+      +'<select id="mt'+i+'D" aria-label="출생 일">'+mtDayOpts(p.y,p.m,p.d,cal==='lunar')+'</select>'
+    +'</div>'
+    +'<select id="mt'+i+'Hour" class="mthour" aria-label="태어난 시간">'+mtHourOpts(p.hour)+'</select>'
+    +'<label class="chk'+(cal==='lunar'?' show':'')+'" id="mt'+i+'LeapWrap"><input type="checkbox" id="mt'+i+'Leap"'+(p.leap?' checked':'')+'><span>윤달(閏月) 출생</span></label>'
+    +'<label class="chk'+(p.hour===0?' show':'')+'" id="mt'+i+'NightWrap"><input type="checkbox" id="mt'+i+'Night"'+(p.night?' checked':'')+'><span>밤 11시~12시 사이 출생 (일주를 다음날로)</span></label>'
+  +'</div>';
+}
+function mtRenderPeople(){
+  const box=document.getElementById('mtPeople'); if(!box) return;
+  box.innerHTML=MEET.people.map((p,i)=>mtPersonHTML(p,i)).join('');
+  const c=document.getElementById('mtCount');
+  if(c) c.textContent=MEET.people.length+'명 · 최대 '+MT_MAX+'명까지';
+  const add=document.getElementById('mtAdd');
+  if(add) add.disabled=MEET.people.length>=MT_MAX;
+}
+function mtCollect(){
+  MEET.people=MEET.people.map((p,i)=>{
+    const g=id=>document.getElementById('mt'+i+id);
+    if(!g('Y')) return p;
+    const calEl=document.querySelector('input[name="mt'+i+'cal"]:checked');
+    const hv=g('Hour').value;
+    return {
+      name:(g('Name').value||'').trim(),
+      cal:calEl&&calEl.value==='lunar'?'lunar':'solar',
+      y:Number(g('Y').value)||0, m:Number(g('M').value)||0, d:Number(g('D').value)||0,
+      leap:!!g('Leap').checked,
+      hour:hv===''?null:Number(hv),
+      night:hv==='0'&&!!g('Night').checked
+    };
+  });
+}
+function mtRefillDays(i){
+  const Y=document.getElementById('mt'+i+'Y'), M=document.getElementById('mt'+i+'M'), D=document.getElementById('mt'+i+'D');
+  if(!Y||!M||!D) return;
+  const calEl=document.querySelector('input[name="mt'+i+'cal"]:checked');
+  const lunar=!!calEl&&calEl.value==='lunar';
+  D.innerHTML=mtDayOpts(Number(Y.value)||0,Number(M.value)||0,Number(D.value)||0,lunar);
+}
+function mtAdd(){
+  mtCollect();
+  if(MEET.people.length>=MT_MAX){ toast('최대 '+MT_MAX+'명까지 볼 수 있어요'); return; }
+  MEET.people.push(mtBlank());
+  mtRenderPeople();
+}
+function mtDel(i){
+  mtCollect();
+  if(MEET.people.length<=MT_MIN){ toast('최소 '+MT_MIN+'명부터 볼 수 있어요'); return; }
+  MEET.people.splice(i,1);
+  mtRenderPeople();
+}
+function mtExample(){
+  MEET.people=[
+    {name:'지훈',cal:'solar',y:1990,m:3,d:15,leap:false,hour:null,night:false},
+    {name:'서연',cal:'solar',y:1992,m:8,d:2,leap:false,hour:14,night:false},
+    {name:'도현',cal:'solar',y:1988,m:11,d:23,leap:false,hour:null,night:false}
+  ];
+  mtRenderPeople();
+  toast('친구 3명 예시를 채웠습니다');
+}
+/* ---- 계산 ---- */
+function mtBuildPerson(p,i){
+  const nm=p.name||(i===0?'나':'친구'+(i+1));
+  if(!p.y||!p.m||!p.d) return {err:nm+'의 생년월일을 선택해 주세요'};
+  let solar={y:p.y,m:p.m,d:p.d};
+  if(p.cal==='lunar'){
+    if(p.leap && leapMonthOf(p.y)!==p.m) return {err:nm+': '+p.y+'년 '+p.m+'월은 윤달이 없습니다. 윤달 표시를 해제해 주세요'};
+    const s=lunarToSolar(p.y,p.m,p.d,p.leap);
+    if(s.y<1900||s.y>2050) return {err:nm+'의 음력 날짜를 확인해 주세요'};
+    solar=s;
+  }
+  if(solar.y<1900||solar.y>2050) return {err:nm+': 1900~2050년 출생만 계산할 수 있습니다'};
+  const saju=buildSaju({y:solar.y,m:solar.m,d:solar.d,hour:p.hour,night:p.night,gender:'M'});
+  return {name:nm,saju,solar,cal:p.cal,hour:p.hour,i};
+}
+function mtElements(people){
+  const c=[0,0,0,0,0];
+  people.forEach(p=>{ for(let i=0;i<5;i++) c[i]+=p.saju.cnt[i]; });
+  const tot=c.reduce((a,b)=>a+b,0)||1;
+  let pct=c.map(v=>Math.round(v/tot*1000)/10);
+  const diff=Math.round((100-pct.reduce((a,b)=>a+b,0))*10)/10;
+  const mi=pct.indexOf(Math.max.apply(null,pct));
+  pct[mi]=Math.round((pct[mi]+diff)*10)/10;
+  let lack=0, excess=0;
+  for(let i=1;i<5;i++){ if(pct[i]<pct[lack]) lack=i; if(pct[i]>pct[excess]) excess=i; }
+  return {c,tot,pct,lack,excess};
+}
+function mtBalanceScore(g){
+  const dev=g.pct.reduce((a,v)=>a+Math.abs(v-20),0);
+  return clampNum(Math.round(100-dev*1.1),28,99);
+}
+function mtRoleScore(people){
+  const has=[0,0,0,0,0];
+  people.forEach(p=>{ has[p.saju.meOH]=1; });
+  const cov=has.reduce((a,b)=>a+b,0);
+  return {cov,has,score:clampNum(Math.round(44+cov*11),40,96)};
+}
+function mtFit(people,today,g){
+  let good=0,bad=0; const rows=[];
+  people.forEach(p=>{
+    const rel=branchRelations(p.saju.dayJi,today.ji);
+    const ss=sipseong(p.saju.dayGan,today.gan);
+    let d=0;
+    if(rel.indexOf('육합')>=0||rel.indexOf('삼합')>=0) d+=1.6;
+    else if(rel.indexOf('충')>=0) d-=1.6;
+    else if(rel.indexOf('형')>=0) d-=0.9;
+    else if(rel.indexOf('해')>=0) d-=0.7;
+    else if(rel.indexOf('파')>=0) d-=0.5;
+    d+=(favorScore(p.saju,SS_GROUP[ss])-5.5)/9;
+    if(d>=0) good+=d; else bad-=d;
+    rows.push({p,rel,ss,d});
+  });
+  let s=74+good*5.0-bad*6.0;
+  const te=[CG_OH[today.gan],JJ_OH[today.ji]];
+  if(te.indexOf(g.lack)>=0) s+=5;
+  if(te.indexOf(g.excess)>=0) s-=3;
+  return {score:clampNum(Math.round(s),25,98),rows,good,bad};
+}
+function mtPair(a,b){
+  const A=a.saju,B=b.saju;
+  const ga=A.dayGan,gb=B.dayGan,ja=A.dayJi,jb=B.dayJi;
+  const gr=ganRelation(ga,gb);
+  const jr=branchRelations(ja,jb);
+  const has=x=>jr.indexOf(x)>=0;
+  const bm=branchMatrix(A,B);
+  let s=62;
+  if(gr.k==='합') s+=15; else if(gr.k==='상생') s+=11; else if(gr.k==='비화') s+=6;
+  else if(gr.k==='동일') s+=3; else if(gr.k==='충') s-=14; else s-=9;
+  if(has('육합')) s+=14; else if(has('삼합')) s+=10; else if(ja===jb) s+=4;
+  else if(has('충')) s-=15; else if(has('형')) s-=8; else if(has('해')) s-=6; else if(has('파')) s-=5;
+  const la=lackingOH(A), lb=lackingOH(B);
+  const f=x=> x>=2?5:(x===1?2:-2);
+  s+=f(B.cnt[la]||0)+f(A.cnt[lb]||0);
+  s+=Math.min(4,bm.육합*0.9+bm.삼합*0.8);
+  s-=Math.min(9,bm.충*2.2+bm.형*1.2+bm.파*0.7+bm.해*0.5);
+  return {i:a.i,j:b.i,score:clampNum(Math.round(s),25,96),gr,jr,bm,lackA:la,lackB:lb,
+    fillA:(B.cnt[la]||0),fillB:(A.cnt[lb]||0)};
+}
+function mtSamhap(people){
+  for(let g=0;g<4;g++){
+    const need=MT_SAMHAP[g], found={};
+    people.forEach(p=>{
+      const jis=[p.saju.pillars.year.ji,p.saju.pillars.month.ji,p.saju.pillars.day.ji];
+      if(p.saju.pillars.hour) jis.push(p.saju.pillars.hour.ji);
+      jis.forEach(j=>{ if(need.indexOf(j)>=0 && !found[j]) found[j]=p; });
+    });
+    const keys=Object.keys(found);
+    if(keys.length===3 && new Set(keys.map(k=>found[k].name)).size>=2){
+      const ppl=[]; keys.forEach(k=>{ if(ppl.indexOf(found[k])<0) ppl.push(found[k]); });
+      return {g,name:MT_SAMHAP_NM[g],people:ppl};
+    }
+  }
+  return null;
+}
+function mtEURO(w){ const v=(w.charCodeAt(w.length-1)-0xAC00)%28; return (v===0||v===8)?w+'로':w+'으로'; }
+function mtRand(seed){ return rng(hash(seed)); }
+function mtSeed(people){
+  return todayStr()+':'+people.map(p=>p.name+'/'+p.solar.y+'-'+p.solar.m+'-'+p.solar.d+'/'+(p.hour==null?'?':p.hour)).join('|');
+}
+function mtAnalyze(people,today){
+  const el=mtElements(people);
+  const role=mtRoleScore(people);
+  const fit=mtFit(people,today,el);
+  const pairs=[];
+  for(let i=0;i<people.length;i++) for(let j=i+1;j<people.length;j++) pairs.push(mtPair(people[i],people[j]));
+  const avg=Math.round(pairs.reduce((a,p)=>a+p.score,0)/pairs.length);
+  const bal=mtBalanceScore(el);
+  const wscore=0.50*avg+0.18*bal+0.20*fit.score+0.12*role.score;
+  const total=Math.round(clampNum(74+(wscore-72)*1.6,32,97));
+  const sorted=pairs.slice().sort((a,b)=>b.score-a.score);
+  // 모임 안에서 부족한 기운을 가장 많이 채워 주는 사람
+  let healer=null, healMax=-1;
+  people.forEach(p=>{
+    let v=0;
+    people.forEach(q=>{ if(q!==p) v+=q.saju.cnt[p.saju.cnt.indexOf(Math.min.apply(null,p.saju.cnt))]||0; });
+    if(v>healMax){ healMax=v; healer=p; }
+  });
+  return {people,today,el,role,fit,pairs,avg,bal,total,
+    best:sorted[0],worst:sorted[sorted.length-1],sorted,healer,healMax,
+    samhap:people.length>=3?mtSamhap(people):null,seed:mtSeed(people)};
+}
+/* ---- 문장 ---- */
+function mtGrade(s){
+  if(s>=90) return '오늘 최고의 조합';
+  if(s>=80) return '잘 어울리는 모임';
+  if(s>=70) return '편안하게 즐거운 모임';
+  if(s>=60) return '조금만 배려하면 좋은 모임';
+  return '결이 달라 더 신선한 모임';
+}
+function mtOneLine(m,R){
+  const band = m.total>=88?'오늘 이 조합은 손에 꼽는 쪽입니다.'
+    : m.total>=78?'오늘은 기분 좋게 흘러가는 날입니다.'
+    : m.total>=68?'무난하게 즐겁고, 웃음이 두어 번 터지는 날입니다.'
+    : m.total>=58?'조금만 배려를 더하면 좋은 날입니다.'
+    : '결이 서로 다른 사람들이라, 준비 없이 만나면 대화가 겉돌 수 있습니다.';
+  const strong=[
+    [m.avg,'사람 사이 결이 좋아 누가 애쓰지 않아도 대화가 이어집니다.'],
+    [m.bal,'모임 전체 오행이 고르게 채워져 기분의 기복이 적습니다.'],
+    [m.fit.score,'오늘 일진 '+CG[m.today.gan]+JJ[m.today.ji]+'이(가) 모임의 결을 밀어 주는 날입니다.'],
+    [m.role.score,'기획·표현·중심·정리·아이디어 역할이 다 있어 판이 굴러갑니다.']
+  ].sort((a,b)=>b[0]-a[0])[0][1];
+  const weak=[
+    [m.avg,'다만 사람 사이 결이 고르지 않아, 한 사람이 대화를 독점하지 않게 해 주세요.'],
+    [m.bal,'다만 '+OH[m.el.excess]+' 기운이 넘칩니다. '+MT_OH_OVER[m.el.excess]],
+    [m.fit.score,'다만 오늘 일진이 모임을 누르는 쪽이라 평소보다 말이 날카로워지기 쉽습니다.'],
+    [m.role.score,'다만 역할이 비어 있어 준비와 정리를 한 사람이 떠맡기 쉽습니다.']
+  ].sort((a,b)=>a[0]-b[0])[0][1];
+  return band+' '+strong+' '+weak;
+}
+function mtPairName(P,m){
+  const A=m.people[P.i], B=m.people[P.j];
+  return {A,B,nmA:A.name,nmB:B.name};
+}
+function mtBestText(m,R){
+  const P=m.best, {A,B,nmA,nmB}=mtPairName(P,m);
+  const ga=A.saju.dayGan,gb=B.saju.dayGan,gr=P.gr;
+  let t='';
+  if(gr.k==='합') t='두 사람의 일간 '+CGH[ga]+'·'+CGH[gb]+'가 천간합('+OHH[gr.oh]+')으로 묶였습니다. 말하지 않아도 의도가 먼저 통하고, 옆에 있으면 설명할 것이 줄어듭니다.';
+  else if(gr.k==='상생') t='일간이 '+OH[CG_OH[ga]]+'에서 '+mtEURO(OH[CG_OH[gb]])+' 이어지는 상생이라, 한 사람이 던진 이야기를 다른 사람이 자연스럽게 키워 냅니다.';
+  else if(gr.k==='비화') t='두 사람의 일간이 같은 '+OH[CG_OH[ga]]+' 기운입니다. 취향과 말투가 닮아 메뉴와 장소를 고르는 시간이 짧습니다.';
+  else if(gr.k==='동일') t='일간이 같은 '+CG[ga]+'끼리라 눈치가 필요 없습니다. 대화가 끊겨도 어색하지 않은 사이입니다.';
+  else if(gr.k==='충') t='일간이 정면으로 부딪히는 조합인데, 그래서 서로에게 없는 것을 정확히 채워 줍니다. 티격태격하는 사이에 볼 것이 생깁니다.';
+  else t='서로를 누르는 긴장이 있는 조합이라 대화에 힘이 붙습니다. 한 사람이 던지면 다른 사람이 받아치는 구도가 잘 맞습니다.';
+  if(P.jr.indexOf('육합')>=0) t+=' 일지가 육합이라 말투와 생활 리듬까지 잘 붙습니다.';
+  else if(P.jr.indexOf('삼합')>=0) t+=' 일지가 삼합으로 모여 결정적인 순간에 같은 방향을 봅니다.';
+  else if(A.saju.dayJi===B.saju.dayJi) t+=' 일지가 같아 기분의 온도도 비슷합니다.';
+  else t+=' 일지에 큰 마찰이 없어 담백하게 편안한 사이입니다.';
+  if(P.fillA>=2) t+=' '+nmB+'님이 '+nmA+'님의 부족한 '+OH[P.lackA]+' 기운을 채워 주는 것도 이 조합의 힘입니다.';
+  else if(P.fillB>=2) t+=' '+nmA+'님이 '+nmB+'님의 부족한 '+OH[P.lackB]+' 기운을 채워 주는 것도 이 조합의 힘입니다.';
+  const roles=['메뉴 고르기','자리 잡기','이야깃거리 꺼내기','사진 남기기'];
+  return {t,leader:roles[Math.floor(R()*roles.length)]};
+}
+function mtWorstText(m,R){
+  const P=m.worst, {A,B,nmA,nmB}=mtPairName(P,m);
+  let t='';
+  if(P.jr.indexOf('충')>=0) t=nmA+'님과 '+nmB+'님은 오늘 유독 말 속도가 어긋납니다. 한 사람은 결론을 내렸는데 다른 사람은 아직 설명 중이라, 서두르면 서운함이 남습니다.';
+  else if(P.jr.indexOf('형')>=0) t=nmA+'님이 '+nmB+'님을 챙기는 마음이 오늘은 잔소리로 들립니다. 신경 쓰는 말일수록 한 번 줄여서 말하세요.';
+  else if(P.jr.indexOf('해')>=0) t='가까운 사이라 '+nmA+'님과 '+nmB+'님 사이에 작은 서운함이 쌓이기 쉽습니다. 그날 안에 말하는 쪽이 오래 갑니다.';
+  else if(P.jr.indexOf('파')>=0) t=nmA+'님과 '+nmB+'님 사이에서 약속이 한 번 틀어질 수 있습니다. 시간과 장소는 두 번 확인하세요.';
+  else if(P.gr.k==='충') t='두 사람의 일간이 정면으로 서서, 같은 말도 반대로 들립니다. 오늘은 누가 맞는지 정하지 말고 넘어가는 것이 이깁니다.';
+  else if(P.gr.k==='상극') t='한 사람이 다른 사람 기운을 누르는 흐름이라, 한쪽만 계속 양보하게 됩니다. 오늘은 번갈아 맞춰 주세요.';
+  else t=nmA+'님과 '+nmB+'님은 오늘 특별히 부딪힐 일은 없지만, 취향이 달라 고르는 데 시간이 걸립니다. 한 번씩만 의견을 내고 넘어가면 됩니다.';
+  const tips=[
+    '메뉴를 정할 때만큼은 이 두 사람 대신 다른 사람이 먼저 골라 주세요.',
+    '자리는 두 사람을 마주 보게 두지 말고 대각선으로 앉히면 훨씬 편합니다.',
+    '계산은 이 두 사람 말고 제3자가 맡으면 끝이 깔끔합니다.',
+    '2차 갈지 정하는 결정은 이 두 사람에게 맡기지 마세요.'
+  ];
+  const soloTips=[
+    '메뉴는 한 사람이, 자리는 다른 사람이 맡으면 부딪힐 일이 없습니다.',
+    '말이 겹치면 한 사람이 세 박자만 기다려 주는 규칙 하나로 대화가 편해집니다.',
+    '계산은 미리 정해 두면 마지막에 기분 상할 일이 없습니다.',
+    '2차는 미리 시간을 정해 두고, 그 시간이 되면 둘 다 미련 없이 일어나세요.'
+  ];
+  const solo=m.people.length===2;
+  return {t,tip:(solo?soloTips:tips)[Math.floor(R()*(solo?soloTips.length:tips.length))]};
+}
+function mtCautions(m,R){
+  const ps=m.people, t=m.today, el=m.el;
+  const ssOf=p=>sipseong(p.saju.dayGan,t.gan);
+  const pickBy=(test,fallback)=>ps.find(test)||fallback;
+  const c=[];
+  // 1) 말실수
+  {
+    const hot=ps.filter(p=>SS_GROUP[ssOf(p)]==='sik');
+    const hyung=m.pairs.filter(P=>P.jr.indexOf('형')>=0);
+    let w=hot.length>=2?3.4:(hot.length===1?2.4:1.3);
+    w+=hyung.length*0.6;
+    const who=hot[0]||(hyung.length?m.people[hyung[0].i]:ps[0]);
+    c.push({k:'talk',w,
+      t:'오늘 일진은 '+CG[t.gan]+JJ[t.ji]+'('+CGH[t.gan]+JJH[t.ji]+')일, 말이 앞서기 쉬운 날입니다. '+who.name+'님은 특히 농담이 세게 나갈 수 있으니 한 박자 쉬고 던지세요. '+ps[0].name+'님이 웃으면 넘어가고, 표정이 굳으면 바로 사과가 빠릅니다.'});
+  }
+  // 2) 지출·계산
+  {
+    const gae=ps.filter(p=>SS_GROUP[ssOf(p)]==='jae'||p.saju.grp.bigyeop>=2);
+    let w=gae.length>=2?3.0:(gae.length===1?2.3:1.5);
+    const who=gae[0]||ps[0];
+    c.push({k:'money',w,
+      t:'계산은 자리에 앉자마자 정하세요. '+who.name+'님은 오늘 지갑이 열리는 기운(재성·겁재)이라 "나중에 계산"이 제일 비싼 선택이 됩니다.'});
+  }
+  // 3) 음주
+  {
+    const hot=el.pct[1]>=26, dry=el.pct[1]<=14;
+    let w=hot?3.2:(dry?2.4:1.0);
+    const who=ps.slice().sort((a,b)=>b.saju.cnt[1]-a.saju.cnt[1])[0];
+    const txt=hot
+      ? '모임에 화(火) 기운이 '+el.pct[1]+'%로 넘칩니다. 술은 1차에서 정한 양만큼만 — '+who.name+'님이 잔을 계속 채우는 쪽이니 첫 잔은 천천히 드세요.'
+      : dry
+      ? '모임의 화(火) 기운이 '+el.pct[1]+'%로 적어 초반이 서늘합니다. 술로 분위기를 올리려다 속도가 붙기 쉬우니 안주를 먼저 시키고 첫 잔을 천천히 드세요.'
+      : '술자리 속도는 '+who.name+'님에게 맡기되, 2차는 시간을 정해 두고 움직이면 끝이 깔끔합니다.';
+    c.push({k:'drink',w,t:txt});
+  }
+  // 4) 시간·이동
+  {
+    const chung=m.pairs.filter(P=>P.jr.indexOf('충')>=0||P.jr.indexOf('파')>=0);
+    const tChung=ps.filter(p=>branchRelations(p.saju.dayJi,t.ji).indexOf('충')>=0);
+    let w=(chung.length?2.6:0.9)+(tChung.length?1.4:0);
+    const who=tChung[0]||(chung.length?m.people[chung[0].i]:ps[ps.length-1]);
+    c.push({k:'time',w,
+      t:who.name+'님은 오늘 이동수(沖)가 있어 10분쯤 늦기 쉽습니다. 약속 시간은 5분 앞당겨 잡고, 예약은 다른 사람이 맡아 주세요.'});
+  }
+  // 5) 예민 포인트
+  {
+    const gwan=ps.filter(p=>SS_GROUP[ssOf(p)]==='gwan');
+    const hae=m.pairs.filter(P=>P.jr.indexOf('해')>=0);
+    let w=(gwan.length?2.2:0.8)+hae.length*0.7;
+    const who=gwan[0]||ps[0];
+    c.push({k:'mind',w,
+      t:who.name+'님은 오늘 책임·압박(관성) 기운이 들어와 예민합니다. "아직 안 정했어"보다 "몇 시까지 정하자"가 훨씬 편하게 들립니다.'});
+  }
+  // 6) 결정 지연
+  {
+    const in_=ps.filter(p=>p.saju.grp.inseong>=2||p.saju.grp.siksang>=2);
+    let w=in_.length>=2?2.4:(in_.length===1?1.7:0.7);
+    const who=in_[0]||ps[0];
+    c.push({k:'decide',w,
+      t:'메뉴 고르는 데 20분이 걸릴 수 있습니다. 후보 3개로 미리 줄여 가거나, '+who.name+'님 말고 다른 사람이 마지막에 자르는 역할을 맡으세요.'});
+  }
+  // 7) 사진·기록
+  {
+    const sik=ps.filter(p=>p.saju.grp.siksang>=2);
+    let w=sik.length?1.6:0.5;
+    c.push({k:'photo',w,
+      t:'사진 찍자는 말이 나오면 한 명은 부담스러워합니다. 한 장만 찍고 넘어가면 됩니다. 찍는 사람은 '+ (sik[0]?sik[0].name:ps[0].name) +'님으로 정해 두세요.'});
+  }
+  c.sort((a,b)=>b.w-a.w);
+  const out=[], used={};
+  c.forEach(x=>{ if(out.length<3 && !used[x.k]){ out.push(x); used[x.k]=1; } });
+  return out;
+}
+function mtPersonRow(m,row,R){
+  const p=row.p, dg=p.saju.dayGan;
+  const rel=row.rel.length?row.rel[0]:'';
+  const relTxt=rel?MT_REL_NOTE[rel]:'오늘 일진과 특별히 얽히지 않아 무난합니다';
+  return '<div class="mtrow"><div class="mtrowhd"><b>'+esc(p.name)+'</b>'
+    +'<span class="mtgz o-'+OHC[p.saju.meOH]+'">'+CGH[dg]+JJH[p.saju.dayJi]+'</span>'
+    +'<span class="mtss">오늘 '+row.ss+'</span></div>'
+    +'<p>'+MT_SS_NOTE[row.ss]+'. '+relTxt+'.</p></div>';
+}
+function mtResultHTML(m){
+  const R=mtRand(m.seed);
+  const t=m.today;
+  const one=mtOneLine(m,R);
+  const best=mtBestText(m,R);
+  const worst=mtWorstText(m,R);
+  const caut=mtCautions(m,R);
+  const el=m.el, plan=MT_OH_PLAN[el.lack];
+  const A=m.people[m.best.i], B=m.people[m.best.j];
+  const WA=m.people[m.worst.i], WB=m.people[m.worst.j];
+  const comps=[['조합 케미',m.avg],['오행 균형',m.bal],['오늘 일진',m.fit.score],['역할 구성',m.role.score]];
+  const dateTxt=t.k.y+'년 '+t.k.m+'월 '+t.k.d+'일 ('+MT_WD[t.k.w]+') · 일진 '+CG[t.gan]+JJ[t.ji]+'('+CGH[t.gan]+JJH[t.ji]+')일';
+  const pairBlock=(a,b,cls)=>'<div class="gypair"><div class="gyp"><span class="gyb">'+esc(a.name)+'</span>'
+      +'<div class="gzg"><span class="o-'+OHC[a.saju.meOH]+'">'+CGH[a.saju.dayGan]+'</span><span class="o-'+OHC[JJ_OH[a.saju.dayJi]]+'">'+JJH[a.saju.dayJi]+'</span></div>'
+      +'<div class="gzs">'+CG[a.saju.dayGan]+JJ[a.saju.dayJi]+'일 · '+ILGAN[a.saju.dayGan].t+'</div></div>'
+      +'<div class="gyheart" style="'+(cls?'color:var(--yang2)':'')+'">'+(cls?'⚡':'♥')+'</div>'
+      +'<div class="gyp"><span class="gyb">'+esc(b.name)+'</span>'
+      +'<div class="gzg"><span class="o-'+OHC[b.saju.meOH]+'">'+CGH[b.saju.dayGan]+'</span><span class="o-'+OHC[JJ_OH[b.saju.dayJi]]+'">'+JJH[b.saju.dayJi]+'</span></div>'
+      +'<div class="gzs">'+CG[b.saju.dayGan]+JJ[b.saju.dayJi]+'일 · '+ILGAN[b.saju.dayGan].t+'</div></div></div>';
+  const samhapTxt=m.samhap?'<p class="txt" style="margin-top:10px"><b style="color:var(--gold2)">모임 시너지</b> · '+m.samhap.name+'이 완성됩니다. '+m.samhap.people.map(p=>esc(p.name)).join('·')+' 세 사람이 모이면 결정적인 순간에 같은 방향을 봅니다.</p>':'';
+  const healerTxt=(m.healer&&m.people.length>=3)?'<p class="txt" style="margin-top:8px"><b style="color:var(--gold2)">'+esc(m.healer.name)+'</b>님이 오늘 이 모임의 중심입니다. '+OH[m.healer.saju.cnt.indexOf(Math.min.apply(null,m.healer.saju.cnt))]+' 기운이 부족한데, 다른 사람들이 그 자리를 채워 줍니다. 이 사람 옆에 앉히면 대화가 안정됩니다.</p>':'';
+  return '<div class="card">'
+    +'<h3>오늘의 모임 케미</h3>'
+    +'<div class="todayTop"><div class="ring" style="--v:'+m.total+';width:96px;height:96px"><div class="in"><b>'+m.total+'</b><span>모임</span></div></div>'
+      +'<div class="tt"><div class="d">'+dateTxt+'</div>'
+      +'<div class="g">'+mtGrade(m.total)+'</div>'
+      +'<div class="s">'+m.people.map(p=>esc(p.name)).join(' · ')+'</div></div></div>'
+    +'<p class="txt" style="margin-top:12px">'+one+'</p>'
+    +'<div class="scorebar" style="margin-top:14px">'
+      +comps.map(x=>'<div class="row"><span class="lb">'+x[0]+'</span><span class="tr"><i class="fl" style="width:'+x[1]+'%"></i></span><span class="vl">'+x[1]+'</span></div>').join('')
+    +'</div></div>'
+  +'<div class="card"><h3>'+(m.people.length===2?'오늘의 시너지 포인트':'오늘의 베스트 케미')+'</h3>'
+    +pairBlock(A,B,false)
+    +'<p class="txt" style="margin-top:12px">'+best.t+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--gold2)">이 조합에 맡기면 좋은 것</b> · '+best.leader+'</p>'
+    +samhapTxt+healerTxt
+  +'</div>'
+  +'<div class="card"><h3>'+(m.people.length===2?'둘 사이에서 조심할 점':'살짝 조심할 조합')+'</h3>'
+    +pairBlock(WA,WB,true)
+    +'<p class="txt" style="margin-top:12px">'+worst.t+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--yang2)">이렇게 하면 편합니다</b> · '+worst.tip+'</p>'
+  +'</div>'
+  +'<div class="card"><h3>모임 전체 주의사항 3</h3>'
+    +caut.map((x,i)=>'<p class="txt"'+(i?' style="margin-top:12px"':'')+'><b style="color:var(--gold2)">'+(i+1)+'.</b> '+x.t+'</p>').join('')
+  +'</div>'
+  +'<div class="card"><h3>오늘 모임의 오행 균형</h3>'
+    +'<div class="obars">'+OH.map((n,i)=>'<div class="obar"><div class="nm o-'+OHC[i]+'">'+n+'</div>'
+      +'<div class="track"><div class="fill" style="width:'+el.pct[i]+'%;background:var(--'+OHC[i]+')"></div></div>'
+      +'<div class="pct">'+el.pct[i]+'%</div></div>').join('')+'</div>'
+    +'<p class="txt" style="margin-top:12px"><b style="color:var(--gold2)">부족한 '+OH[el.lack]+'('+OHH[el.lack]+')</b> · '+MT_OH_LACK[el.lack]+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--yang2)">넘치는 '+OH[el.excess]+'('+OHH[el.excess]+')</b> · '+MT_OH_OVER[el.excess]+'</p>'
+  +'</div>'
+  +'<div class="card"><h3>추천 분위기 · 메뉴 · 행운 포인트</h3>'
+    +'<p class="txt"><b style="color:var(--gold2)">분위기</b> · '+plan.mood+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--gold2)">장소</b> · '+plan.place+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--gold2)">메뉴</b> · '+plan.menu+'</p>'
+    +'<p class="txt" style="margin-top:8px"><b style="color:var(--gold2)">행운 포인트</b> · '+plan.luck+' · 오늘 일진 '+CGH[t.gan]+JJH[t.ji]+'('+CG[t.gan]+JJ[t.ji]+')는 '+OH[CG_OH[t.gan]]+'·'+OH[JJ_OH[t.ji]]+' 기운이라 '+OH_TIP[CG_OH[t.gan]].color+' 계열 소품이 잘 맞습니다.</p>'
+  +'</div>'
+  +'<div class="card"><h3>모임원별 오늘의 기운</h3>'
+    +m.fit.rows.map(row=>mtPersonRow(m,row,R)).join('')
+    +'<div class="note">모든 계산은 이 브라우저 안에서만 이루어지며, 입력한 생년월일은 어디에도 전송·저장되지 않습니다.</div>'
+  +'</div>';
+}
+function mtGo(){
+  mtCollect();
+  const people=[];
+  for(let i=0;i<MEET.people.length;i++){
+    const raw=MEET.people[i];
+    if(!raw.name&&!raw.y&&!raw.m&&!raw.d) continue;   // 비어 있는 칸은 건너뜀
+    const p=mtBuildPerson(raw,i);
+    if(p.err){ toast(p.err); return; }
+    people.push(p);
+  }
+  if(people.length<MT_MIN){ toast('최소 '+MT_MIN+'명의 생년월일이 필요합니다'); return; }
+  people.forEach((p,k)=>{ p.i=k; });
+  const m=mtAnalyze(people,mtReadToday());
+  MEET.last=m;
+  const out=document.getElementById('mtResult');
+  if(!out) return;
+  out.innerHTML=mtResultHTML(m);
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+  toast('오늘의 모임을 봤습니다');
+}
+function renderMeeting(){
+  const el=document.getElementById('panel-meeting'); if(!el) return;
+  if(!MEET.built){
+    MEET.people=[mtBlank(),mtBlank(),mtBlank()];
+    el.innerHTML='<div class="card">'
+      +'<h3>오늘의 모임 · 會</h3>'
+      +'<p class="lead">오늘 만나는 사람들의 생년월일을 넣으면, 오늘 일진과 각자의 사주를 함께 대조해 모임 케미 점수와 주의사항을 뽑아 줍니다.</p>'
+      +'<div class="kv"><span class="tag">모임 케미 점수</span><span class="tag">베스트·주의 조합</span><span class="tag">주의사항 3</span><span class="tag">추천 메뉴·행운</span></div>'
+    +'</div>'
+    +'<div class="card">'
+      +'<div id="mtPeople"></div>'
+      +'<div class="mtcount" id="mtCount"></div>'
+      +'<div class="mtbar"><button type="button" class="btn ghost" id="mtAdd">+ 친구 추가</button><button type="button" class="btn ghost" id="mtEx">친구 3명 예시</button></div>'
+      +'<button class="btn" id="mtGo" style="margin-top:10px">오늘의 모임 보기</button>'
+      +'<div class="hint">2명부터 8명까지. 입력한 정보는 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</div>'
+    +'</div>'
+    +'<div id="mtResult"></div>';
+    mtRenderPeople();
+    const box=document.getElementById('mtPeople');
+    box.addEventListener('change',e=>{
+      const t=e.target;
+      if(!(t instanceof Element)) return;
+      const p=t.closest('.mtperson');
+      if(!p) return;
+      const i=Number(p.dataset.mti);
+      if(t.tagName==='SELECT'){
+        if(t.id==='mt'+i+'Y'||t.id==='mt'+i+'M') mtRefillDays(i);
+        if(t.id==='mt'+i+'Hour'){
+          const w=document.getElementById('mt'+i+'NightWrap');
+          if(w) w.classList.toggle('show',t.value==='0');
+        }
+      }
+      if(t.type==='radio'){
+        const w=document.getElementById('mt'+i+'LeapWrap');
+        if(w) w.classList.toggle('show',t.value==='lunar');
+        mtRefillDays(i);
+      }
+      mtCollect();
+    });
+    box.addEventListener('click',e=>{
+      const t=e.target;
+      if(!(t instanceof Element)) return;
+      const b=t.closest('[data-mtdel]');
+      if(b){ mtDel(Number(b.dataset.mtdel)); }
+    });
+    const add=document.getElementById('mtAdd'); if(add) add.addEventListener('click',mtAdd);
+    const ex=document.getElementById('mtEx'); if(ex) ex.addEventListener('click',mtExample);
+    const go=document.getElementById('mtGo'); if(go) go.addEventListener('click',mtGo);
+    MEET.built=true;
+  }
+}
+
 
 /* ===================== 타로 ===================== */
 const TAROT_TOPICS=[{k:'general',label:'종합운'},{k:'love',label:'연애·궁합'},{k:'money',label:'재물·금전'},{k:'work',label:'직장·학업'}];
@@ -4109,7 +4711,8 @@ document.getElementById('result').addEventListener('click',e=>{
 
 // 샘플 채우기 (검증용)
 window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES,
-  IMG_PRODUCTS,PREMIUM_PRODUCT,productOf,getIMG:()=>IMG_STATE,samjaeOn,renderProductCanvas,saveProductImage,refreshProductCards,paintPreviews};
+  IMG_PRODUCTS,PREMIUM_PRODUCT,productOf,getIMG:()=>IMG_STATE,samjaeOn,renderProductCanvas,saveProductImage,refreshProductCards,paintPreviews,
+  meetAnalyze:mtAnalyze,meetBuild:mtBuildPerson,meetToday:mtReadToday,meetPair:mtPair,renderMeeting,mtExample,getMEET:()=>MEET};
 
 mbtiLoad();
 PREMIUM=loadPremium();
