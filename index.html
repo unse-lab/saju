@@ -480,6 +480,27 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .sitefoot p{font-size:11.1px;color:var(--muted2);line-height:1.78;margin:0 0 5px}
 .sitefoot p:last-child{margin-bottom:0}
 .sitefoot a{color:var(--gold);text-decoration:underline;word-break:break-all}
+/* 관리자 전용 방문자 통계 박스 — 일반 방문자는 이 요소가 DOM에 만들어지지 않습니다 */
+.astat{position:fixed;right:14px;bottom:14px;z-index:90;width:216px;max-width:calc(100vw - 28px);padding:10px 12px 9px;border-radius:16px;
+  border:1px solid rgba(201,162,74,.42);background:linear-gradient(180deg,rgba(29,24,17,.97),rgba(19,15,11,.97));
+  box-shadow:0 18px 40px -22px #000;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--text);animation:astatIn .28s ease both}
+@keyframes astatIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.astatTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.astatTitle{font-size:10.5px;letter-spacing:.05em;color:var(--gold);font-weight:700}
+.astatX{border:0;background:none;color:var(--muted2);font-size:12px;line-height:1;padding:2px 3px;cursor:pointer;border-radius:6px}
+.astatX:hover{color:var(--gold2)}
+.astatRows{display:flex;align-items:flex-end;gap:6px}
+.astatCell{flex:1;min-width:0}
+.astatCell .ak{display:block;font-size:10.2px;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.astatCell .ak b{color:var(--muted);font-weight:500}
+.astatCell>b{display:block;font-size:17px;line-height:1.15;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.astatRe{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:1px solid var(--line2);background:rgba(201,162,74,.10);color:var(--gold2);
+  font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .25s,background .2s}
+.astatRe:hover{background:rgba(201,162,74,.2)}
+.astatRe.on{transform:rotate(180deg);opacity:.6}
+.astatNote{margin-top:6px;font-size:9.8px;color:var(--muted2);line-height:1.4}
+@media (max-width:430px){.astat{right:10px;bottom:10px;width:198px;padding:9px 10px 8px}.astatCell>b{font-size:16px}}
 .fontprep{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:14px;overflow:hidden;z-index:0}
 
 @media print{
@@ -685,6 +706,8 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 <div class="toast" id="toast"></div>
 
 <script>
+/* 최초 접속 쿼리 보존 — setTab이 해시로 replaceState를 하면서 ?admin= 값을 지워 버리므로 먼저 붙잡아 둡니다 */
+var INITIAL_SEARCH=(function(){ try{ return location.search||''; }catch(e){ return ''; } })();
 /* ================================================================
    1) BANK_CONFIG — 계좌이체 / 송금 설정
    ----------------------------------------------------------------
@@ -1408,7 +1431,7 @@ function setTab(name,opt){
   if(foot) foot.style.display=isSaju?'':'none';
   const tb=document.getElementById('tabbar');
   if(tb && opt.scroll!==false) tb.scrollIntoView({behavior:'smooth',block:'start'});
-  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  try{ history.replaceState(null,'',location.pathname+(INITIAL_SEARCH||'')+'#'+name); }catch(e){}
 }
 
 /* ---- 신년운세 ---- */
@@ -4073,6 +4096,131 @@ window.addEventListener('error',e=>{
   window.__sajuDiag.errors.push({type:t?'resource':'script',msg:(e.message||t||''),line:e.lineno||0});
 },true);
 window.addEventListener('unhandledrejection',e=>{ window.__sajuDiag.errors.push({type:'promise',msg:String((e.reason&&e.reason.message)||e.reason)}); });
+
+/* ================================================================
+   관리자 전용 방문자 카운터 (?admin=키)
+   ----------------------------------------------------------------
+   · 일반 주소: 통계 박스를 만들지 않고(DOM에도 남지 않음), 브라우저 세션당 1회만 카운트를 올립니다.
+   · ?admin=키: 통계 박스(오늘·누적·새로고침)만 만들고, 그 접속은 카운트에서 제외합니다.
+   · 집계 서버가 죽어 있어도 사이트는 그대로 동작하고 콘솔 오류도 나지 않습니다(전부 try/catch).
+   ================================================================ */
+(function(){
+  var API='https://abacus.jasoncameron.dev';
+  var NS='unse-lab.github.io.saju';
+  var ADMIN_HASH='83dfc7639182ff1e0972a30f67d7c304a2c82f8bd1de7cc2006aabf9975df348';
+
+  function kstDay(){ return new Date(Date.now()+9*36e5).toISOString().slice(0,10); }
+  function dayPath(day){ return '/day-'+day; }
+  function nf(n){ return (typeof n==='number'&&isFinite(n))?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','):'—'; }
+  function hhmm(){ var d=new Date(Date.now()+9*36e5); return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2); }
+
+  function sha256(text){
+    try{
+      if(!(window.crypto&&window.crypto.subtle&&window.TextEncoder)) return Promise.resolve('');
+      var buf=new TextEncoder().encode(text);
+      return window.crypto.subtle.digest('SHA-256',buf).then(function(h){
+        return Array.prototype.map.call(new Uint8Array(h),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+      }).catch(function(){ return ''; });
+    }catch(e){ return Promise.resolve(''); }
+  }
+
+  // 카운터 한 개 읽기 / 올리기. 실패는 모두 null로 조용히 돌려줍니다.
+  function call(path){
+    try{
+      return fetch(API+path,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+        .then(function(r){
+          if(r.status===404) return 0;            // 아직 만들어진 적 없는 카운터 = 0
+          if(!r.ok) return null;
+          return r.json().then(function(j){ return (j&&typeof j.value==='number')?j.value:null; }).catch(function(){ return null; });
+        })
+        .catch(function(){ return null; });
+    }catch(e){ return Promise.resolve(null); }
+  }
+
+  function skipVisit(){
+    try{
+      if(document.visibilityState==='prerender') return true;
+      var ua=navigator.userAgent||'';
+      if(/bot|crawler|spider|slurp|headless|phantom|python-requests|curl\/|wget/i.test(ua)) return true;
+    }catch(e){}
+    return false;
+  }
+
+  // 일반 방문 집계: 같은 탭(세션)에서는 하루 한 번만 올립니다.
+  function countVisit(){
+    try{
+      if(skipVisit()) return;
+      var day=kstDay();
+      var k='saju_hit_'+day;
+      try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+      call('/hit/'+NS+'/total');
+      call('/hit/'+NS+dayPath(day));
+    }catch(e){}
+  }
+
+  // 관리자 통계 박스
+  function adminBox(){
+    if(document.getElementById('astat')) return;
+    var box=document.createElement('div');
+    box.className='astat';
+    box.id='astat';
+    box.setAttribute('role','status');
+    box.innerHTML=
+      '<div class="astatTop"><span class="astatTitle">관리자 · 방문자</span><button type="button" class="astatX" aria-label="통계 박스 닫기">✕</button></div>'+
+      '<div class="astatRows">'+
+        '<div class="astatCell"><span class="ak">오늘 <b class="astatDay"></b></span><b class="astatToday">·</b></div>'+
+        '<div class="astatCell"><span class="ak">누적</span><b class="astatTotal">·</b></div>'+
+        '<button type="button" class="astatRe" title="새로고침" aria-label="새로고침">⟳</button>'+
+      '</div>'+
+      '<div class="astatNote">관리자 접속은 집계에서 제외됩니다</div>';
+    document.body.appendChild(box);
+
+    var elDay=box.querySelector('.astatDay'), elToday=box.querySelector('.astatToday'),
+        elTotal=box.querySelector('.astatTotal'), elRe=box.querySelector('.astatRe'),
+        elNote=box.querySelector('.astatNote'), busy=false;
+
+    function refresh(){
+      if(busy) return;
+      busy=true;
+      var day=kstDay();
+      elDay.textContent='('+day.slice(5).replace('-','.')+')';
+      elRe.classList.add('on');
+      Promise.all([call('/get/'+NS+dayPath(day)),call('/get/'+NS+'/total')]).then(function(v){
+        elToday.textContent=nf(v[0]);
+        elTotal.textContent=nf(v[1]);
+        elNote.textContent=(v[0]===null||v[1]===null)?'집계 서버 응답 없음 · '+hhmm()+' 기준':'방금 '+hhmm()+' 갱신 · 관리자 접속은 집계 제외';
+        elRe.classList.remove('on');
+        busy=false;
+      }).catch(function(){
+        elToday.textContent='—'; elTotal.textContent='—';
+        elNote.textContent='집계 서버 응답 없음 · '+hhmm()+' 기준';
+        elRe.classList.remove('on');
+        busy=false;
+      });
+    }
+
+    elRe.addEventListener('click',function(e){ e.preventDefault(); refresh(); });
+    box.querySelector('.astatX').addEventListener('click',function(e){ e.preventDefault(); box.remove(); });
+    refresh();
+
+    // 60초마다 자동 갱신(화면에 보이는 동안만)
+    try{
+      setInterval(function(){ if(document.visibilityState!=='hidden' && document.getElementById('astat')) refresh(); },60000);
+    }catch(e){}
+  }
+
+  var asked='';
+  try{ asked=new URLSearchParams(INITIAL_SEARCH||location.search).get('admin')||''; }catch(e){ asked=''; }
+
+  if(asked){
+    sha256(asked).then(function(h){
+      if(h && h===ADMIN_HASH) adminBox();
+      else countVisit();
+    }).catch(function(){ countVisit(); });
+  }else{
+    countVisit();
+  }
+})();
 </script>
 </body>
 </html>
