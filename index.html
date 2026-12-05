@@ -4099,10 +4099,10 @@ function drawSajuCard(){
   ctx.beginPath(); ctx.arc(mx,my,mr-13,0,Math.PI*2);
   ctx.strokeStyle='rgba(233,205,139,.15)'; ctx.lineWidth=1.2; ctx.stroke();
   ctx.textBaseline='middle';
-  ctx.fillStyle=elCol; ctx.font='700 94px "Noto Serif KR",serif';
-  ctx.fillText(CGH[saju.dayGan],mx,my-14);
+  ctx.fillStyle=elCol; ctx.font='700 86px "Noto Serif KR",serif';
+  ctx.fillText(CGH[saju.dayGan]+OHH[saju.meOH],mx,my-12);
   ctx.fillStyle='rgba(247,236,217,.9)'; ctx.font='600 29px "Noto Serif KR",serif';
-  ctx.fillText(OH[saju.meOH]+' · '+ILGAN[saju.dayGan].t,mx,my+66);
+  ctx.fillText(CGH[saju.dayGan]+OH[saju.meOH]+' · '+ILGAN[saju.dayGan].t,mx,my+66);
   ctx.textBaseline='alphabetic';
   cardCenterText(ctx,firstSentence(ILGAN[saju.dayGan].d),CARD_W/2,806,33,'400 33px "Noto Sans KR",sans-serif','rgba(240,231,215,.94)',49,840,2);
   ctx.strokeStyle='rgba(233,205,139,.3)'; ctx.lineWidth=1.4;
