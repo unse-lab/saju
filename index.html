@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b09">
 <title>사주팔자 · 四柱八字</title>
+<meta name="description" content="생년월일시로 읽는 나의 여덟 글자. 사주·2027 정미년 신년운세·오늘의 운세·궁합·타로·MBTI·오늘의 모임 케미를 무료로 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사주팔자 · 四柱八字">
+<meta property="og:title" content="내 사주에 2027 정미년, 무슨 일이 올까? 🔮">
+<meta property="og:description" content="생년월일 넣고 10초 — 일간·오행·2027 정미년 키워드와 행운 아이템까지. 오늘의 모임 케미·MBTI도 무료로.">
+<meta property="og:url" content="https://unse-lab.github.io/saju/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://unse-lab.github.io/saju/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사주팔자 · 2027 정미년 붉은 양의 해">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 사주에 2027 정미년, 무슨 일이 올까? 🔮">
+<meta name="twitter:description" content="생년월일 넣고 10초 — 일간·오행·2027 정미년 키워드와 행운 아이템까지. 오늘의 모임 케미·MBTI도 무료로.">
+<meta name="twitter:image" content="https://unse-lab.github.io/saju/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='11' r='8' fill='%23fffaf1'/%3E%3Ccircle cx='11.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='28.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='20' cy='23' r='11' fill='%23f6ecdb'/%3E%3Ccircle cx='16.4' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Ccircle cx='23.6' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Cpath d='M18 27.4c1.1 1.4 2.9 1.4 4 0' stroke='%233a2b20' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,6 +202,19 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 /* actions */
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .actions .btn{padding:14px;font-size:14px}
+/* 결과 카드 (저장·공유) */
+.cardprev{margin:0 0 13px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0b0907;display:flex;justify-content:center}
+.cardprev img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.cardopt{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+.cardopt input[type=text]{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:#0d0b08;color:var(--text);font-family:inherit;font-size:13.5px;outline:none}
+.cardopt input[type=text]:focus{border-color:var(--gold)}
+.cardopt input[type=checkbox]{-webkit-appearance:none;appearance:none;width:19px;height:19px;flex:none;margin:0;border:1px solid var(--line2);border-radius:5px;background:#0d0b08;position:relative;cursor:pointer}
+.cardopt input[type=checkbox]:checked{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2)}
+.cardopt input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:9px;border:solid #1a1409;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cardopt label{display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
+.cardbtns .btn{padding:14px;font-size:14px}
+.cardextra{background:transparent;border:none;color:var(--muted);font-family:inherit;font-size:11.8px;text-decoration:underline;padding:12px 0 0;cursor:pointer;width:100%}
 .note{font-size:11.5px;color:var(--muted2);line-height:1.7;margin-top:14px}
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
@@ -758,6 +786,24 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     </div>
 
     <div id="payDone" style="display:none"></div>
+  </div>
+</div>
+
+<!-- 결과 카드 저장·공유 모달 -->
+<div class="modal" id="cardModal" aria-hidden="true">
+  <div class="bd" data-card-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <button class="x" data-card-close aria-label="닫기">✕</button>
+    <h2 id="cardTitle">결과 카드</h2>
+    <p class="sub" id="cardSub">자랑하고 싶은 카드 한 장 — 저장하거나 친구에게 보내 보세요.</p>
+    <div class="cardprev"><img id="cardPrev" alt="결과 카드 미리보기"></div>
+    <div id="cardOpts"></div>
+    <div class="cardbtns">
+      <button type="button" class="btn ghost" id="cardSave">📥 이미지 저장</button>
+      <button type="button" class="btn" id="cardShare">🔗 카드 공유하기</button>
+    </div>
+    <button type="button" class="cardextra" id="cardChart">명식표 전체 이미지로 저장</button>
+    <p class="hint" style="margin-top:8px">카드는 이 브라우저 안에서만 만들어지고, 저장한 이미지에는 사이트 주소가 함께 들어갑니다.</p>
   </div>
 </div>
 
@@ -1420,8 +1466,8 @@ function render(name,birth,saju,meta){
 
   <div class="actions">
     <button class="btn ghost" id="copyBtn">텍스트 복사</button>
-    <button class="btn ghost" id="shareBtn">공유하기</button>
-    <button class="btn" id="imgBtn" style="padding:14px;font-size:14px">이미지 저장</button>
+    <button class="btn ghost" id="shareBtn">🔗 친구한테 공유하기</button>
+    <button class="btn" id="imgBtn" style="padding:14px;font-size:13.5px">📸 결과 카드 저장</button>
     <button class="btn ghost" id="againBtn">정보 수정</button>
   </div>
 
@@ -2837,6 +2883,7 @@ function mtResultHTML(m){
   const best=mtBestText(m,R);
   const worst=mtWorstText(m,R);
   const caut=mtCautions(m,R);
+  m._caut=caut;
   const el=m.el, plan=MT_OH_PLAN[el.lack];
   const A=m.people[m.best.i], B=m.people[m.best.j];
   const WA=m.people[m.worst.i], WB=m.people[m.worst.j];
@@ -2891,6 +2938,10 @@ function mtResultHTML(m){
   +'<div class="card"><h3>모임원별 오늘의 기운</h3>'
     +m.fit.rows.map(row=>mtPersonRow(m,row,R)).join('')
     +'<div class="note">모든 계산은 이 브라우저 안에서만 이루어지며, 입력한 생년월일은 어디에도 전송·저장되지 않습니다.</div>'
+  +'</div>'
+  +'<div class="actions" style="margin-top:12px">'
+    +'<button type="button" class="btn ghost" data-mtshare="1">🔗 친구한테 공유하기</button>'
+    +'<button type="button" class="btn" data-mtcard="1">📸 결과 카드 저장</button>'
   +'</div>';
 }
 function mtGo(){
@@ -3415,7 +3466,11 @@ function mbtiResultHTML(){
     <h3>사주와 함께 보기</h3>
     <p class="txt">${sajuLine}</p>
   </div>
-  <div class="actions" style="grid-template-columns:1fr">
+  <div class="actions" style="margin-top:12px">
+    <button type="button" class="btn ghost" data-mbshare="1">🔗 친구한테 공유하기</button>
+    <button type="button" class="btn" data-mbcard="1">📸 결과 카드 저장</button>
+  </div>
+  <div class="actions" style="grid-template-columns:1fr;margin-top:10px">
     <button class="btn ghost" data-mretry="1">다시 테스트하기</button>
   </div>`;
 }
@@ -3756,13 +3811,9 @@ function wire(){
     else fallbackCopy(txt);
   };
   const shareBtn=document.getElementById('shareBtn');
-  if(shareBtn) shareBtn.onclick=async()=>{
-    const txt=resultText();
-    if(navigator.share){ try{ await navigator.share({title:'사주팔자',text:txt}); }catch(e){} }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(txt); toast('공유 기능이 없어 복사했습니다'); }
-  };
+  if(shareBtn) shareBtn.onclick=()=>shareResult('saju');
   const imgBtn=document.getElementById('imgBtn');
-  if(imgBtn) imgBtn.onclick=saveImage;
+  if(imgBtn) imgBtn.onclick=()=>openCardSheet('saju');
   const againBtn=document.getElementById('againBtn');
   if(againBtn) againBtn.onclick=()=>{
     FORM_OPEN=true;
@@ -3875,6 +3926,437 @@ async function saveImage(){
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     toast('이미지를 저장했습니다');
   },'image/png');
+}
+
+/* ===================== 결과 카드 (저장·공유) ===================== */
+const CARD_W=1080, CARD_H=1350;
+const CARD_URL='unse-lab.github.io/saju';
+const CARD_EL=['#5fbb8b','#e26a58','#d9a94e','#c6cfd8','#5f92da'];
+const CARD_OPT={kind:'saju',alias:'',showBirth:false,showNames:true};
+const CARD_KIND_META={
+  saju:{title:'사주 결과 카드', sub:'별칭과 2027 정미년 키워드를 담은, 자랑하고 싶은 카드 한 장.'},
+  meeting:{title:'오늘의 모임 카드', sub:'케미 점수 · 최고 조합 · 주의 포인트 · 추천 메뉴를 한 장에.'},
+  mbti:{title:'MBTI 결과 카드', sub:'내 유형과 핵심 특징 3줄을 한 장에 담았습니다.'}
+};
+function cardRoundRect(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+function cardSheep(ctx,cx,cy,r){
+  ctx.save();
+  const hg=ctx.createRadialGradient(cx,cy,r*.5,cx,cy,r*3.2);
+  hg.addColorStop(0,'rgba(233,205,139,.22)'); hg.addColorStop(1,'rgba(233,205,139,0)');
+  ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(cx,cy,r*3.2,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fffaf1';
+  [[0,-r*.62,r*.68],[-r*.66,-r*.24,r*.56],[r*.66,-r*.24,r*.56],[-r*.34,0,r*.5],[r*.34,0,r*.5]].forEach(w=>{
+    ctx.beginPath(); ctx.arc(cx+w[0],cy+w[1],w[2],0,Math.PI*2); ctx.fill();
+  });
+  ctx.fillStyle='#f6ecdb';
+  ctx.beginPath(); ctx.ellipse(cx,cy+r*.18,r*.6,r*.7,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#e9d7ba';
+  ctx.beginPath(); ctx.ellipse(cx-r*.62,cy+r*.16,r*.2,r*.13,-.35,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+r*.62,cy+r*.16,r*.2,r*.13,.35,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#3a2b20';
+  ctx.beginPath(); ctx.arc(cx-r*.22,cy+r*.16,r*.075,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+r*.22,cy+r*.16,r*.075,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#3a2b20'; ctx.lineWidth=Math.max(1.4,r*.05); ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx-r*.12,cy+r*.42); ctx.quadraticCurveTo(cx,cy+r*.55,cx+r*.12,cy+r*.42); ctx.stroke();
+  ctx.restore();
+}
+function cardCorner(ctx,x,y,sx,sy){
+  ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+  ctx.strokeStyle='rgba(233,205,139,.42)'; ctx.lineWidth=2.2; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(0,58); ctx.lineTo(0,18); ctx.quadraticCurveTo(0,0,18,0); ctx.lineTo(58,0); ctx.stroke();
+  ctx.beginPath(); ctx.arc(34,34,11,-Math.PI*.55,Math.PI*.85); ctx.stroke();
+  ctx.fillStyle='rgba(233,205,139,.5)';
+  ctx.beginPath(); ctx.moveTo(58,58); ctx.lineTo(64,69); ctx.lineTo(58,80); ctx.lineTo(52,69); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawCardBase(ctx){
+  const W=CARD_W,H=CARD_H;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1d1710'); g.addColorStop(.5,'#14100b'); g.addColorStop(1,'#0b0907');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  let rg=ctx.createRadialGradient(W/2,30,0,W/2,30,780);
+  rg.addColorStop(0,'rgba(201,162,74,.24)'); rg.addColorStop(.55,'rgba(201,162,74,.06)'); rg.addColorStop(1,'rgba(201,162,74,0)');
+  ctx.fillStyle=rg; ctx.fillRect(0,0,W,920);
+  rg=ctx.createRadialGradient(W/2,H+40,0,W/2,H+40,720);
+  rg.addColorStop(0,'rgba(207,90,62,.16)'); rg.addColorStop(1,'rgba(207,90,62,0)');
+  ctx.fillStyle=rg; ctx.fillRect(0,H-780,W,780);
+  // 한지 결 — 종이 섬유 같은 아주 옅은 입자
+  const r=rng(hash('saju-card-grain'));
+  for(let i=0;i<1500;i++){
+    const x=r()*W, yy=r()*H, a=(.012+r()*.03).toFixed(3);
+    ctx.fillStyle='rgba(255,250,235,'+a+')';
+    ctx.fillRect(x,yy,1.2+r()*1.6,1.2+r()*1.6);
+  }
+  ctx.strokeStyle='rgba(233,205,139,.5)'; ctx.lineWidth=2.4; ctx.strokeRect(46,46,W-92,H-92);
+  ctx.strokeStyle='rgba(233,205,139,.15)'; ctx.lineWidth=1.4; ctx.strokeRect(62,62,W-124,H-124);
+  [[62,62,1,1],[W-62,62,-1,1],[62,H-62,1,-1],[W-62,H-62,-1,-1]].forEach(c=>cardCorner(ctx,c[0],c[1],c[2],c[3]));
+  cardSheep(ctx,W/2,152,38);
+  imgSpaced(ctx,'四柱八字',W/2,262,26,14,'rgba(233,205,139,.78)','600 26px "Noto Serif KR",serif');
+  ctx.strokeStyle='rgba(233,205,139,.26)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(240,H-172); ctx.lineTo(W-240,H-172); ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='rgba(233,205,139,.92)'; ctx.font='600 25px "Noto Sans KR",sans-serif';
+  ctx.fillText(CARD_URL,W/2,H-116);
+  ctx.fillStyle='rgba(163,146,127,.8)'; ctx.font='20px "Noto Sans KR",sans-serif';
+  ctx.fillText('사주팔자 · 四柱八字 · 생년월일로 보는 내 운세',W/2,H-74);
+}
+function cardLines(ctx,text,maxW,font,maxLines){
+  ctx.save(); ctx.font=font;
+  const out=[]; let cur='';
+  Array.from(String(text||'')).forEach(ch=>{
+    if(ch==='\n'){ out.push(cur); cur=''; return; }
+    const t=cur+ch;
+    if(ctx.measureText(t).width>maxW && cur){ out.push(cur); cur=ch; } else cur=t;
+  });
+  if(cur) out.push(cur);
+  ctx.restore();
+  if(maxLines && out.length>maxLines){
+    const cut=out.slice(0,maxLines);
+    cut[maxLines-1]=cut[maxLines-1].replace(/[ ,·]$/,'')+'…';
+    return cut;
+  }
+  return out;
+}
+function cardCenterText(ctx,text,cx,y,size,font,color,lh,maxW,maxLines){
+  const f=font||('400 '+size+'px "Noto Sans KR",sans-serif');
+  const lines=cardLines(ctx,text,maxW,f,maxLines);
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle=color||'rgba(240,231,215,.92)'; ctx.font=f;
+  lines.forEach((l,i)=>ctx.fillText(l,cx,y+i*lh));
+  return y+lines.length*lh;
+}
+function cardChips(ctx,labels,cy){
+  if(!labels.length) return;
+  ctx.save();
+  const font='600 31px "Noto Sans KR",sans-serif';
+  ctx.font=font;
+  const padX=34, gap=16, h=72;
+  const ws=labels.map(t=>ctx.measureText(t).width+padX*2);
+  let total=ws.reduce((a,b)=>a+b,0)+gap*(labels.length-1);
+  const maxTotal=CARD_W-220;
+  const k=total>maxTotal?maxTotal/total:1;
+  let x=(CARD_W-total*k)/2;
+  labels.forEach((t,i)=>{
+    const w=ws[i]*k;
+    cardRoundRect(ctx,x,cy,w,h,h/2);
+    ctx.fillStyle='rgba(201,162,74,.10)'; ctx.fill();
+    ctx.strokeStyle='rgba(233,205,139,.5)'; ctx.lineWidth=1.6; ctx.stroke();
+    ctx.fillStyle='#f2e2bb'; ctx.font=font; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(t,x+w/2,cy+h/2+1);
+    x+=w+gap;
+  });
+  ctx.restore();
+}
+const YEAR_SS_WORD={'비견':['자립','내 이름'],'겁재':['경쟁','지출'],'식신':['여유','표현'],'상관':['재기','변화'],'편재':['기회','활동'],'정재':['안정','저축'],'편관':['승부','책임'],'정관':['명예','자리'],'편인':['탐구','직관'],'정인':['배움','귀인']};
+const YEAR_REL_WORD={'충':'변화','육합':'인연','삼합':'협력','형':'정리','파':'확인','해':'거리','자형':'돌아봄'};
+function yearKeywords(s,info){
+  const out=[];
+  const add=w=>{ if(w && out.indexOf(w)<0 && out.length<3) out.push(w); };
+  add((YEAR_SS_WORD[info.ss]||[])[0]);
+  add((YEAR_SS_WORD[info.ssJi]||[])[0]);
+  (info.relDay||[]).some(r=>{ if(YEAR_REL_WORD[r]){ add(YEAR_REL_WORD[r]); return true; } return false; });
+  add(s.strength==='신강'?'집중':(s.strength==='신약'?'충전':'균형'));
+  return out;
+}
+function firstSentence(t){
+  const s=String(t||'').trim();
+  const m=s.match(/^[^.!?]*[.!?]/);
+  return (m?m[0]:s).trim();
+}
+function cardCanvasBase(){
+  const cv=document.createElement('canvas');
+  cv.width=CARD_W; cv.height=CARD_H;
+  return {cv,ctx:cv.getContext('2d')};
+}
+function drawSajuCard(){
+  const st=STATE; if(!st||!st.saju) return null;
+  const saju=st.saju, meta=st.meta;
+  const {cv,ctx}=cardCanvasBase();
+  drawCardBase(ctx);
+  const alias=(CARD_OPT.alias||'').trim()||'나의 사주';
+  const info=yearInfo(saju,2027,meta);
+  const kws=yearKeywords(saju,info);
+  const lack=lackingOH(saju), tip=OH_TIP[lack];
+  const elCol=CARD_EL[CG_OH[saju.dayGan]];
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='rgba(163,146,127,.9)'; ctx.font='600 23px "Noto Sans KR",sans-serif';
+  ctx.fillText('2027 정미년 · 나의 사주',CARD_W/2,322);
+  ctx.fillStyle='#f7ecd9'; ctx.font='700 '+(Array.from(alias).length>7?56:68)+'px "Noto Serif KR",serif';
+  ctx.fillText(alias,CARD_W/2,398);
+  ctx.fillStyle='rgba(163,146,127,.82)'; ctx.font='24px "Noto Sans KR",sans-serif';
+  ctx.fillText(CARD_OPT.showBirth?((meta.solarText||'')+' · '+(meta.gender==='M'?'남':'여')):'생년월일 비공개 · 사주팔자',CARD_W/2,440);
+  const mx=CARD_W/2, my=602, mr=134;
+  ctx.beginPath(); ctx.arc(mx,my,mr,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,250,241,.045)'; ctx.fill();
+  ctx.strokeStyle='rgba(233,205,139,.45)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(mx,my,mr-13,0,Math.PI*2);
+  ctx.strokeStyle='rgba(233,205,139,.15)'; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.textBaseline='middle';
+  ctx.fillStyle=elCol; ctx.font='700 94px "Noto Serif KR",serif';
+  ctx.fillText(CGH[saju.dayGan],mx,my-14);
+  ctx.fillStyle='rgba(247,236,217,.9)'; ctx.font='600 29px "Noto Serif KR",serif';
+  ctx.fillText(OH[saju.meOH]+' · '+ILGAN[saju.dayGan].t,mx,my+66);
+  ctx.textBaseline='alphabetic';
+  cardCenterText(ctx,firstSentence(ILGAN[saju.dayGan].d),CARD_W/2,806,33,'400 33px "Noto Sans KR",sans-serif','rgba(240,231,215,.94)',49,840,2);
+  ctx.strokeStyle='rgba(233,205,139,.3)'; ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(CARD_W/2-320,900); ctx.lineTo(CARD_W/2-16,900); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CARD_W/2+16,900); ctx.lineTo(CARD_W/2+320,900); ctx.stroke();
+  ctx.fillStyle='rgba(233,205,139,.6)';
+  ctx.beginPath(); ctx.moveTo(CARD_W/2,893); ctx.lineTo(CARD_W/2+7,900); ctx.lineTo(CARD_W/2,907); ctx.lineTo(CARD_W/2-7,900); ctx.closePath(); ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle='rgba(233,205,139,.92)'; ctx.font='600 27px "Noto Serif KR",serif';
+  ctx.fillText('2027 정미년(丁未) · 붉은 양의 해',CARD_W/2,958);
+  cardChips(ctx,kws,990);
+  ctx.textAlign='center'; ctx.fillStyle='rgba(233,205,139,.8)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText('행운 아이템',CARD_W/2,1116);
+  ctx.fillStyle='rgba(240,231,215,.9)'; ctx.font='600 30px "Noto Sans KR",sans-serif';
+  ctx.fillText(tip.item+' · '+tip.color,CARD_W/2,1152);
+  return cv;
+}
+function drawMeetingCard(){
+  const m=MEET.last; if(!m) return null;
+  const {cv,ctx}=cardCanvasBase();
+  drawCardBase(ctx);
+  const R=mtRand(m.seed);
+  const caut=m._caut||mtCautions(m,R);
+  const plan=MT_OH_PLAN[m.el.lack];
+  const A=m.people[m.best.i], B=m.people[m.best.j];
+  const nmA=CARD_OPT.showNames?A.name:'모임원 A';
+  const nmB=CARD_OPT.showNames?B.name:'모임원 B';
+  const t=m.today;
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='rgba(163,146,127,.9)'; ctx.font='600 23px "Noto Sans KR",sans-serif';
+  ctx.fillText('오늘의 모임 · 會',CARD_W/2,322);
+  ctx.fillStyle='rgba(163,146,127,.75)'; ctx.font='23px "Noto Sans KR",sans-serif';
+  ctx.fillText(t.k.y+'년 '+t.k.m+'월 '+t.k.d+'일 · '+CG[t.gan]+JJ[t.ji]+'일',CARD_W/2,360);
+  const cx=CARD_W/2, cy=540, r=132;
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(233,205,139,.13)'; ctx.lineWidth=18; ctx.stroke();
+  const arc=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+  arc.addColorStop(0,'#c9a24a'); arc.addColorStop(1,'#f0d79a');
+  ctx.beginPath(); ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*(m.total/100));
+  ctx.strokeStyle=arc; ctx.lineWidth=18; ctx.lineCap='round'; ctx.stroke();
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#f7ecd9'; ctx.font='700 112px "Noto Serif KR",serif';
+  ctx.fillText(String(m.total),cx,cy-6);
+  ctx.fillStyle='rgba(233,205,139,.85)'; ctx.font='600 24px "Noto Sans KR",sans-serif';
+  ctx.fillText('오늘의 모임 케미',cx,cy+72);
+  ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#e9cd8b'; ctx.font='600 34px "Noto Serif KR",serif';
+  ctx.fillText(mtGrade(m.total),cx,728);
+  ctx.fillStyle='rgba(233,205,139,.8)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText('오늘 최고 찰떡 조합',cx,790);
+  ctx.fillStyle='#f7ecd9'; ctx.font='700 44px "Noto Serif KR",serif';
+  ctx.fillText(nmA+' × '+nmB,cx,846);
+  ctx.textAlign='left';
+  ctx.fillStyle='rgba(233,205,139,.85)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText('오늘의 주의 포인트',110,916);
+  ctx.fillStyle='rgba(240,231,215,.92)'; ctx.font='400 29px "Noto Sans KR",sans-serif';
+  cardLines(ctx,firstSentence(caut[0].t),CARD_W-220,'400 29px "Noto Sans KR",sans-serif',2).forEach((l,i)=>ctx.fillText(l,110,962+i*42));
+  ctx.fillStyle='rgba(233,205,139,.85)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText('추천 메뉴',110,1054);
+  ctx.fillStyle='rgba(240,231,215,.92)'; ctx.font='400 30px "Noto Sans KR",sans-serif';
+  cardLines(ctx,plan.menu,CARD_W-220,'400 30px "Noto Sans KR",sans-serif',2).forEach((l,i)=>ctx.fillText(l,110,1100+i*44));
+  return cv;
+}
+function drawMbtiCard(){
+  if(!(MB.done&&MB.type)) return null;
+  const t=MBTI_TYPES[MB.type]||MBTI_TYPES.ISTJ;
+  const {cv,ctx}=cardCanvasBase();
+  drawCardBase(ctx);
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='rgba(163,146,127,.9)'; ctx.font='600 23px "Noto Sans KR",sans-serif';
+  ctx.fillText('MBTI · 나의 유형',CARD_W/2,322);
+  imgSpaced(ctx,MB.type,CARD_W/2,486,132,16,'#f7ecd9','700 132px "Noto Serif KR",serif');
+  ctx.fillStyle='rgba(233,205,139,.92)'; ctx.font='600 38px "Noto Serif KR",serif';
+  ctx.textAlign='center'; ctx.fillText(t.nick,CARD_W/2,556);
+  const ax=MBTI_AXES, bw=196, gap=18, y0=620, bh=78;
+  const total=bw*ax.length+gap*(ax.length-1);
+  let x=(CARD_W-total)/2;
+  const pct=MB.pct||{};
+  ax.forEach(a=>{
+    const p=clampNum(pct[a.k]||50,0,100);
+    const lead=p>=50?a.a:a.b, lv=p>=50?p:100-p;
+    cardRoundRect(ctx,x,y0,bw,bh,14);
+    ctx.fillStyle='rgba(255,250,241,.04)'; ctx.fill();
+    ctx.strokeStyle='rgba(233,205,139,.26)'; ctx.lineWidth=1.2; ctx.stroke();
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle='rgba(233,205,139,.75)'; ctx.font='600 20px "Noto Sans KR",sans-serif';
+    ctx.fillText(a.la+' / '+a.lb,x+bw/2,y0+24);
+    ctx.fillStyle='#f2e2bb'; ctx.font='700 28px "Noto Sans KR",sans-serif';
+    ctx.fillText(lead+' '+lv+'%',x+bw/2,y0+55);
+    x+=bw+gap;
+  });
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  const rows=[['핵심 성향',firstSentence(t.core)],['강점',firstSentence(t.strong)],['어울리는 자리',t.job]];
+  let y=764;
+  rows.forEach(r=>{
+    ctx.fillStyle='rgba(233,205,139,.85)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+    ctx.fillText(r[0],110,y);
+    ctx.fillStyle='rgba(240,231,215,.92)'; ctx.font='400 29px "Noto Sans KR",sans-serif';
+    const lines=cardLines(ctx,r[1],CARD_W-220,'400 29px "Noto Sans KR",sans-serif',2);
+    lines.forEach((l,i)=>ctx.fillText(l,110,y+38+i*42));
+    y+=38+lines.length*42+30;
+  });
+  ctx.fillStyle='rgba(233,205,139,.85)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText('잘 맞는 유형',110,Math.min(y,1108));
+  ctx.fillStyle='#f2e2bb'; ctx.font='600 30px "Noto Sans KR",sans-serif';
+  ctx.fillText(t.good,266,Math.min(y,1108));
+  return cv;
+}
+function makeCardCanvas(kind){
+  if(kind==='meeting') return drawMeetingCard();
+  if(kind==='mbti') return drawMbtiCard();
+  return drawSajuCard();
+}
+async function cardFontsReady(){
+  try{
+    await Promise.all([
+      document.fonts.load('700 90px "Noto Serif KR"','사주팔자四柱八字정미년'),
+      document.fonts.load('600 30px "Noto Serif KR"','사주팔자四柱八字'),
+      document.fonts.load('400 29px "Noto Sans KR"','사주팔자결과카드행운아이템'),
+      document.fonts.load('600 24px "Noto Sans KR"','사주팔자') ,
+      document.fonts.load('700 40px "Noto Sans KR"','사주팔자결과카드')
+    ]);
+    await document.fonts.ready;
+  }catch(e){}
+}
+let cardRefreshTimer=null;
+function cardOptsHTML(kind){
+  if(kind==='saju'){
+    return '<div class="cardopt"><input type="text" id="cardAlias" maxlength="14" placeholder="카드에 넣을 이름 · 별칭" value="'+esc(CARD_OPT.alias)+'">'
+      +'<label><input type="checkbox" id="cardBirth"'+(CARD_OPT.showBirth?' checked':'')+'>생년월일</label></div>';
+  }
+  if(kind==='meeting'){
+    return '<div class="cardopt"><label><input type="checkbox" id="cardNames"'+(CARD_OPT.showNames?' checked':'')+'>친구 이름 표시</label>'
+      +'<span style="margin-left:auto;font-size:11.5px;color:var(--muted2)">끄면 모임원 A·B로 표시</span></div>';
+  }
+  return '<p class="hint" style="margin:0 0 8px">생년월일을 넣으면 이 성향이 사주에서 어떻게 드러나는지 함께 볼 수 있습니다.</p>';
+}
+function openCardSheet(kind){
+  kind=kind||'saju';
+  if(kind==='saju' && !STATE){ toast('생년월일을 먼저 입력해 주세요'); return; }
+  if(kind==='meeting' && !MEET.last){ toast('오늘의 모임을 먼저 봐 주세요'); return; }
+  if(kind==='mbti' && !(MB.done&&MB.type)){ toast('MBTI 40문항을 먼저 마쳐 주세요'); return; }
+  CARD_OPT.kind=kind;
+  CARD_OPT.alias=kind==='saju'?((STATE&&STATE.name)||''):'';
+  CARD_OPT.showBirth=false;
+  CARD_OPT.showNames=true;
+  const meta=CARD_KIND_META[kind]||CARD_KIND_META.saju;
+  document.getElementById('cardTitle').textContent=meta.title;
+  document.getElementById('cardSub').textContent=meta.sub;
+  document.getElementById('cardOpts').innerHTML=cardOptsHTML(kind);
+  const chart=document.getElementById('cardChart');
+  if(chart) chart.style.display=kind==='saju'?'block':'none';
+  const modal=document.getElementById('cardModal');
+  modal.classList.add('on'); modal.setAttribute('aria-hidden','false');
+  const ai=document.getElementById('cardAlias');
+  if(ai) ai.addEventListener('input',()=>{
+    CARD_OPT.alias=ai.value;
+    clearTimeout(cardRefreshTimer);
+    cardRefreshTimer=setTimeout(refreshCardSheet,240);
+  });
+  const cb=document.getElementById('cardBirth');
+  if(cb) cb.addEventListener('change',()=>{ CARD_OPT.showBirth=cb.checked; refreshCardSheet(); });
+  const cn=document.getElementById('cardNames');
+  if(cn) cn.addEventListener('change',()=>{ CARD_OPT.showNames=cn.checked; refreshCardSheet(); });
+  refreshCardSheet();
+}
+function closeCardSheet(){
+  const modal=document.getElementById('cardModal');
+  if(!modal) return;
+  modal.classList.remove('on'); modal.setAttribute('aria-hidden','true');
+}
+async function refreshCardSheet(){
+  await cardFontsReady();
+  const cv=makeCardCanvas(CARD_OPT.kind);
+  if(!cv) return;
+  const img=document.getElementById('cardPrev');
+  if(img) img.src=cv.toDataURL('image/png');
+}
+function cardFileName(){
+  if(CARD_OPT.kind==='meeting') return '오늘의모임_'+todayStr()+'.png';
+  if(CARD_OPT.kind==='mbti') return 'MBTI_'+(MB.type||'결과')+'.png';
+  const nm=((CARD_OPT.alias||'').trim()||(STATE&&STATE.name)||'사주');
+  return '사주결과카드_'+nm.replace(/[\\/:*?"<>|]/g,'')+'.png';
+}
+function downloadCardBlob(cv,silent){
+  cv.toBlob(async blob=>{
+    if(!blob){ toast('이미지를 만들지 못했습니다. 다시 시도해 주세요.'); return; }
+    const fname=cardFileName();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    if(!silent) toast('결과 카드를 저장했습니다');
+  },'image/png');
+}
+function saveCardSheetImage(){
+  const cv=makeCardCanvas(CARD_OPT.kind);
+  if(!cv){ toast('먼저 결과를 확인해 주세요'); return; }
+  downloadCardBlob(cv);
+}
+async function shareCardSheet(){
+  const url='https://unse-lab.github.io/saju/';
+  const hook=shareHook(CARD_OPT.kind);
+  const cv=makeCardCanvas(CARD_OPT.kind);
+  if(!cv){ shareResult(CARD_OPT.kind); return; }
+  cv.toBlob(async blob=>{
+    if(!blob){ shareResult(CARD_OPT.kind); return; }
+    const file=new File([blob],cardFileName(),{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:'사주팔자 · 四柱八字',text:hook+'\n'+url}); return; }
+      catch(e){ if(e&&e.name==='AbortError') return; }
+    }
+    try{ await copyText(hook+'\n'+url); }catch(e){}
+    downloadCardBlob(cv,true);
+    toast('카드를 저장하고 공유 문구를 복사했습니다');
+  },'image/png');
+}
+function shareHook(kind){
+  if(kind==='meeting' && MEET.last){
+    return '오늘 모임 케미 '+MEET.last.total+'점 나왔다 ㅋㅋ 우리 조합 어때? 🍻';
+  }
+  if(kind==='mbti' && MB.done){
+    const t=MBTI_TYPES[MB.type]||MBTI_TYPES.ISTJ;
+    return '나는 '+MB.type+' \''+t.nick+'\'래 … 너는 어떤 유형이야? 🧩';
+  }
+  if(STATE&&STATE.saju){
+    const info=yearInfo(STATE.saju,2027,STATE.meta);
+    const kws=yearKeywords(STATE.saju,info);
+    return '내 2027 정미년 키워드가 \''+kws.join(' · ')+'\'래 🔮 너도 생년월일 넣고 봐봐';
+  }
+  return '내 사주 결과가 이렇게 나왔다 🔮 너도 한번 봐봐';
+}
+async function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  }
+  const ta=document.createElement('textarea');
+  ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  ta.remove();
+  return ok;
+}
+async function shareResult(kind){
+  kind=kind||'saju';
+  const url='https://unse-lab.github.io/saju/';
+  const hook=shareHook(kind);
+  const text=hook+'\n'+url;
+  if(navigator.share){
+    try{ await navigator.share({title:'사주팔자 · 四柱八字',text,url}); return; }
+    catch(e){ if(e&&e.name==='AbortError') return; }
+  }
+  const ok=await copyText(text);
+  toast(ok?'공유 문구와 주소를 복사했습니다 · 카톡에 붙여넣기':'길게 눌러 복사해 주세요');
 }
 
 /* ===================== 이미지 상품 — 액땜 부적 · 네잎클로버 · 삼재 부적 ===================== */
@@ -4632,6 +5114,14 @@ document.addEventListener('click',e=>{
   if(ip){ openPay(ip.dataset.imgpay); return; }
   const isv=t.closest('[data-imgsave]');
   if(isv){ saveProductImage(isv.dataset.imgsave); return; }
+  const mtc=t.closest('[data-mtcard]');
+  if(mtc){ openCardSheet('meeting'); return; }
+  const mts=t.closest('[data-mtshare]');
+  if(mts){ shareResult('meeting'); return; }
+  const mbc=t.closest('[data-mbcard]');
+  if(mbc){ openCardSheet('mbti'); return; }
+  const mbs=t.closest('[data-mbshare]');
+  if(mbs){ shareResult('mbti'); return; }
   const tsp=t.closest('[data-tspread]');
   if(tsp){
     const n=Number(tsp.dataset.tspread)||1;
@@ -4709,10 +5199,25 @@ document.getElementById('result').addEventListener('click',e=>{
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePay(); });
 })();
 
+/* 결과 카드 모달 */
+(function(){
+  const m=document.getElementById('cardModal');
+  if(!m) return;
+  m.addEventListener('click',e=>{ if(e.target.closest('[data-card-close]')) closeCardSheet(); });
+  const sv=document.getElementById('cardSave');
+  if(sv) sv.addEventListener('click',saveCardSheetImage);
+  const sh=document.getElementById('cardShare');
+  if(sh) sh.addEventListener('click',shareCardSheet);
+  const ch=document.getElementById('cardChart');
+  if(ch) ch.addEventListener('click',()=>{ closeCardSheet(); saveImage(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCardSheet(); });
+})();
+
 // 샘플 채우기 (검증용)
 window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES,
   IMG_PRODUCTS,PREMIUM_PRODUCT,productOf,getIMG:()=>IMG_STATE,samjaeOn,renderProductCanvas,saveProductImage,refreshProductCards,paintPreviews,
-  meetAnalyze:mtAnalyze,meetBuild:mtBuildPerson,meetToday:mtReadToday,meetPair:mtPair,renderMeeting,mtExample,getMEET:()=>MEET};
+  meetAnalyze:mtAnalyze,meetBuild:mtBuildPerson,meetToday:mtReadToday,meetPair:mtPair,renderMeeting,mtExample,getMEET:()=>MEET,
+  openCardSheet,closeCardSheet,makeCardCanvas,shareResult,getCARDOpt:()=>CARD_OPT};
 
 mbtiLoad();
 PREMIUM=loadPremium();
