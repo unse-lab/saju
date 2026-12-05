@@ -4352,7 +4352,7 @@ async function shareResult(kind){
   const hook=shareHook(kind);
   const text=hook+'\n'+url;
   if(navigator.share){
-    try{ await navigator.share({title:'사주팔자 · 四柱八字',text,url}); return; }
+    try{ await navigator.share({title:'사주팔자 · 四柱八字',text}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
   }
   const ok=await copyText(text);
