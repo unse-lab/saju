@@ -228,11 +228,12 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
   background:rgba(13,11,9,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:14px;padding:5px;margin:0 0 14px;
   box-shadow:0 10px 26px -20px #000}
-.tabbar button{position:relative;flex:1 1 calc(25% - 4px);min-width:0;border:none;background:transparent;color:var(--muted);font-family:inherit;
-  font-size:12px;font-weight:500;padding:9px 1px 10px;border-radius:10px;cursor:pointer;letter-spacing:-.03em;transition:.16s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabbar button{position:relative;flex:1 1 calc(20% - 4px);min-width:0;border:none;background:transparent;color:var(--muted);font-family:inherit;
+  font-size:11.5px;font-weight:500;padding:9px 1px 10px;border-radius:10px;cursor:pointer;letter-spacing:-.03em;transition:.16s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabbar button .lk{font-size:9px;margin-left:1px;opacity:.8;vertical-align:1px}
 .tabbar button.on{background:linear-gradient(180deg,#2a2114,#1d1710);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
 .tabbar button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:12px;height:2px;border-radius:2px;background:var(--gold);transform:translateX(-50%)}
+@media (max-width:359px){.tabbar button{font-size:10.5px;letter-spacing:-.06em;padding:9px 0 10px}}
 .panel{display:none}
 .panel.on{display:block;animation:fade .35s ease}
 .panel > .note{margin-top:18px}
@@ -512,6 +513,65 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .mfit .b .v{font-size:12.8px;color:#e9dcc4;line-height:1.5}
 .mfit .b .v b{color:var(--gold2);font-weight:600}
 
+/* ===================== 정밀분석 (사주 × MBTI × 혈액형) ===================== */
+.jmsm{font-size:10.5px;color:var(--muted2);font-weight:400;letter-spacing:0;margin-left:auto}
+.jmsum{display:flex;gap:13px;align-items:center;border:1px solid var(--line);border-radius:14px;background:#100d0a;padding:12px 13px;margin-top:4px}
+.jmsum .big2{font-family:"Noto Serif KR",serif;font-size:28px;color:var(--gold2);line-height:1.05;flex:none;text-align:center;min-width:56px}
+.jmsum .big2 span{display:block;font-size:9.5px;color:var(--muted2);letter-spacing:.06em;margin-top:5px;font-family:"Noto Sans KR",sans-serif}
+.jmsum .t{font-size:12.5px;color:#ded3c1;line-height:1.65}
+.jmsum .t b{color:var(--gold2);font-weight:600}
+.jmaxis{display:flex;align-items:center;gap:8px;margin-top:8px}
+.jmaxis .lb{width:62px;font-size:11.5px;color:var(--muted);flex:none;line-height:1.3}
+.jmaxis .pick{display:flex;gap:6px;flex:1}
+.jmaxis .pick button{flex:1;font-family:inherit;font-size:13px;padding:9px 4px;border-radius:10px;border:1px solid var(--line2);background:#100d0a;color:var(--muted);cursor:pointer;transition:.14s}
+.jmaxis .pick button b{font-weight:700;margin-right:5px;color:var(--muted2)}
+.jmaxis .pick button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,205,139,.18),rgba(201,162,74,.07));color:var(--gold2)}
+.jmaxis .pick button.on b{color:var(--gold2)}
+.jmtypeline{margin-top:12px;text-align:center;font-size:12px;color:var(--muted);min-height:18px}
+.jmtypeline b{font-family:"Noto Serif KR",serif;font-size:18px;color:var(--gold2);letter-spacing:.08em;margin-right:7px}
+.jm16{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+.jm16 button{font-family:"Noto Serif KR",serif;font-size:12.5px;letter-spacing:.02em;padding:9px 0;border-radius:9px;border:1px solid var(--line);background:#100d0a;color:var(--muted2);cursor:pointer;transition:.14s}
+.jm16 button.on{border-color:var(--gold);background:rgba(201,162,74,.14);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(233,205,139,.3)}
+.jmloadrow{margin-top:10px;text-align:center}
+.jmlink{background:none;border:none;font-family:inherit;font-size:11.5px;color:var(--muted2);text-decoration:underline;cursor:pointer;padding:4px}
+.jmblood{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
+.jmblood button{padding:14px 0;border-radius:12px;border:1px solid var(--line2);background:#100d0a;color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.14s}
+.jmblood button.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2114,#1d1710);color:var(--gold2)}
+.jmempty{text-align:center;padding:6px 2px 0}
+.jmgrade{font-family:"Noto Serif KR",serif;font-size:15.5px;color:var(--gold2);margin-bottom:5px;line-height:1.4}
+.jmlead{margin:0;font-size:12.5px;color:#ded3c1;line-height:1.68}
+.jmrow{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.jmrow .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.jmrow .hd .nm{font-family:"Noto Serif KR",serif;font-size:13.5px;color:var(--gold2)}
+.jmrow .badge{font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:#100d0a}
+.jmrow .badge.ok{border-color:rgba(95,187,139,.45);color:#8fd4b0;background:rgba(95,187,139,.08)}
+.jmrow .badge.flip{border-color:rgba(207,90,62,.5);color:#efa08b;background:rgba(207,90,62,.08)}
+.jmpair{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:7px}
+.jmpair b{color:var(--gold2);font-weight:700}
+.jmpair .sp{color:var(--line2)}
+.jmtrack{position:relative;height:7px;border-radius:5px;background:linear-gradient(90deg,rgba(201,162,74,.28),#0e0b08 50%,rgba(95,146,218,.22));border:1px solid var(--line);margin:3px 0 10px;overflow:visible}
+.jmtrack::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:9px;background:var(--line2)}
+.jmtrack i{position:absolute;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--gold2);border:2px solid #14100c;transform:translateX(-50%);box-shadow:0 0 0 2px rgba(233,205,139,.22)}
+.jmrow p{margin:0;font-size:13.2px;color:#ded3c1;line-height:1.72}
+.jmrow p b{color:#f2e2bb;font-weight:600}
+.jmrow p .jmh{display:block;margin-bottom:3px}
+.jmtitle{text-align:center;margin:4px 0 4px}
+.jmtitle .al{font-family:"Noto Serif KR",serif;font-size:20px;color:#f7ecd9;line-height:1.45;letter-spacing:.01em}
+.jmtitle .jmsub{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.06em}
+.jmdef{border-left:2px solid var(--gold);padding:2px 0 2px 12px;font-family:"Noto Serif KR",serif;font-size:13.4px;color:#e9dcc4;line-height:1.75;margin:14px 0 4px}
+.jmlayer{display:grid;grid-template-columns:52px 1fr;gap:10px;border-top:1px solid var(--line);padding-top:11px;margin-top:11px;font-size:12.6px;color:#ded3c1;line-height:1.65}
+.jmlayer .k{font-family:"Noto Serif KR",serif;font-size:11.5px;color:var(--gold);padding-top:1px;letter-spacing:.04em}
+.jmlayer .v b{color:var(--gold2);font-weight:600}
+.jmtwo{display:grid;gap:10px;margin-top:2px}
+.jmtwo .b{border:1px solid var(--line);border-radius:12px;background:#100d0a;padding:12px 13px}
+.jmtwo .b .k{font-size:10.5px;color:var(--muted2);letter-spacing:.12em;margin-bottom:5px}
+.jmtwo .b p{margin:0;font-size:13.2px;color:#ded3c1;line-height:1.72}
+.jmtips{display:grid;gap:9px;margin-top:12px}
+.jmtips .b{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#100d0a}
+.jmtips .b .k{font-family:"Noto Serif KR",serif;font-size:12.5px;color:var(--gold2);margin-bottom:4px}
+.jmtips .b p{margin:0;font-size:12.8px;color:#ded3c1;line-height:1.7}
+.jmsum .t,.jmtypeline,.jmlead,.jmrow p,.jmtitle .al,.jmdef,.jmlayer,.jmtwo .b p,.jmtips .b p,.jmgrade{word-break:keep-all}
+
 /* ===================== 이미지 상품 (부적 · 네잎클로버) ===================== */
 .imgprod{margin-top:2px}
 .imgshot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0b0906;aspect-ratio:2/3;box-shadow:0 16px 34px -24px #000}
@@ -647,6 +707,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     <button data-tab="tarot" role="tab">타로</button>
     <button data-tab="mbti" role="tab">MBTI</button>
     <button data-tab="meeting" role="tab">오늘의 모임</button>
+    <button data-tab="jeongmil" role="tab">정밀분석</button>
   </div>
 
   <div class="card" id="formCard">
@@ -714,6 +775,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
   <div class="panel" id="panel-tarot"></div>
   <div class="panel" id="panel-mbti"></div>
   <div class="panel" id="panel-meeting"></div>
+  <div class="panel" id="panel-jeongmil"></div>
 
   <div class="note" id="footNote" style="text-align:center;margin-top:26px">
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
@@ -1493,6 +1555,7 @@ function renderPanels(){
   renderMonthly();
   renderDeep();
   updateLocks();
+  if(CUR_TAB==='jeongmil') renderJeongmil();
   try{ refreshProductCards(); }catch(e){}
   schedulePreviews();
 }
@@ -1532,6 +1595,7 @@ function setTab(name,opt){
   if(name==='tarot') renderTarot();
   if(name==='mbti') renderMbti();
   if(name==='meeting') renderMeeting();
+  if(name==='jeongmil') renderJeongmil();
   const foot=document.getElementById('footNote');
   if(foot) foot.style.display=isSaju?'':'none';
   const tb=document.getElementById('tabbar');
@@ -3502,6 +3566,602 @@ function mbtiAnswer(k){
   },300);
 }
 
+
+/* ===================== 정밀분석 — 사주 × MBTI × 혈액형 ===================== */
+const JM_KEY='saju_jm_v1';
+const JM_BLOOD_TYPES=['A','B','O','AB'];
+const JM={ei:'',sn:'',tf:'',jp:'',blood:'',result:null};
+
+function jmLoad(){
+  try{
+    const v=JSON.parse(localStorage.getItem(JM_KEY)||'null');
+    if(!v) return;
+    JM.ei=(v.ei==='E'||v.ei==='I')?v.ei:'';
+    JM.sn=(v.sn==='S'||v.sn==='N')?v.sn:'';
+    JM.tf=(v.tf==='T'||v.tf==='F')?v.tf:'';
+    JM.jp=(v.jp==='J'||v.jp==='P')?v.jp:'';
+    JM.blood=JM_BLOOD_TYPES.indexOf(v.blood)>=0?v.blood:'';
+  }catch(e){}
+}
+function jmSave(){
+  try{ localStorage.setItem(JM_KEY,JSON.stringify({ei:JM.ei,sn:JM.sn,tf:JM.tf,jp:JM.jp,blood:JM.blood,at:Date.now()})); }catch(e){}
+}
+function jmTypeDone(){ return !!(JM.ei&&JM.sn&&JM.tf&&JM.jp); }
+function jmType(){ return jmTypeDone()?(JM.ei+JM.sn+JM.tf+JM.jp):''; }
+function jmComplete(){ return jmTypeDone() && !!JM.blood; }
+
+/* ---- 일간 10종: 정밀분석용 결 ---- */
+const JM_DG=[
+ {n:'큰 나무',nature:'곧게 밀고 나가는 힘',
+  inside:'속으로는 "내가 먼저 가야 한다"는 마음이 늘 서 있습니다. 남이 정해 준 길보다 내가 그은 선을 걷고 싶어 하고, 그 선이 흔들리면 하루 종일 기분이 무겁습니다.',
+  work:'일은 시작을 끊는 쪽에서 강합니다. 남들이 망설이는 첫 단계를 대신 밟아 주고, 그 뒤로는 자기 방식대로 밀고 갑니다.',
+  love:'좋아하면 직진합니다. 다만 상대가 내 속도를 못 따라오면 금방 서운해지고, 그 서운함을 "됐어" 한마디로 덮어 버립니다.'},
+ {n:'덩굴과 화초',nature:'휘어서 이기는 힘',
+  inside:'속으로는 판을 다 읽고 있습니다. 나서지 않고 흐름을 보다가, 이길 수 있는 순간에만 살짝 몸을 내밉니다.',
+  work:'정면 승부보다 사람과 사람 사이를 잇는 자리에서 힘을 냅니다. 윗사람의 마음과 실무의 디테일을 동시에 읽습니다.',
+  love:'상대에게 맞춰 주는 것처럼 보이지만, 사실은 내가 편한 방향으로 관계를 유도합니다. 그게 티가 나면 크게 다툽니다.'},
+ {n:'한낮의 태양',nature:'밖으로 터지는 힘',
+  inside:'속으로는 "보여야 인정받는다"는 마음이 큽니다. 아무도 안 보는 일에는 힘이 덜 나고, 누군가 기다리는 자리에서 두 배가 됩니다.',
+  work:'앞에 서서 말하는 자리, 사람을 모으는 자리에서 성과가 납니다. 준비보다 즉석에서 터지는 힘이 강합니다.',
+  love:'감정이 얼굴에 다 써 있습니다. 좋으면 온몸으로 표현하고, 식으면 티가 나서 주변이 먼저 압니다.'},
+ {n:'촛불',nature:'한곳을 비추는 힘',
+  inside:'속으로는 한 사람만 보고 있습니다. 넓게 사귀기보다 한 사람에게 깊게, 조용히 오래 챙기는 쪽입니다.',
+  work:'큰 판보다 한 가지를 깊게 파는 자리에서 강합니다. 디테일과 온도로 승부하는 일이 어울립니다.',
+  love:'표현은 적은데 기억은 정확합니다. 상대가 언젠가 한 말을 몇 년 뒤에도 꺼내서 놀라게 합니다.'},
+ {n:'산',nature:'버티는 힘',
+  inside:'속으로는 쉽게 흔들리지 않으려 버팁니다. 화가 나도 겉으로는 가만히 있어서, 주변은 내가 괜찮은 줄 압니다.',
+  work:'오래 버티는 일, 책임이 큰 자리에서 신뢰를 얻습니다. 급하게 결과를 내는 일보다 쌓아서 완성하는 일이 맞습니다.',
+  love:'좋아해도 표현이 느립니다. 상대는 답답해하고, 나는 "이 정도면 다 보여 줬다"고 생각합니다.'},
+ {n:'기름진 밭',nature:'담아내고 키우는 힘',
+  inside:'속으로는 사람과 일을 다 담아 두려 합니다. 남의 걱정까지 떠안고, 정작 내 몫은 맨 뒤로 미룹니다.',
+  work:'사람을 챙기고 실무를 정리하는 자리에서 대체 불가능해집니다. 조직의 접착제 역할이 어울립니다.',
+  love:'주는 쪽이 편합니다. 다만 받는 데 서툴러서, 상대가 뭘 해 줘도 "괜찮아"로 넘깁니다.'},
+ {n:'벼린 칼',nature:'잘라 내는 결단의 힘',
+  inside:'속으로는 이미 결론이 나 있습니다. 감정보다 정리를 먼저 하고, 애매한 상태를 오래 견디지 못합니다.',
+  work:'잘못된 것을 잘라 내는 결단이 강점입니다. 개선·정리·구조를 세우는 자리에서 빛납니다.',
+  love:'마음을 정하면 책임을 집니다. 다만 상대의 감정을 정리 대상처럼 다뤄서 서운함을 삽니다.'},
+ {n:'보석',nature:'마지막 1%를 보는 힘',
+  inside:'속으로는 자기 기준이 아주 높습니다. 대충 넘어가는 걸 못 견디고, 남에게도 같은 기준을 조용히 적용합니다.',
+  work:'완성도와 감각이 필요한 자리에서 강합니다. 디자인·기획·검수처럼 마지막 1%를 보는 일이 어울립니다.',
+  love:'겉으로는 쿨한데 속으로는 상대의 말 한마디를 오래 분석합니다. 그 분석이 대개 정확해서 위험합니다.'},
+ {n:'큰 물',nature:'넓게 담고 길게 보는 힘',
+  inside:'속으로는 넓게 담고 길게 봅니다. 당장의 손해보다 3년 뒤를 계산하고, 그 계산을 남에게 설명하지 않습니다.',
+  work:'판을 키우고 큰 흐름을 읽는 자리, 기획·전략·사업에서 강합니다. 다만 실무 디테일은 놓치기 쉽습니다.',
+  love:'자유를 존중받아야 편합니다. 구속하는 순간 마음이 멀어지고, 그걸 말로 하지 않습니다.'},
+ {n:'이슬비',nature:'조용히 스며드는 힘',
+  inside:'속으로는 조용히 스며드는 쪽입니다. 티 내지 않고 챙기고, 상대가 알아차리면 그제야 웃습니다.',
+  work:'감각과 분위기를 읽는 일, 사람의 마음을 다루는 일에서 강합니다. 조용히 판을 정리하는 역할이 어울립니다.',
+  love:'표현이 적지만 관찰이 정확합니다. 상대의 작은 변화를 먼저 알아차리고도 말은 안 합니다.'}
+];
+
+/* ---- MBTI 16유형: 정밀분석용 별칭 ---- */
+const JM_CORE={
+ ISTJ:{core:'관리자',tag:'기록으로 증명하는'},
+ ISFJ:{core:'수호자',tag:'조용히 챙기는'},
+ INFJ:{core:'예언자',tag:'사람을 읽는'},
+ INTJ:{core:'전략가',tag:'판부터 그리는'},
+ ISTP:{core:'해결사',tag:'손으로 푸는'},
+ ISFP:{core:'예술가',tag:'취향으로 말하는'},
+ INFP:{core:'이상주의자',tag:'마음속을 지키는'},
+ INTP:{core:'사색가',tag:'질문을 파고드는'},
+ ESTP:{core:'승부사',tag:'현장을 접수하는'},
+ ESFP:{core:'연기자',tag:'분위기를 쥔'},
+ ENFP:{core:'개척자',tag:'불을 붙이는'},
+ ENTP:{core:'변론가',tag:'판을 뒤집는'},
+ ESTJ:{core:'지휘자',tag:'밀어붙이는'},
+ ESFJ:{core:'살림꾼',tag:'사람을 묶는'},
+ ENFJ:{core:'리더',tag:'사람을 키우는'},
+ ENTJ:{core:'통솔자',tag:'결판을 내는'}
+};
+
+const JM_TYPE_INNER={
+ ISTJ:'머릿속 기준은 "한 번 맡으면 끝까지"입니다. 티 내지 않지만 책임을 회피하는 사람을 가장 싫어합니다.',
+ ISFJ:'마음의 우선순위는 늘 "이 사람이 힘들지 않게"입니다. 먼저 챙기고 나서 정작 내 이야기는 하지 않습니다.',
+ INFJ:'품고 있는 질문은 "이 관계의 의미가 뭔가"입니다. 사람을 가까이 두면서도 늘 한 걸음 떨어져 관찰합니다.',
+ INTJ:'머릿속에선 "판이 어떻게 흘러갈까"가 먼저 돌아갑니다. 감정보다 구조가 먼저 보여서 냉정해 보입니다.',
+ ISTP:'판단은 늘 "일단 직접 해 보자"에서 시작합니다. 말로 설명하는 사람을 답답해하고, 손으로 확인해야 믿습니다.',
+ ISFP:'기준은 "내 취향대로"입니다. 싫은 걸 참는 데 한계가 있어서, 어느 날 조용히 사라집니다.',
+ INFP:'스스로에게 던지는 질문은 "이게 나다운가"입니다. 남들이 보는 성과보다 자기 안의 진정성을 먼저 따집니다.',
+ INTP:'멈추지 않는 질문은 "왜 그렇지"입니다. 정답을 얻는 것보다 질문이 정확해지는 게 즐겁습니다.',
+ ESTP:'몸이 먼저 움직이는 이유는 "지금 아니면 없다"입니다. 기회가 보이면 생각보다 발이 앞섭니다.',
+ ESFP:'솔직한 기준은 "재미없으면 못 한다"입니다. 지루한 순간을 견디는 힘이 약하고, 그게 티가 납니다.',
+ ENFP:'눈에 불이 들어오는 순간은 "이거 되겠다"입니다. 가능성이 보이면 사람과 아이디어에 먼저 달려갑니다.',
+ ENTP:'자꾸 손이 가는 질문은 "왜 그렇게 정해 놨지"입니다. 정해진 답을 뒤집어 보는 데서 쾌감을 얻습니다.',
+ ESTJ:'기준선은 "제대로 해야 한다"입니다. 기준이 흐려지는 상황을 견디지 못합니다.',
+ ESFJ:'제일 먼저 보는 건 "다 같이 좋아야"입니다. 나만 좋은 선택을 오래 즐기지 못합니다.',
+ ENFJ:'마음이 가는 곳은 "이 사람을 키우고 싶다"입니다. 남의 성장을 내 성과처럼 여깁니다.',
+ ENTJ:'목표가 잡히면 "결판을 봐야 한다"가 먼저입니다. 사람과 시간을 배치하려 듭니다.'
+};
+
+/* ---- 혈액형 4종 ---- */
+const JM_BLOOD={
+ A:{mask:'차분한',line:'겉은 차분, 속은 계산이 빠른 편',
+  look:'예의와 순서를 먼저 챙기는 사람으로 보입니다. 감정이 얼굴에 크게 드러나지 않고, 한 번 맡은 일은 조용히 끝내 놓습니다. 그래서 주변은 당신을 "믿을 수 있는 사람"으로 기억합니다.',
+  inner:'한 겹 안쪽에서는 계산이 빠릅니다. 웃으면서도 "이건 아니다" 싶은 건 이미 정리해 두었고, 그 판단이 틀린 적이 거의 없습니다.',
+  money:'돈은 들어온 뒤에 남기는 쪽에 신경을 씁니다. 큰돈보다 생활의 균형이 유지되는 게 중요하고, 한 번 정한 저축 비율을 잘 바꾸지 않습니다.',
+  love:'마음을 바로 말하지 않고 상대의 반응을 여러 번 확인합니다. 다정한데 결정적일 때 한 걸음 물러서는 쪽입니다.',
+  hurt:'서운해도 말하지 않고 거리를 둡니다. 상대가 눈치채 주길 기다리다가 결국 혼자 정리합니다.',
+  weak:'서운함을 쌓아 두다 한 번에 터뜨립니다. 그때는 이미 늦어서 상대는 이유를 모릅니다.',
+  cheat:'서운함이 세 번째 올 때 한 문장으로 말해 보세요. "그때 그 말이 좀 아팠어" 정도면 충분합니다.'},
+ B:{mask:'쿨한',line:'겉은 쿨, 속은 섬세한 편',
+  look:'하고 싶은 것과 하기 싫은 것이 얼굴에 그대로 나옵니다. 남의 시선보다 자기 기분에 충실해 보여서, 어떤 사람은 부럽고 어떤 사람은 서운해합니다.',
+  inner:'그 안은 의외로 섬세합니다. 재미있게 떠드는 자리에서도 상대의 표정 변화를 다 읽고 있고, 그래서 마음이 상하면 조용히 빠집니다.',
+  money:'쓸 때는 크게 쓰고 아낄 때는 확 아낍니다. 계획적인 저축보다 "이번 달은 이만큼만" 방식이 잘 맞습니다.',
+  love:'끌리면 직진하고, 아니면 상대하지 않습니다. 밀당을 오래 하면 흥미를 잃습니다.',
+  hurt:'서운한 건 대개 말하고 넘어갑니다. 다만 반복되면 어느 날 연락을 끊고, 그 이유를 잘 설명하지 않습니다.',
+  weak:'기분이 식는 속도가 붙는 속도만큼 빠릅니다. 벌여 놓은 일과 관계가 중간에 놓입니다.',
+  cheat:'식기 전에 한 번만 "지금 이게 좀 힘들다"고 말해 보세요. 대부분의 관계는 그 한마디로 살아납니다.'},
+ O:{mask:'털털한',line:'겉은 털털, 속은 의리파',
+  look:'크게 웃고 크게 넘기는 사람으로 보입니다. 웬만한 일에 흔들리지 않고, 사람들 사이에서 분위기를 받쳐 줍니다.',
+  inner:'그 아래에는 의리가 있습니다. 겉으로 툭툭 던지지만 한 번 내 사람이라고 정하면 끝까지 챙기고, 배신은 오래 기억합니다.',
+  money:'돈이 들어오면 먼저 쓰고 나중에 생각합니다. 크게 버는 힘은 있지만 손에 남는 몫은 적습니다.',
+  love:'좋아하면 표현이 분명하고, 상대를 편하게 만듭니다. 다만 서운한 걸 웃어넘기다 보면 상대는 내가 괜찮은 줄 압니다.',
+  hurt:'화가 나면 바로 말하고 바로 잊습니다. 그래서 상대는 "이미 끝난 일"로 아는데, 나는 다시 꺼내지 않아 속에 쌓입니다.',
+  weak:'괜찮은 척하는 습관이 몸에 배어, 힘든 걸 아무도 모릅니다.',
+  cheat:'"괜찮아" 대신 "지금 좀 힘들어"를 연습하세요. 그 한마디가 사람을 더 가까이 붙입니다.'},
+ AB:{mask:'무심한',line:'겉은 무심, 속은 온도차가 큰 편',
+  look:'관심 있는 것과 없는 것의 온도차가 커 보입니다. 아무것도 신경 쓰지 않는 듯하다가, 자기 기준에 들어온 건 놀랄 만큼 정확하게 챙깁니다.',
+  inner:'그 안에서는 A와 B가 번갈아 나옵니다. 신중하게 계산하다가 갑자기 저지르고, 저지른 뒤에 다시 계산합니다.',
+  money:'돈에 대한 기준이 상황 따라 바뀝니다. 아낄 때는 극단적으로 아끼고, 쓸 때는 이유 없이 크게 씁니다.',
+  love:'가까워지는 데 시간이 걸리고, 가까워지면 상대에게만 다른 얼굴을 보여 줍니다. 그 온도차가 매력이자 오해의 원인입니다.',
+  hurt:'서운하면 말없이 사라집니다. 연락을 줄이고 혼자 정리한 뒤, 다음에 아무 일 없던 것처럼 돌아옵니다.',
+  weak:'속을 잘 보여 주지 않아, 가까운 사람도 나를 모릅니다.',
+  cheat:'혼자 정리하기 전에 한 번만 물어보세요. "나 지금 이게 서운한데, 네 생각은 어때?"'}
+};
+
+/* ---- 지표별 해설 ---- */
+const JM_AXES=[
+ {k:'EI',a:'E',b:'I',la:'외향',lb:'내향',name:'에너지 방향',matchShort:'사람을 대하는 속도',flipShort:'겉과 속의 온도차',
+  wa:'바깥으로 뻗는',wb:'안으로 모으는'},
+ {k:'SN',a:'S',b:'N',la:'감각',lb:'직관',name:'인식 방식',matchShort:'세상을 읽는 눈',flipShort:'현실과 상상의 간격',
+  wa:'확인된 것부터',wb:'의미부터'},
+ {k:'TF',a:'T',b:'F',la:'사고',lb:'감정',name:'판단 기준',matchShort:'판단의 기준',flipShort:'말투와 속마음의 거리',
+  wa:'근거부터',wb:'사람부터'},
+ {k:'JP',a:'J',b:'P',la:'판단',lb:'인식',name:'생활 양식',matchShort:'일을 굴리는 리듬',flipShort:'계획과 실행의 어긋남',
+  wa:'끝까지 가는',wb:'즉석에서 짜는'}
+];
+
+function jmJosa(word,a,b){ const t=String(word||'').trim(); if(!t) return a; const c=t.charCodeAt(t.length-1); if(c<0xAC00||c>0xD7A3) return a; return ((c-0xAC00)%28)?b:a; }
+
+/* 사주가 어느 쪽으로 기우는지 — 두 극의 실제 수치와 기여도로 판단한다 */
+function jmPole(k,d){
+  const p=d.p,c=d.cnt;
+  const r=v=>(v-20)/20, dv=v=>v-1.4;
+  const S={
+    EI:{a:[[`화(火) ${p[1]}%`,24*r(p[1]),p[1]],[`식상 ${c.si}개`,3*dv(c.si),c.si],[`비겁 ${c.bi}개`,1.2*dv(c.bi),c.bi]],
+        b:[[`수(水) ${p[4]}%`,20*r(p[4]),p[4]],[`인성 ${c.ins}개`,2.8*dv(c.ins),c.ins]]},
+    SN:{a:[[`토(土) ${p[2]}%`,17*r(p[2]),p[2]],[`금(金) ${p[3]}%`,15*r(p[3]),p[3]],[`재성 ${c.ja}개`,2.6*dv(c.ja),c.ja],[`관성 ${c.gw}개`,1.8*dv(c.gw),c.gw]],
+        b:[[`수(水) ${p[4]}%`,17*r(p[4]),p[4]],[`인성 ${c.ins}개`,2.2*dv(c.ins),c.ins],[`목(木) ${p[0]}%`,7*r(p[0]),p[0]]]},
+    TF:{a:[[`금(金) ${p[3]}%`,17*r(p[3]),p[3]],[`수(水) ${p[4]}%`,11*r(p[4]),p[4]],[`관성 ${c.gw}개`,2.2*dv(c.gw),c.gw],[`재성 ${c.ja}개`,1.3*dv(c.ja),c.ja]],
+        b:[[`화(火) ${p[1]}%`,15*r(p[1]),p[1]],[`인성 ${c.ins}개`,2.0*dv(c.ins),c.ins],[`식상 ${c.si}개`,0.9*dv(c.si),c.si]]},
+    JP:{a:[[`금(金) ${p[3]}%`,16*r(p[3]),p[3]],[`토(土) ${p[2]}%`,8*r(p[2]),p[2]],[`관성 ${c.gw}개`,2.2*dv(c.gw),c.gw],[`재성 ${c.ja}개`,1.5*dv(c.ja),c.ja]],
+        b:[[`목(木) ${p[0]}%`,9*r(p[0]),p[0]],[`화(火) ${p[1]}%`,7*r(p[1]),p[1]],[`식상 ${c.si}개`,1.9*dv(c.si),c.si]]}
+  }[k];
+  const isA=d.sajuLetter===d.aKey;
+  const win=isA?S.a:S.b;
+  const pos=win.filter(x=>x[1]>0.25&&x[2]>0).sort((x,y)=>y[1]-x[1]);
+  if(pos.length) return pos.slice(0,2).map(x=>x[0]).join('·')+' 쪽이 두터워';
+  return '두 쪽의 기운이 모두 옅은 가운데';
+}
+
+/* 지표별 해석 (앞의 판정 문장 뒤에 붙는 본문) */
+const JM_AXIS_BODY={
+ EI:{
+  mE:{h:'사교의 문이 열려 있는 사람',t:'사람 속에 들어가면 말과 표정이 먼저 살아나고, 모임이 끝나 돌아와도 그 자리의 열기가 한동안 몸에 남습니다.'},
+  mI:{h:'조용히 깊어지는 사람',t:'말하기 전에 정리하는 시간이 꼭 필요하고, 혼자 있는 시간이 곧 충전입니다. 그 시간을 뺏기면 하루 전체가 흔들립니다.'},
+  fEI:{h:'겉은 조용, 속은 활화산',t:'처음 보는 사람 앞에서는 조용하지만, 마음이 열리면 말이 쏟아지고 분위기를 끌고 갑니다. "얘 원래 이렇게 말 많았어?"라는 말을 한 번쯤 들어 봤을 겁니다.'},
+  fIE:{h:'사람은 좋은데 돌아오면 방전',t:'먼저 다가가고 잘 웃지만, 집에 돌아오는 길에 이미 기운이 빠져 있습니다. 약속 다음 날은 반드시 혼자 있는 날로 비워 두세요.'}
+ },
+ SN:{
+  mS:{h:'확인된 것만 믿는 사람',t:'추상적인 말보다 확인된 숫자와 경험을 믿고, "해 보면 안다"가 몸에 배어 있습니다. 대신 아직 일어나지 않은 일을 상상하는 데는 시간을 잘 쓰지 않습니다.'},
+  mN:{h:'뒤의 의미가 먼저 보이는 사람',t:'눈앞의 사실보다 그 뒤의 의미가 먼저 보이고, 대화 중에도 다른 가능성이 계속 떠오릅니다. 그래서 상대가 말을 마치기 전에 어디로 갈지 먼저 압니다.'},
+  fSN:{h:'현실에 붙어 있는데 직감이 셈',t:'평소엔 실무적으로 따져 보다가, 결정적인 순간에 "이상하게 끌리는 쪽"을 고릅니다. 그 직감이 대개 맞아서, 주변은 당신의 선택 이유를 한참 뒤에 이해합니다.'},
+  fNS:{h:'그림은 큰데 확인부터 하는 사람',t:'머릿속에서 판을 다 그려 놓고도, 실제로는 눈에 보이는 것만 확인하고 움직입니다. 그 사이에 좋은 아이디어가 여러 번 식었을 겁니다.'}
+ },
+ TF:{
+  mT:{h:'결론이 먼저 나오는 사람',t:'감정보다 근거가 먼저 보이고, 위로보다 해결책이 먼저 나옵니다. 잘못된 걸 그냥 넘기지 못하는 대신, 맞는 말로 사람을 잃기도 합니다.'},
+  mF:{h:'사람이 먼저 보이는 사람',t:'맞는 말보다 상대가 들을 수 있는 말을 고르고, 결정을 내릴 때 "이 사람이 힘들지 않을까"를 먼저 계산합니다.'},
+  fTF:{h:'속으로는 답이 정해져 있는 사람',t:'속으로는 이미 답을 정해 놓고, 말할 때는 상대가 다치지 않게 한 겹 감싸서 냅니다. 그래서 결정이 늦어 보이고, 정작 본인은 그 답답함을 혼자 견딥니다.'},
+  fFT:{h:'분석하는 말투 뒤에 걱정이 있는 사람',t:'정리하고 분석하는 말투를 쓰지만, 그 아래에는 "이 사람이 힘들지 않을까"가 깔려 있습니다. 말투만 조금 풀면 같은 말이 훨씬 따뜻하게 들립니다.'}
+ },
+ JP:{
+  mJ:{h:'끝을 봐야 잠이 오는 사람',t:'일단 시작하면 마무리까지 가야 마음이 놓이고, 계획이 비어 있는 하루를 불안해합니다. 그 성실함이 대개 결과를 끝까지 끌고 갑니다.'},
+  mP:{h:'마감이 다가와야 불이 붙는 사람',t:'시작은 빠른데 마무리는 마감이 코앞에 와야 집중이 살아나고, 그 순간의 몰입력이 오히려 무기입니다.'},
+  fJP:{h:'계획표는 있는데 몸이 안 따라오는 사람',t:'머릿속 일정표는 빈틈없는데 몸이 그걸 안 따라가서, 늘 "계획은 있는데 실행은 즉흥"이 됩니다. 계획을 절반으로 줄이면 오히려 다 지킵니다.'},
+  fPJ:{h:'자유로운데 스스로를 옥죄는 사람',t:'하고 싶은 건 많은데 순서가 없으면 불안해서, 결국 스스로 계획표를 만들어 자신을 옥죄입니다. 그 계획표에 "노는 시간"을 반드시 넣으세요.'}
+ }
+};
+const JM_AXIS_VERB={EI:'기웁니다',SN:'쏠립니다',TF:'판단이 섭니다',JP:'굳습니다'};
+function jmAxisText(k,d){
+  const L=d.sajuLetter, M=d.mbLetter;
+  const ro=(L==='N')?'으로':'로';
+  const lead=(k==='TF')
+    ? `사주는 ${d.pole} ${L} 쪽으로 판단이 섭니다. `
+    : `사주는 ${d.pole} ${L}${ro} ${JM_AXIS_VERB[k]}. `;
+  const conn=d.match?`MBTI도 ${L}입니다. `:`그런데 MBTI는 ${M}입니다. `;
+  const body=JM_AXIS_BODY[k][d.match?('m'+L):('f'+L+M)];
+  return {h:body.h,t:lead+conn+body.t};
+}
+
+/* ---- 사주 → 4지표 성향 점수 (50 기준, 높으면 E·S·T·J) ---- */
+function jmScores(s){
+  const p=pctOf(s);
+  const r=p.map(v=>clampNum((v-20)/20,-1,4));
+  const ss=s.ssCount||{};
+  const c=k=>ss[k]||0;
+  const si=c('식신')+c('상관'), ins=c('편인')+c('정인'), gw=c('편관')+c('정관'), ja=c('편재')+c('정재'), bi=c('비견')+c('겁재');
+  const d=v=>v-1.4;
+  const raw={
+    EI: 50 + 24*r[1] + 3.0*d(si) + 1.2*d(bi) - 20*r[4] - 2.8*d(ins),
+    SN: 50 + 17*r[2] + 15*r[3] + 2.6*d(ja) + 1.8*d(gw) - 17*r[4] - 2.2*d(ins) - 7*r[0],
+    TF: 50 + 17*r[3] + 11*r[4] + 2.2*d(gw) + 1.3*d(ja) - 15*r[1] - 2.0*d(ins) - 0.9*d(si),
+    JP: 50 + 16*r[3] + 2.2*d(gw) + 1.5*d(ja) + 8*r[2] - 9*r[0] - 1.9*d(si) - 7*r[1]
+  };
+  const out={};
+  Object.keys(raw).forEach(k=>{ out[k]=Math.round(clampNum(raw[k],7,93)); });
+  return {p,scores:out,cnt:{si,ins,gw,ja,bi,pyun:c('편재'),jeong:c('정재')}};
+}
+
+function jmGrade(n){
+  if(n>=88) return {g:'찰떡',sub:'한 몸처럼 맞는 사주',
+    p:'네 지표가 모두 같은 방향을 가리킵니다. 사주에서 읽히는 성향과 스스로 아는 성격이 거의 어긋나지 않아서, 남이 보는 나와 내가 생각하는 나가 같습니다. 설명할 때 오해가 적은 대신 숨을 곳도 없다는 뜻입니다.'};
+  if(n>=74) return {g:'좋은 궁합',sub:'같은 방향으로 흐르는 사주',
+    p:'큰 줄기는 같고 한두 곳에서만 결이 다릅니다. 사주가 말하는 방식과 MBTI가 말하는 방식이 서로를 보완해서, 자기 성향을 설명할 때 근거가 두 개씩 생깁니다.'};
+  if(n>=58) return {g:'반반',sub:'반은 맞고 반은 반전',
+    p:'절반은 사주 그대로고 절반은 반대입니다. 그래서 스스로도 "나는 왜 이럴까" 싶은 순간이 있고, 그 반전이 사람을 끌어들이는 매력이 됩니다. 어느 쪽이 진짜인지 고민하지 않아도 됩니다. 둘 다 당신입니다.'};
+  if(n>=42) return {g:'반전 매력',sub:'속이 더 재미있는 사람',
+    p:'사주와 MBTI가 꽤 다른 방향을 가리킵니다. 겉으로 드러나는 모습과 실제로 작동하는 방식이 달라서, 가까워질수록 새로 발견할 것이 남아 있습니다. 대신 처음 만난 사람은 당신을 오해하기 쉽습니다.'};
+  return {g:'숨은 이중생활',sub:'겉과 속이 다른 두 사람',
+    p:'사주와 MBTI가 거의 정반대입니다. 겉으로 보이는 나와 혼자 있을 때의 내가 다른 사람 같아서, 스스로도 설명하기 어려운 순간이 많습니다. 이건 결함이 아니라, 상황에 따라 다른 엔진을 꺼내 쓰는 구조입니다.'};
+}
+
+/* ---- 3중 교차 분석 ---- */
+function jmAnalyze(){
+  const s=STATE.saju, meta=STATE.meta;
+  const type=jmType(), blood=JM.blood;
+  if(!type||!blood) return null;
+  const sc=jmScores(s), p=sc.p, cnt=sc.cnt;
+  const dg=s.dayGan, meOH=s.meOH, B=JM_BLOOD[blood];
+  const base={p,cnt,strength:s.strength,dg,meOH,type,blood};
+  const axes=[]; let raw=0;
+  const matched=[], flipped=[];
+  JM_AXES.forEach((ax,i)=>{
+    const score=sc.scores[ax.k];
+    const sajuLetter=score>=50?ax.a:ax.b;
+    const mbLetter=type.charAt(i);
+    const match=sajuLetter===mbLetter;
+    const w=clampNum(Math.abs(score-50)/30,0,1);
+    raw += match ? (8+7*w) : -(6+5*w);
+    const ctx={p,cnt,sajuLetter,mbLetter,match};
+    ctx.aKey=ax.a;
+    ctx.pole=jmPole(ax.k,ctx);
+    const tx=jmAxisText(ax.k,ctx);
+    const o={k:ax.k,name:ax.name,a:ax.a,b:ax.b,score,sajuLetter,mbLetter,match,
+      sajuWord:sajuLetter===ax.a?ax.wa:ax.wb,
+      mbWord:mbLetter===ax.a?ax.wa:ax.wb,
+      h:tx.h,t:tx.t,matchShort:ax.matchShort,flipShort:ax.flipShort};
+    axes.push(o);
+    (match?matched:flipped).push(o);
+  });
+  total=Math.round(clampNum(52+raw,20,98));
+  const grade=jmGrade(total);
+
+  const core=JM_CORE[type]||JM_CORE.INTJ;
+  const nick=(MBTI_TYPES[type]||{}).nick||'';
+  const alias=B.mask+' 얼굴을 한 '+core.tag+' '+core.core;
+  const dgInfo=JM_DG[dg];
+
+  const matchedNames=matched.map(a=>a.matchShort);
+  const summary=(matched.length
+      ? `가장 잘 맞는 지점은 ${matchedNames.join('·')}이고, `
+      : `네 지표 모두 사주와 MBTI가 갈립니다. `)
+    + (flipped.length
+      ? `가장 크게 갈리는 지점은 ${flipped.slice().sort((x,y)=>Math.abs(y.score-50)-Math.abs(x.score-50))[0].name}(${flipped.slice().sort((x,y)=>Math.abs(y.score-50)-Math.abs(x.score-50))[0].flipShort})입니다.`
+      : `갈리는 지표가 없어 사주와 성격이 같은 방향으로 움직입니다.`);
+
+  /* 겉모습 / 속마음 */
+  const look=B.look+' '+(JM.ei==='E'
+    ? '거기에 E의 바깥 기운이 더해져, 낯선 자리에서도 먼저 말을 거는 쪽으로 보입니다.'
+    : '거기에 I의 안쪽 기운이 더해져, 처음 자리에서는 한 발 물러서 사람을 살피는 쪽으로 보입니다.');
+  const inner=dgInfo.inside+' '+(JM_TYPE_INNER[type]||'')+' '+B.inner;
+
+  /* 돈 */
+  let money;
+  if(cnt.ja<=1) money=`재성(財星)이 ${cnt.ja}개뿐이라 얇은 편입니다. 버는 힘보다 남기는 습관에서 갈리니, 들어오는 즉시 일정 비율을 떼어 두는 자동이체가 가장 효과적입니다.`;
+  else if(cnt.ja===2) money=`재성 ${cnt.ja}개로 돈의 감각이 무난하게 잡혀 있습니다. 크게 벌기보다 지키는 쪽이 잘 맞고, 수입이 늘 때 지출도 같이 느는 습관만 조심하면 됩니다.`;
+  else money=`재성 ${cnt.ja}개로 돈이 오가는 통로가 여럿입니다. 여러 곳에서 들어오는 대신 나가는 문도 많아, 통장을 하나로 모으고 비율을 정해 두는 것이 관건입니다.`;
+  if(cnt.pyun===0&&cnt.jeong===0) money+=' 돈은 대개 내가 만든 결과물이 값이 되는 통로로 들어오니, 시키는 일보다 내 이름이 남는 일에 시간을 쓰는 게 유리합니다.';
+  else if(cnt.pyun>cnt.jeong) money+=' 편재가 더 강해 한 번에 큰돈이 오가는 쪽이고, 들어올 때와 나갈 때의 속도가 비슷합니다. 버는 즉시 30%를 떼어 두지 않으면 손에 남는 게 없습니다.';
+  else if(cnt.jeong>cnt.pyun) money+=' 정재가 더 강해 월급·계약처럼 정해진 통로의 돈이 잘 맞습니다. 급등을 노리는 투자보다 적립과 이자 쪽이 훨씬 안전합니다.';
+  else money+=' 편재와 정재가 비슷해 큰돈과 작은돈이 함께 움직입니다. 생활비 통장과 기회비용 통장을 나눠 두면 흔들리지 않습니다.';
+  money+=' '+B.money;
+
+  /* 일 */
+  let work='';
+  if(cnt.si>=3) work+=`식상이 ${cnt.si}개인 사주라 내 손에서 나온 결과가 곧 값이 됩니다. 만드는 일·말하는 일·보여 주는 일에서 성과가 나고, 남이 시킨 일보다 내가 기획한 일에서 두 배가 됩니다.`;
+  else if(cnt.gw>=3) work+=`관성이 ${cnt.gw}개인 사주라 조직·자격·절차 안에서 힘이 납니다. 기준이 분명한 자리에서 신뢰를 얻고, 그 기준이 없는 곳에서는 오히려 답답해합니다.`;
+  else if(cnt.bi>=3) work+=`비겁이 ${cnt.bi}개인 사주라 내 이름을 걸고 시작할 때 추진력이 살아납니다. 여럿이 함께하는 자리보다 대표로 서는 자리가 더 편합니다.`;
+  else work+=`십성이 고르게 퍼져 있어 한쪽으로 치우치지 않는 게 강점입니다. 옆에서 판을 정리하고 빈틈을 메우는 역할에서 대체 불가능해집니다.`;
+  work+=' '+(JM.jp==='J'
+    ? '마감과 순서를 스스로 만들어야 움직이는 편이라, 계획이 없는 자유는 오히려 독이 됩니다.'
+    : '정해진 틀보다 즉석에서 판을 짜는 쪽이 강해서, 반복 업무만 하루 종일 하면 금방 지칩니다.');
+  work+=' '+(JM.tf==='T'
+    ? '설득할 때 근거와 숫자를 붙이면 힘이 세집니다.'
+    : '사람의 마음을 먼저 얻고 일을 꺼내면 훨씬 쉽게 통합니다.');
+
+  /* 성공하는 환경 */
+  const env=(cnt.ja>=3
+      ? '성과가 숫자로 바로 보이는 자리(영업·거래·사업)에서 돈이 잘 붙습니다. '
+      : '실력이 쌓여 값이 되는 자리(전문직·기술·콘텐츠)에서 돈이 잘 붙습니다. ')
+    + (s.strength==='신강'
+      ? '책임을 크게 지고 앞에 서는 역할이 어울리고, 대신 결정을 혼자 내리지 않도록 사람을 곁에 두세요.'
+      : s.strength==='신약'
+        ? '혼자 뛰기보다 든든한 기반 위에서 움직일 때 실력이 두 배가 되니, 좋은 팀과 계약을 먼저 챙기세요.'
+        : '한쪽으로 치우치지 않아 어떤 판에도 들어가지만, 스스로 판을 키우려면 결단을 연습해야 합니다.');
+
+  /* 연애 */
+  const attract=(JM.tf==='T'
+      ? '생각이 통하고 말이 짧은 사람에게 끌립니다. 감정 소모가 적은 관계에서 마음이 편해집니다.'
+      : '나를 감정으로 이해해 주는 사람에게 끌립니다. 말하지 않아도 알아주는 한마디에 오래 흔들립니다.')
+    + (cnt.ins>=3?' 특히 나보다 한 수 위에서 상황을 정리해 주는 사람에게 약합니다.':'')
+    + (cnt.gw>=3?' 책임감 있는 사람에게 끌리지만, 통제하려 들면 급히 멀어집니다.':'');
+
+  /* 약점 */
+  const lack=lackingOH(s), strong=s.cnt.map((c,i)=>({c,i})).sort((a,b)=>b.c-a.c)[0].i;
+  const weak=(s.strength==='신강'
+      ? `기운이 강해 남의 말을 흘려듣고, 체력으로 버티다 한 번에 무너집니다. 특히 ${OH[strong]} 기운이 넘쳐 ${OH_ORGAN[strong].care} 쪽이 먼저 지칩니다.`
+      : s.strength==='신약'
+        ? `기운이 약해 시작은 많은데 끝까지 가는 힘이 흔들립니다. ${OH_ORGAN[lack].care} 쪽이 먼저 지치니 무리한 일정을 피하세요.`
+        : '기운이 고른 대신 강하게 밀어붙이는 힘이 약합니다. 결정을 오래 미루다가 기회를 놓치는 것이 가장 큰 손실입니다.')
+    +' '+B.weak;
+
+  const luck=OH_TIP[lack];
+  const tip1=`부족한 ${luck.n} 기운 — ${luck.color} 계열, ${luck.dir} 방향, ${luck.item}. 생활에서는 ${luck.life}.`;
+  const tip2=(JM.jp==='J'
+      ? '계획의 20%는 비워 두세요. 꽉 채운 일정이 하나만 어긋나면 전부 무너집니다.'
+      : '마감을 스스로 하루 앞당겨 잡으세요. 그 하루가 결과의 질을 바꿉니다.')
+    +' '+(JM.tf==='T'
+      ? '결론을 말하기 전에 공감 한 문장을 붙이면 같은 말이 두 배로 통합니다.'
+      : '결정할 때 기준 하나를 숫자로 적어 두세요. 감정이 흔들려도 그 숫자가 잡아 줍니다.');
+  const tip3=B.cheat;
+
+  const layerSaju=`<b>${CGH[dg]}${OHH[meOH]} ${dgInfo.n}</b> · ${jmStrengthWord(s.strength)} 사주 — ${dgInfo.nature}`;
+  const layerMbti=`<b>${type}</b> ${nick} — ${core.tag} ${core.core}`;
+  const layerBlood=`<b>${blood}형</b> — ${B.line}`;
+
+  const oneLine=`겉으로는 ${B.mask} 사람, 속으로는 ${dgInfo.n}의 결을 가진 ${core.core}. ${type}의 ‘${nick}’${jmJosa(nick,'라는','이라는')} 이름이 가장 정확합니다.`;
+
+  return {s,meta,type,blood,dg,meOH,axes,total,grade,summary,matched,flipped,
+    alias,sub:`${CGH[dg]}${OHH[meOH]} · ${type} · ${blood}형`,oneLine,
+    layerSaju,layerMbti,layerBlood,look,inner,money,work,env,attract,
+    love:dgInfo.love+' '+B.love,hurt:B.hurt,weak,tip1,tip2,tip3,nick};
+}
+
+/* ---- 화면 ---- */
+function jmStrengthWord(s){ return s==='중화'?'중화에 가까운':s+'한'; }
+function jmSajuSummaryHTML(){
+  const s=STATE.saju, p=pctOf(s);
+  const order=p.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  const topOh=order.slice(0,2).map(x=>OH[x.i]+' '+x.v+'%').join(' · ');
+  const ss=Object.entries(s.ssCount||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]+' '+x[1]).join(' · ');
+  return `<div class="jmsum">
+    <div class="big2">${CGH[s.dayGan]}<span>${CG[s.dayGan]}${OH[s.meOH]}</span></div>
+    <div class="t"><b>${esc(STATE.name)}</b>님의 사주 · ${jmStrengthWord(s.strength)} ${OH[s.meOH]}의 사주<br>오행 ${topOh} · ${ss} — 기본 사주에 입력한 정보가 그대로 쓰입니다.</div>
+  </div>`;
+}
+function jmPickHTML(){
+  const ax=JM_AXES;
+  const cur=[JM.ei,JM.sn,JM.tf,JM.jp];
+  return ax.map((a,i)=>{
+    const v=cur[i];
+    return `<div class="jmaxis">
+      <div class="lb">${a.name}</div>
+      <div class="pick">
+        <button type="button" data-jm="${a.k}" data-jmv="${a.a}" class="${v===a.a?'on':''}"><b>${a.a}</b>${a.la}</button>
+        <button type="button" data-jm="${a.k}" data-jmv="${a.b}" class="${v===a.b?'on':''}"><b>${a.b}</b>${a.lb}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function jm16HTML(){
+  const type=jmType();
+  const arr=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
+  return arr.map(t=>`<button type="button" data-jm="type" data-jmv="${t}" class="${type===t?'on':''}">${t}</button>`).join('');
+}
+function jmBloodHTML(){
+  return JM_BLOOD_TYPES.map(b=>`<button type="button" data-jm="blood" data-jmv="${b}" class="${JM.blood===b?'on':''}">${b}형</button>`).join('');
+}
+function renderJeongmil(){
+  const el=document.getElementById('panel-jeongmil'); if(!el) return;
+  if(!STATE){
+    el.innerHTML=`<div class="card">
+      <h3>정밀분석 · 四柱 × MBTI × 血液型</h3>
+      <p class="lead">사주에 MBTI와 혈액형을 얹어 "내 사주는 내 MBTI와 잘 맞는가", "나는 정확히 어떤 사람인가"를 세 겹으로 교차 분석합니다.</p>
+      <div class="jmempty">
+        <p class="txt" style="color:var(--muted)">먼저 생년월일을 입력하면 사주가 준비되고, 그 위에 MBTI와 혈액형만 고르면 바로 결과가 나옵니다.</p>
+        <button class="btn" data-jmstart="1" style="margin-top:6px">생년월일 입력하고 시작하기</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const type=jmType();
+  const nick=type&&MBTI_TYPES[type]?MBTI_TYPES[type].nick:'';
+  const go=(!JM.ei?'E/I':!JM.sn?'S/N':!JM.tf?'T/F':!JM.jp?'J/P':(!JM.blood?'혈액형':''));
+  el.innerHTML=`<div class="card">
+      <h3>정밀분석 · 四柱 × MBTI × 血液型</h3>
+      <p class="lead">내 사주가 내 MBTI와 얼마나 맞는지, 그리고 세 겹을 겹쳤을 때 나는 어떤 사람인지 봅니다. 계산은 전부 이 브라우저 안에서만 이뤄집니다.</p>
+      ${jmSajuSummaryHTML()}
+    </div>
+    <div class="card">
+      <h3>① 내 MBTI<span class="jmsm">4지표만 누르면 완성</span></h3>
+      <p class="lead" style="margin-bottom:6px">테스트를 안 해도 됩니다. 네 지표에서 가까운 쪽을 고르면 16유형이 바로 정해집니다.</p>
+      ${jmPickHTML()}
+      <div class="jmtypeline">${type?`<b>${type}</b>${nick}`:'아직 네 글자가 다 골라지지 않았습니다'}</div>
+      <div class="jm16">${jm16HTML()}</div>
+      <div class="jmloadrow">${(MB.done&&MB.type)
+        ? `<button type="button" class="jmlink" data-jmload="1">📋 40문항 테스트 결과 불러오기 (${MB.type})</button>`
+        : `<button type="button" class="jmlink" data-jmmbti="1">40문항 정밀 검사는 MBTI 탭에서 →</button>`}</div>
+    </div>
+    <div class="card">
+      <h3>② 혈액형<span class="jmsm">겉모습의 마지막 한 겹</span></h3>
+      <div class="jmblood">${jmBloodHTML()}</div>
+      <div class="jmtypeline" style="margin-top:10px">${jmComplete()?'<button type="button" class="jmlink" data-jmgo="1">결과로 이동 ↓</button>':(go?`남은 것 · <b style="font-size:12.5px;font-family:inherit;letter-spacing:0;color:var(--gold2)">${go}</b>`:'')}</div>
+    </div>
+    <div id="jmResult"></div>
+    <div class="note" style="text-align:center">
+      사주·MBTI·혈액형 교차 분석은 재미와 참고를 위한 풀이입니다. 같은 입력에는 항상 같은 결과가 나옵니다.
+    </div>`;
+  if(jmComplete()){
+    JM.result=jmAnalyze();
+    const box=document.getElementById('jmResult');
+    if(box) box.innerHTML=jmResultHTML(JM.result);
+  } else {
+    JM.result=null;
+  }
+}
+
+function jmResultHTML(r){
+  if(!r) return '';
+  return `<div class="card">
+    <h3>사주 × MBTI 일치도</h3>
+    <div class="todayTop" style="margin-bottom:10px">
+      <div class="ring" style="--v:${r.total}"><div class="in"><b>${r.total}</b><span>일치도 %</span></div></div>
+      <div class="tt">
+        <div class="jmgrade">${r.grade.g} · ${r.grade.sub}</div>
+        <p class="jmlead">${r.grade.p}</p>
+      </div>
+    </div>
+    <p class="txt" style="font-size:12.8px;color:var(--muted)">${r.summary}</p>
+    ${r.axes.map(a=>`<div class="jmrow">
+      <div class="hd"><span class="nm">${a.name}</span><span class="badge ${a.match?'ok':'flip'}">${a.match?'일치':'반전'}</span></div>
+      <div class="jmpair"><span>사주 <b>${a.sajuLetter}</b> · ${a.sajuWord}</span><span class="sp">/</span><span>MBTI <b>${a.mbLetter}</b>${a.match?'':' · '+a.mbWord}</span></div>
+      <div class="jmtrack" title="사주의 기울기 ${a.score}%"><i style="left:${a.score}%"></i></div>
+      <p><b class="jmh">${a.h}</b>${a.t}</p>
+    </div>`).join('')}
+  </div>
+  <div class="card">
+    <h3>나는 정확히 어떤 사람인가</h3>
+    <div class="jmtitle">
+      <div class="al">${r.alias}</div>
+      <div class="jmsub">${r.sub}</div>
+    </div>
+    <div class="jmdef">${r.oneLine}</div>
+    <div class="jmlayer"><div class="k">사주</div><div class="v">${r.layerSaju}</div></div>
+    <div class="jmlayer"><div class="k">MBTI</div><div class="v">${r.layerMbti}</div></div>
+    <div class="jmlayer"><div class="k">혈액형</div><div class="v">${r.layerBlood}</div></div>
+  </div>
+  <div class="card">
+    <h3>겉모습 vs 속마음</h3>
+    <div class="jmtwo">
+      <div class="b"><div class="k">남들이 보는 나</div><p>${r.look}</p></div>
+      <div class="b"><div class="k">진짜 나 (속마음)</div><p>${r.inner}</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>일 · 돈 · 성공 스타일</h3>
+    <div class="msect"><div class="h">돈</div><p>${r.money}</p></div>
+    <div class="msect"><div class="h">일</div><p>${r.work}</p></div>
+    <div class="msect"><div class="h">성공하는 환경</div><p>${r.env}</p></div>
+  </div>
+  <div class="card">
+    <h3>연애 · 인간관계</h3>
+    <div class="msect"><div class="h">끌리는 상대</div><p>${r.attract}</p></div>
+    <div class="msect"><div class="h">내가 사랑할 때</div><p>${r.love}</p></div>
+    <div class="msect"><div class="h">서운할 때 나오는 행동</div><p>${r.hurt}</p></div>
+  </div>
+  <div class="card">
+    <h3>숨은 약점 &amp; 인생 치트키</h3>
+    <div class="msect"><div class="h">숨은 약점</div><p>${r.weak}</p></div>
+    <div class="jmtips">
+      <div class="b"><div class="k">치트키 1 · 기운 채우기</div><p>${r.tip1}</p></div>
+      <div class="b"><div class="k">치트키 2 · 일하는 습관</div><p>${r.tip2}</p></div>
+      <div class="b"><div class="k">치트키 3 · 관계</div><p>${r.tip3}</p></div>
+    </div>
+  </div>
+  <div class="actions" style="margin-top:6px">
+    <button type="button" class="btn ghost" data-jmshare="1">🔗 친구한테 공유하기</button>
+    <button type="button" class="btn" data-jmcard="1">📸 결과 카드 저장</button>
+  </div>`;
+}
+
+function jmPick(k,v){
+  const was=jmComplete();
+  if(k==='type'&&/^[EI][SN][TF][JP]$/.test(v)){ JM.ei=v[0]; JM.sn=v[1]; JM.tf=v[2]; JM.jp=v[3]; }
+  else if(k==='blood'&&JM_BLOOD_TYPES.indexOf(v)>=0){ JM.blood=v; }
+  else if(k==='EI'||k==='SN'||k==='TF'||k==='JP'){ JM[k.toLowerCase()]=v; }
+  jmSave();
+  renderJeongmil();
+  if(jmComplete()){
+    if(!was){
+      const box=document.getElementById('jmResult');
+      if(box) box.scrollIntoView({behavior:'smooth',block:'start'});
+      toast('정밀분석이 나왔습니다 · '+jmType());
+    }
+  } else {
+    const box=document.getElementById('jmResult');
+    if(box) box.innerHTML='';
+  }
+}
+
+/* ---- 정밀분석 결과 카드 (1080×1350) ---- */
+function drawJeongmilCard(){
+  const r=JM.result; if(!r) return null;
+  const {cv,ctx}=cardCanvasBase();
+  drawCardBase(ctx);
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='rgba(163,146,127,.9)'; ctx.font='600 23px "Noto Sans KR",sans-serif';
+  ctx.fillText('사주 × MBTI × 혈액형 정밀분석',CARD_W/2,322);
+  ctx.fillStyle='rgba(233,205,139,.9)'; ctx.font='600 22px "Noto Sans KR",sans-serif';
+  ctx.fillText(r.sub,CARD_W/2,362);
+  const fs=Array.from(r.alias).length>18?38:44;
+  const al=cardLines(ctx,r.alias,CARD_W-190,'700 '+fs+'px "Noto Serif KR",serif',2);
+  ctx.fillStyle='#f7ecd9'; ctx.font='700 '+fs+'px "Noto Serif KR",serif';
+  al.forEach((l,i)=>ctx.fillText(l,CARD_W/2,430+i*(fs+10)));
+  const cy=al.length>1?656:614;
+  const cx=CARD_W/2, rad=92;
+  ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2);
+  ctx.strokeStyle='rgba(233,205,139,.13)'; ctx.lineWidth=16; ctx.stroke();
+  const arc=ctx.createLinearGradient(cx-rad,cy-rad,cx+rad,cy+rad);
+  arc.addColorStop(0,'#c9a24a'); arc.addColorStop(1,'#f0d79a');
+  ctx.beginPath(); ctx.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*(r.total/100));
+  ctx.strokeStyle=arc; ctx.lineWidth=16; ctx.lineCap='round'; ctx.stroke();
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#f7ecd9'; ctx.font='700 86px "Noto Serif KR",serif';
+  ctx.fillText(String(r.total),cx,cy-8);
+  ctx.fillStyle='rgba(233,205,139,.8)'; ctx.font='600 19px "Noto Sans KR",sans-serif';
+  ctx.fillText('일치도',cx,cy+52);
+  ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#e9cd8b'; ctx.font='600 30px "Noto Serif KR",serif';
+  ctx.fillText(r.grade.g+' · '+r.grade.sub,cx,cy+rad+48);
+  // 4지표 박스
+  const bw=400,bh=72,gx=30,gy=12;
+  const x0=(CARD_W-(bw*2+gx))/2, y0=cy+rad+74;
+  r.axes.forEach((a,i)=>{
+    const x=x0+(i%2)*(bw+gx), y=y0+Math.floor(i/2)*(bh+gy);
+    cardRoundRect(ctx,x,y,bw,bh,14);
+    ctx.fillStyle='rgba(255,250,241,.04)'; ctx.fill();
+    ctx.strokeStyle=a.match?'rgba(95,187,139,.45)':'rgba(207,90,62,.5)'; ctx.lineWidth=1.4; ctx.stroke();
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillStyle='rgba(163,146,127,.95)'; ctx.font='600 19px "Noto Sans KR",sans-serif';
+    ctx.fillText(a.name,x+20,y+25);
+    ctx.fillStyle='#f2e2bb'; ctx.font='600 25px "Noto Sans KR",sans-serif';
+    ctx.fillText('사주 '+a.sajuLetter+'  ·  MBTI '+a.mbLetter,x+20,y+53);
+    ctx.textAlign='right';
+    ctx.fillStyle=a.match?'#8fd4b0':'#efa08b'; ctx.font='600 21px "Noto Sans KR",sans-serif';
+    ctx.fillText(a.match?'일치':'반전',x+bw-20,y+39);
+    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  });
+  let y=y0+2*(bh+gy)+34;
+  ctx.textAlign='center';
+  const cardDef='겉은 '+JM_BLOOD[r.blood].mask+', 속은 '+JM_DG[r.dg].n+' — '+JM_CORE[r.type].tag+' '+JM_CORE[r.type].core;
+  ctx.fillStyle='rgba(240,231,215,.94)'; ctx.font='400 28px "Noto Sans KR",sans-serif';
+  const def=cardLines(ctx,cardDef,CARD_W-200,'400 28px "Noto Sans KR",sans-serif',2);
+  def.forEach((l,i)=>ctx.fillText(l,CARD_W/2,y+i*40));
+  y+=def.length*40+16;
+  cardChips(ctx,[JM_BLOOD[r.blood].mask+' 겉', JM_CORE[r.type].core, OH[r.meOH]+'의 결'],Math.min(y,1076));
+  return cv;
+}
+
 /* ===================== 결제 ===================== */
 const PAY={mode:'bank',busy:false,product:'premium'};
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
@@ -3936,7 +4596,8 @@ const CARD_OPT={kind:'saju',alias:'',showBirth:false,showNames:true};
 const CARD_KIND_META={
   saju:{title:'사주 결과 카드', sub:'별칭과 2027 정미년 키워드를 담은, 자랑하고 싶은 카드 한 장.'},
   meeting:{title:'오늘의 모임 카드', sub:'케미 점수 · 최고 조합 · 주의 포인트 · 추천 메뉴를 한 장에.'},
-  mbti:{title:'MBTI 결과 카드', sub:'내 유형과 핵심 특징 3줄을 한 장에 담았습니다.'}
+  mbti:{title:'MBTI 결과 카드', sub:'내 유형과 핵심 특징 3줄을 한 장에 담았습니다.'},
+  jeongmil:{title:'정밀분석 카드', sub:'사주 × MBTI 일치도와 세 겹 분석 한 줄을 한 장에.'}
 };
 function cardRoundRect(ctx,x,y,w,h,r){
   r=Math.min(r,w/2,h/2);
@@ -4213,6 +4874,7 @@ function drawMbtiCard(){
 function makeCardCanvas(kind){
   if(kind==='meeting') return drawMeetingCard();
   if(kind==='mbti') return drawMbtiCard();
+  if(kind==='jeongmil') return drawJeongmilCard();
   return drawSajuCard();
 }
 async function cardFontsReady(){
@@ -4237,6 +4899,9 @@ function cardOptsHTML(kind){
     return '<div class="cardopt"><label><input type="checkbox" id="cardNames"'+(CARD_OPT.showNames?' checked':'')+'>친구 이름 표시</label>'
       +'<span style="margin-left:auto;font-size:11.5px;color:var(--muted2)">끄면 모임원 A·B로 표시</span></div>';
   }
+  if(kind==='jeongmil'){
+    return '<p class="hint" style="margin:0 0 8px">일치도·별칭·세 겹 분석 한 줄이 한 장에 담깁니다. 이름은 넣지 않습니다.</p>';
+  }
   return '<p class="hint" style="margin:0 0 8px">생년월일을 넣으면 이 성향이 사주에서 어떻게 드러나는지 함께 볼 수 있습니다.</p>';
 }
 function openCardSheet(kind){
@@ -4244,6 +4909,7 @@ function openCardSheet(kind){
   if(kind==='saju' && !STATE){ toast('생년월일을 먼저 입력해 주세요'); return; }
   if(kind==='meeting' && !MEET.last){ toast('오늘의 모임을 먼저 봐 주세요'); return; }
   if(kind==='mbti' && !(MB.done&&MB.type)){ toast('MBTI 40문항을 먼저 마쳐 주세요'); return; }
+  if(kind==='jeongmil' && !JM.result){ toast('MBTI와 혈액형을 먼저 골라 주세요'); return; }
   CARD_OPT.kind=kind;
   CARD_OPT.alias=kind==='saju'?((STATE&&STATE.name)||''):'';
   CARD_OPT.showBirth=false;
@@ -4283,6 +4949,7 @@ async function refreshCardSheet(){
 function cardFileName(){
   if(CARD_OPT.kind==='meeting') return '오늘의모임_'+todayStr()+'.png';
   if(CARD_OPT.kind==='mbti') return 'MBTI_'+(MB.type||'결과')+'.png';
+  if(CARD_OPT.kind==='jeongmil') return '정밀분석_'+((JM.result&&JM.result.type)||'결과')+'_'+(JM.blood||'')+'.png';
   const nm=((CARD_OPT.alias||'').trim()||(STATE&&STATE.name)||'사주');
   return '사주결과카드_'+nm.replace(/[\\/:*?"<>|]/g,'')+'.png';
 }
@@ -4327,6 +4994,9 @@ function shareHook(kind){
   if(kind==='mbti' && MB.done){
     const t=MBTI_TYPES[MB.type]||MBTI_TYPES.ISTJ;
     return '나는 '+MB.type+' \''+t.nick+'\'래 … 너는 어떤 유형이야? 🧩';
+  }
+  if(kind==='jeongmil' && JM.result){
+    return '사주·MBTI·혈액형 맞춰 보니 \''+JM.result.alias+'\', 일치도 '+JM.result.total+'% 나왔다 ㅋㅋ 너도 한번 해봐 🧬';
   }
   if(STATE&&STATE.saju){
     const info=yearInfo(STATE.saju,2027,STATE.meta);
@@ -5122,6 +5792,35 @@ document.addEventListener('click',e=>{
   if(mbc){ openCardSheet('mbti'); return; }
   const mbs=t.closest('[data-mbshare]');
   if(mbs){ shareResult('mbti'); return; }
+  const jm=t.closest('[data-jm]');
+  if(jm){ jmPick(jm.dataset.jm,jm.dataset.jmv); return; }
+  const jml=t.closest('[data-jmload]');
+  if(jml){
+    if(MB.done&&MB.type){
+      const ty=MB.type;
+      JM.ei=ty[0]; JM.sn=ty[1]; JM.tf=ty[2]; JM.jp=ty[3]; jmSave(); renderJeongmil();
+      toast('40문항 테스트 결과를 불러왔습니다 · '+ty);
+      const bx=document.getElementById('jmResult');
+      if(bx&&JM.result) bx.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    return;
+  }
+  const jmt=t.closest('[data-jmmbti]');
+  if(jmt){ setTab('mbti'); return; }
+  const jms2=t.closest('[data-jmstart]');
+  if(jms2){
+    FORM_OPEN=true; setTab('basic');
+    const fc=document.getElementById('formCard'); if(fc) fc.style.display='';
+    const nm=document.getElementById('name'); if(nm){ try{ nm.focus(); }catch(e){} }
+    if(fc) fc.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  const jmg=t.closest('[data-jmgo]');
+  if(jmg){ const bx=document.getElementById('jmResult'); if(bx) bx.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const jmc=t.closest('[data-jmcard]');
+  if(jmc){ openCardSheet('jeongmil'); return; }
+  const jms=t.closest('[data-jmshare]');
+  if(jms){ shareResult('jeongmil'); return; }
   const tsp=t.closest('[data-tspread]');
   if(tsp){
     const n=Number(tsp.dataset.tspread)||1;
@@ -5217,9 +5916,11 @@ document.getElementById('result').addEventListener('click',e=>{
 window.__sajuTest={buildSaju,termTimes,lunarToSolar,solarToLunar,jdn,sipseong,unsung,render,renderPanels,setTab,yearInfo,monthInfo,todayInfo,todayScores,openPay,closePay,setPayMode,branchRelations,focusMonth,fillBirthDays,syncBirth,compatOf,ganRelation,renderGyunghap,renderTarot,renderMbti,tarotDraw,tarotFlip,tarotReset,mbtiAnswer,mbtiCompute,getState:()=>STATE,getPremium:()=>PREMIUM,getYear:()=>YEAR,getMonth:()=>MCUR,getTab:()=>CUR_TAB,getTAROT:()=>TAROT,getMB:()=>MB,getGY:()=>GY,MBTI_TYPES,
   IMG_PRODUCTS,PREMIUM_PRODUCT,productOf,getIMG:()=>IMG_STATE,samjaeOn,renderProductCanvas,saveProductImage,refreshProductCards,paintPreviews,
   meetAnalyze:mtAnalyze,meetBuild:mtBuildPerson,meetToday:mtReadToday,meetPair:mtPair,renderMeeting,mtExample,getMEET:()=>MEET,
-  openCardSheet,closeCardSheet,makeCardCanvas,shareResult,getCARDOpt:()=>CARD_OPT};
+  openCardSheet,closeCardSheet,makeCardCanvas,shareResult,getCARDOpt:()=>CARD_OPT,
+  jmAnalyze,jmScores,jmGrade,renderJeongmil,jmPick,getJM:()=>JM,jmType,jmComplete,drawJeongmilCard,JM_BLOOD,JM_DG,JM_CORE,JM_TYPE_INNER};
 
 mbtiLoad();
+jmLoad();
 PREMIUM=loadPremium();
 IMG_STATE=loadImgStates();
 updateLocks();
