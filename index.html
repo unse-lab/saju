@@ -131,6 +131,32 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text);box-shadow:none;font-weight:500;font-size:14px;padding:13px}
 .hint{font-size:12px;color:var(--muted2);margin-top:12px;text-align:center;line-height:1.5}
 
+/* 저장된 사람 (입력 기록 · 프로필) */
+.pbtip{font-size:11px;color:var(--muted2);font-weight:400;letter-spacing:0}
+.pbtip b{color:var(--gold);font-weight:600}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.pchips .pempty{font-size:12px;color:var(--muted2);line-height:1.55}
+.pchips .pempty b{color:var(--gold2);font-weight:600}
+.pbchip{display:inline-flex;align-items:stretch;border:1px solid var(--line2);border-radius:999px;background:#100d0a;overflow:hidden;max-width:100%;font-family:inherit}
+.pbchip .pbname{border:none;background:transparent;color:var(--text);font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 6px 8px 12px;cursor:pointer;display:flex;align-items:baseline;gap:5px;letter-spacing:-.01em}
+.pbchip .pbname i{font-style:normal;font-size:10px;color:var(--muted2);font-weight:400}
+.pbchip .pbdel{border:none;background:transparent;color:var(--muted2);font-size:10.5px;padding:0 10px 0 5px;cursor:pointer;line-height:1}
+.pbchip:active{border-color:var(--gold)}
+.pbsave{width:100%;border:1px dashed rgba(201,162,74,.5);background:rgba(201,162,74,.06);color:var(--gold2);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px;border-radius:11px;cursor:pointer;letter-spacing:.01em}
+.pbsave:active{background:rgba(201,162,74,.14)}
+.pnote{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.5}
+/* 궁합·오늘의 모임에서 저장된 사람 고르기 */
+.gypick{display:flex;gap:7px;margin:-2px 0 12px}
+.gypick .gypickSel{flex:1;min-width:0;padding:10px 28px 10px 11px;font-size:12.5px;border-radius:10px;background-position:right 10px center}
+.gypick .gypsave{flex:none;border:1px solid var(--line2);background:transparent;color:var(--gold2);font-family:inherit;font-size:11.5px;font-weight:500;padding:0 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.mtsavedbox{margin:0 0 12px;padding:10px 11px 4px;border:1px dashed rgba(201,162,74,.34);border-radius:12px;background:rgba(201,162,74,.04)}
+.mtsavedttl{font-size:11.5px;color:var(--gold2);font-weight:600;margin-bottom:8px}
+.mtsavedttl span{color:var(--muted2);font-weight:400;font-size:10.5px}
+.mtsavedbox .pchips{margin-bottom:8px}
+.pbchip.mtuse{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text);padding:8px 12px;align-items:baseline;gap:5px;background:#100d0a}
+.pbchip.mtuse i{font-style:normal;font-size:10px;color:var(--muted2);font-weight:400}
+.pbchip.mtuse.on{border-color:var(--gold);background:rgba(201,162,74,.16);color:var(--gold2)}
+
 /* result */
 #result{display:none}
 #result.on{display:block;animation:fade .45s ease}
@@ -766,6 +792,13 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
       </div>
     </div>
 
+    <div class="field">
+      <label>저장된 사람 <span class="pbtip">· 이름을 누르면 폼에 채워집니다 (<b id="peopleCount">없음</b>)</span></label>
+      <div class="pchips" id="peopleChips"></div>
+      <button type="button" class="pbsave" id="peopleSave">＋ 현재 입력을 저장</button>
+      <div class="pnote">저장한 사람 정보는 이 기기 브라우저에만 남고 서버로 전송되지 않습니다.</div>
+    </div>
+
     <button class="btn" id="go">사주 보기</button>
     <div class="hint">입력한 정보는 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</div>
   </div>
@@ -873,6 +906,6 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
 <div class="toast" id="toast"></div>
 
-<script src="./app.min.js?v=202612090122"></script>
+<script src="./app.min.js?v=202612100030"></script>
 </body>
 </html>
