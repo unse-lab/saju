@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b09">
 <title>사주팔자 · 四柱八字</title>
-<meta name="description" content="생년월일시로 읽는 나의 여덟 글자. 사주·2027 정미년 신년운세·오늘의 운세·궁합·타로·MBTI·오늘의 모임 케미를 무료로 봅니다.">
+<meta name="description" content="생년월일시로 읽는 나의 여덟 글자. 사주·2027 정미년 신년운세·오늘의 운세·궁합·타로·MBTI·오늘의 모임 케미와 관상까지 무료로 봅니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사주팔자 · 四柱八字">
 <meta property="og:title" content="내 사주에 2027 정미년, 무슨 일이 올까? 🔮">
@@ -604,6 +604,68 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .jmtips .b p{margin:0;font-size:12.8px;color:#ded3c1;line-height:1.7}
 .jmsum .t,.jmtypeline,.jmlead,.jmrow p,.jmtitle .al,.jmdef,.jmlayer,.jmtwo .b p,.jmtips .b p,.jmgrade{word-break:keep-all}
 
+/* ===================== 관상 (사진 · 특징 선택) ===================== */
+.gsm{font-size:10.5px;color:var(--muted2);font-weight:400;letter-spacing:0;margin-left:auto}
+.gsphoto{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gsbtn{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 8px;border-radius:12px;
+  border:1px solid var(--line2);background:linear-gradient(180deg,#1d1811,#14100c);color:var(--gold2);
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.gsbtn b{font-size:16px;line-height:1}
+.gsbtn:active{background:#241d15}
+.gsnote{margin-top:10px;font-size:11px;color:var(--muted2);line-height:1.62;border-left:2px solid var(--line2);padding-left:9px}
+.gsload{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12.5px;color:var(--gold2)}
+.gsload .sp{width:14px;height:14px;border-radius:50%;border:2px solid rgba(233,205,139,.28);border-top-color:var(--gold2);
+  animation:gsspin .8s linear infinite;flex:none}
+@keyframes gsspin{to{transform:rotate(360deg)}}
+.gserr{margin-top:12px;padding:11px 12px;border:1px solid rgba(207,90,62,.42);border-radius:12px;
+  background:rgba(207,90,62,.10);font-size:12.3px;color:#f4dcc8;line-height:1.62}
+.gserr .jmlink{display:block;margin-top:6px;color:var(--gold2);text-decoration:underline}
+.gssh{margin-top:12px}
+.gssh canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);background:#0b0906}
+.gsleg{margin-top:6px;font-size:10.8px;color:var(--muted2);text-align:center}
+.gsmetrics{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#100d0a;padding:9px 12px}
+.gsmetrics .r{display:flex;gap:10px;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid rgba(52,43,33,.6)}
+.gsmetrics .r:first-child{border-top:none}
+.gsmetrics .k{color:var(--muted2);flex:none}
+.gsmetrics .v{color:#e9dcc4;text-align:right}
+.gspick{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
+.gspick .lb{width:44px;flex:none;font-size:11.5px;color:var(--muted);padding-top:9px}
+.gspick .opts{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.gspick .opts button{font-family:inherit;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);
+  background:#100d0a;color:var(--muted);cursor:pointer;transition:.14s;line-height:1.2}
+.gspick .opts button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,205,139,.18),rgba(201,162,74,.07));color:var(--gold2)}
+.gsfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.gsfoot .picked{font-size:11.5px;color:var(--muted2)}
+.gshero{text-align:center;padding:6px 0 2px}
+.gshero .an{font-family:"Noto Serif KR",serif;font-size:30px;color:#f7ecd9;line-height:1.2}
+.gshero .oh{font-size:12.5px;color:var(--gold2);margin-top:6px;letter-spacing:.02em}
+.gshero .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.gshero .tags span{font-size:10.8px;color:var(--gold2);border:1px solid var(--line2);background:rgba(201,162,74,.07);border-radius:999px;padding:3px 9px}
+.sam3{margin-top:4px}
+.sam3 .s{border-top:1px solid var(--line);padding-top:11px;margin-top:11px}
+.sam3 .s:first-child{border-top:none;padding-top:0;margin-top:0}
+.sam3 .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.sam3 .hd b{font-family:"Noto Serif KR",serif;font-size:14px;color:var(--gold2)}
+.sam3 .hd span{font-size:10.8px;color:var(--muted2)}
+.sam3 .hd i{margin-left:auto;font-style:normal;font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sam3 .bar{height:7px;border-radius:5px;background:#0e0b08;border:1px solid var(--line);overflow:hidden;margin-bottom:8px}
+.sam3 .bar span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#a9873c,var(--gold2))}
+.sam3 p{margin:0;font-size:13px;color:#ded3c1;line-height:1.72}
+.ovrow{border-top:1px solid var(--line);padding-top:11px;margin-top:11px}
+.ovrow:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.ovrow .hd{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.ovrow .hd .nm{font-family:"Noto Serif KR",serif;font-size:13.5px;color:var(--gold2)}
+.ovrow .hd .tg{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;background:#100d0a}
+.ovrow p{margin:0;font-size:13px;color:#ded3c1;line-height:1.72}
+@media (max-width:359px){.gspick{gap:6px}.gspick .opts button{font-size:11.2px;padding:7px 8px}}
+/* 정밀분석 ③ 관상 */
+.jmface{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:2px}
+.jmface button{padding:11px 0;border-radius:11px;border:1px solid var(--line2);background:#100d0a;color:var(--muted);
+  font-family:inherit;font-size:12.5px;cursor:pointer;transition:.14s}
+.jmface button.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2114,#1d1710);color:var(--gold2)}
+.jmface button.wide{grid-column:span 3;font-size:11.8px;color:var(--muted2)}
+.jmface button.wide.on{color:var(--gold2)}
+
 /* ===================== 이미지 상품 (부적 · 네잎클로버) ===================== */
 .imgprod{margin-top:2px}
 .imgshot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0b0906;aspect-ratio:2/3;box-shadow:0 16px 34px -24px #000}
@@ -741,6 +803,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     <button data-tab="mbti" role="tab">MBTI</button>
     <button data-tab="meeting" role="tab">오늘의 모임</button>
     <button data-tab="jeongmil" role="tab">정밀분석</button>
+    <button data-tab="gwansang" role="tab">관상</button>
   </div>
 
   <div class="card" id="formCard">
@@ -816,6 +879,7 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
   <div class="panel" id="panel-mbti"></div>
   <div class="panel" id="panel-meeting"></div>
   <div class="panel" id="panel-jeongmil"></div>
+  <div class="panel" id="panel-gwansang"></div>
 
   <div class="note" id="footNote" style="text-align:center;margin-top:26px">
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
@@ -912,6 +976,6 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
 <div class="toast" id="toast"></div>
 
-<script src="./app.min.js?v=202612100111"></script>
+<script src="./app.min.js?v=202612131925"></script>
 </body>
 </html>
