@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0b09">
+<meta name="theme-color" content="#0a1424">
 <title>사주팔자 · 四柱八字</title>
 <meta name="description" content="생년월일시로 읽는 나의 여덟 글자. 사주·2027 정미년 신년운세·오늘의 운세·궁합·타로·MBTI·오늘의 모임 케미와 관상까지 무료로 봅니다.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="내 사주에 2027 정미년, 무슨 일이 올까? 🔮">
 <meta name="twitter:description" content="생년월일 넣고 10초 — 일간·오행·2027 정미년 키워드와 행운 아이템까지. 오늘의 모임 케미·MBTI도 무료로.">
 <meta name="twitter:image" content="https://unse-lab.github.io/saju/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='11' r='8' fill='%23fffaf1'/%3E%3Ccircle cx='11.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='28.5' cy='17' r='6' fill='%23fffaf1'/%3E%3Ccircle cx='20' cy='23' r='11' fill='%23f6ecdb'/%3E%3Ccircle cx='16.4' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Ccircle cx='23.6' cy='23.5' r='1.6' fill='%233a2b20'/%3E%3Cpath d='M18 27.4c1.1 1.4 2.9 1.4 4 0' stroke='%233a2b20' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='11.5' r='8.2' fill='%23ea6c4c'/%3E%3Ccircle cx='11.6' cy='17.5' r='6.2' fill='%23e8603f'/%3E%3Ccircle cx='28.4' cy='17.5' r='6.2' fill='%23e8603f'/%3E%3Ccircle cx='20' cy='23.5' r='11' fill='%23d94a2e'/%3E%3Cellipse cx='20' cy='24' rx='8.4' ry='8' fill='%23fff4e4'/%3E%3Cellipse cx='12.2' cy='21' rx='3.2' ry='2.1' fill='%23c9482f' transform='rotate(-20 12.2 21)'/%3E%3Cellipse cx='27.8' cy='21' rx='3.2' ry='2.1' fill='%23c9482f' transform='rotate(20 27.8 21)'/%3E%3Ccircle cx='16.6' cy='24.4' r='1.7' fill='%233a2420'/%3E%3Ccircle cx='23.4' cy='24.4' r='1.7' fill='%233a2420'/%3E%3Cpath d='M18.4 28.4c.9 1.2 2.3 1.2 3.2 0' stroke='%233a2420' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,20 +35,33 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg);
+  background:#080e18;
   color:var(--text);
   font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  /* 겨울밤 하늘 — 달빛·얼음빛 위에 붉은 양의 온기와 한지 금빛을 얇게 얹음 */
+  background-color:#080e18;
   background-image:
-    radial-gradient(1100px 600px at 50% -12%, rgba(201,162,74,.18), transparent 62%),
-    radial-gradient(700px 500px at 100% 100%, rgba(95,146,218,.07), transparent 60%),
-    radial-gradient(620px 430px at 6% 6%, rgba(207,90,62,.11), transparent 66%),
-    radial-gradient(560px 380px at 96% 24%, rgba(233,205,139,.09), transparent 70%),
-    radial-gradient(720px 460px at 50% 108%, rgba(207,90,62,.07), transparent 68%);
+    radial-gradient(1020px 580px at 50% -16%, rgba(152,188,238,.22), transparent 62%),
+    radial-gradient(760px 480px at 50% 112%, rgba(64,104,168,.22), transparent 68%),
+    radial-gradient(660px 430px at 7% 7%, rgba(207,90,62,.17), transparent 66%),
+    radial-gradient(560px 380px at 95% 21%, rgba(233,205,139,.10), transparent 70%),
+    radial-gradient(920px 620px at 50% 60%, rgba(201,162,74,.06), transparent 72%),
+    linear-gradient(180deg,#0a1424 0%,#0b1220 32%,#0c1018 60%,#0b0f16 100%);
   background-attachment:fixed;
   min-height:100vh;
 }
+/* 겨울 눈 — 두 겹의 눈송이·눈 결정이 아주 천천히 내립니다 (transform만 사용) */
+.snow{position:fixed;left:0;right:0;top:-40vh;height:180vh;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%23eaf3ff'><circle cx='18' cy='24' r='2.1' opacity='.85'/><circle cx='92' cy='12' r='1.3' opacity='.6'/><circle cx='150' cy='40' r='2.6' opacity='.8'/><circle cx='212' cy='18' r='1.6' opacity='.55'/><circle cx='46' cy='88' r='1.8' opacity='.7'/><circle cx='118' cy='76' r='2.3' opacity='.75'/><circle cx='186' cy='96' r='1.4' opacity='.5'/><circle cx='24' cy='150' r='2.4' opacity='.7'/><circle cx='80' cy='168' r='1.5' opacity='.55'/><circle cx='146' cy='138' r='2' opacity='.65'/><circle cx='206' cy='164' r='2.7' opacity='.75'/><circle cx='56' cy='216' r='1.7' opacity='.6'/><circle cx='126' cy='208' r='2.2' opacity='.7'/><circle cx='196' cy='226' r='1.4' opacity='.5'/></g></svg>");
+  background-repeat:repeat;background-size:240px 240px;opacity:.5;will-change:transform;
+  animation:snowFallA 30s linear infinite}
+.snow.s2{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><g fill='%23e6f0ff'><circle cx='30' cy='40' r='2.4' opacity='.8'/><circle cx='104' cy='22' r='1.6' opacity='.55'/><circle cx='200' cy='58' r='2.9' opacity='.75'/><circle cx='286' cy='30' r='1.8' opacity='.5'/><circle cx='58' cy='132' r='2.1' opacity='.6'/><circle cx='168' cy='110' r='2.6' opacity='.7'/><circle cx='256' cy='140' r='1.7' opacity='.5'/><circle cx='38' cy='222' r='2.8' opacity='.7'/><circle cx='120' cy='206' r='1.9' opacity='.55'/><circle cx='214' cy='240' r='2.4' opacity='.65'/><circle cx='292' cy='214' r='1.6' opacity='.45'/><circle cx='76' cy='296' r='2.2' opacity='.6'/><circle cx='182' cy='300' r='2.8' opacity='.7'/><circle cx='268' cy='296' r='1.5' opacity='.45'/></g><g stroke='%23dce9fb' stroke-width='1.1' stroke-linecap='round' opacity='.7'><g transform='translate(150 180)'><path d='M0 -10V10M-8.7 -5L8.7 5M8.7 -5L-8.7 5'/></g><g transform='translate(272 84)'><path d='M0 -7V7M-6 -3.5L6 3.5M6 -3.5L-6 3.5'/></g><g transform='translate(46 88)'><path d='M0 -6V6M-5.2 -3L5.2 3M5.2 -3L-5.2 3'/></g></g></svg>");
+  background-size:320px 320px;opacity:.4;animation:snowFallB 46s linear infinite}
+@keyframes snowFallA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
+@keyframes snowFallB{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,320px,0)}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
 /* 한지 결 — 아주 옅은 종이 섬유 */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -214,6 +227,26 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .big{font-family:"Noto Serif KR",serif;font-size:19px;color:#f6eedd;margin:0 0 6px}
 .quote{font-family:"Noto Serif KR",serif;font-size:14px;color:var(--gold2);border-left:2px solid var(--gold);padding-left:12px;margin:12px 0 0;line-height:1.7}
 
+/* ===================== 오늘의 로또 추천번호 ===================== */
+.lotto{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
+.lotto .balls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 10px}
+.lotto .ball{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif KR",serif;font-size:17px;font-weight:700;
+  box-shadow:inset -3px -4px 8px rgba(0,0,0,.26),inset 3px 3px 7px rgba(255,255,255,.3),0 5px 12px -7px #000}
+.lotto .ball.n1{background:radial-gradient(circle at 34% 28%,#ffe483,#fbc400);color:#4a3400}
+.lotto .ball.n2{background:radial-gradient(circle at 34% 28%,#a9e3ff,#4fb6e8);color:#062c3f}
+.lotto .ball.n3{background:radial-gradient(circle at 34% 28%,#ffa7a7,#f25f5f);color:#3d0b0b}
+.lotto .ball.n4{background:radial-gradient(circle at 34% 28%,#d2d2d2,#9e9e9e);color:#242424}
+.lotto .ball.n5{background:radial-gradient(circle at 34% 28%,#d9f190,#a8cc3c);color:#2b3800}
+.lotto .meta{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.lotto .meta b{color:var(--gold2);font-weight:600}
+.lotto .ctl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+.lotto .ctl button{font-family:inherit;font-size:12px;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:#100d0a;color:var(--gold2);cursor:pointer}
+.lotto .ctl button:active{background:rgba(201,162,74,.14)}
+.lotto .ctl .ghost{border-color:transparent;background:transparent;color:var(--muted2);text-decoration:underline;padding:9px 4px}
+.lotto .fine{text-align:center;font-size:10.5px;color:var(--muted2);margin-top:8px;line-height:1.55}
+@media (max-width:360px){.lotto .ball{width:37px;height:37px;font-size:15px}.lotto .balls{gap:6px}}
+
 /* 운세 */
 .fortune{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .fortune:first-of-type{border-top:none;padding-top:0;margin-top:0}
@@ -266,6 +299,17 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .tabbar button.on{background:linear-gradient(180deg,#2a2114,#1d1710);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
 .tabbar button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:12px;height:2px;border-radius:2px;background:var(--gold);transform:translateX(-50%)}
 @media (max-width:359px){.tabbar button{font-size:10.5px;letter-spacing:-.06em;padding:9px 0 10px}}
+
+/* ===================== 팁 배너 ===================== */
+.tipband{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:9px 11px 9px 10px;border-radius:12px;
+  border:1px solid rgba(140,178,232,.26);
+  background:linear-gradient(180deg,rgba(46,76,124,.34),rgba(20,32,52,.30));
+  font-size:11.3px;line-height:1.55;color:#cddcee;letter-spacing:-.01em;box-shadow:0 8px 20px -18px #000}
+.tipband .ic{flex:none;font-size:12px;line-height:1.45}
+.tipband .tx{flex:1;min-width:0;word-break:keep-all}
+.tipband .tx b{color:var(--gold2);font-weight:600}
+.tipband .x{flex:none;border:none;background:transparent;color:#8fa3bb;font-family:inherit;font-size:11px;padding:1px 2px;cursor:pointer;line-height:1.2}
+.tipband[hidden]{display:none}
 .panel{display:none}
 .panel.on{display:block;animation:fade .35s ease}
 .panel > .note{margin-top:18px}
@@ -604,6 +648,29 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 .jmtips .b p{margin:0;font-size:12.8px;color:#ded3c1;line-height:1.7}
 .jmsum .t,.jmtypeline,.jmlead,.jmrow p,.jmtitle .al,.jmdef,.jmlayer,.jmtwo .b p,.jmtips .b p,.jmgrade{word-break:keep-all}
 
+/* 정밀분석 — 탭 안에서 바로 입력 */
+.jmstatus{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.jmstatus .st{display:inline-flex;align-items:center;gap:4px;font-size:10.8px;padding:5px 9px;border-radius:999px;border:1px solid var(--line2);background:#100d0a;color:var(--muted2);line-height:1.2}
+.jmstatus .st b{color:var(--muted);font-weight:600}
+.jmstatus .st.on{border-color:rgba(95,187,139,.45);background:rgba(95,187,139,.08);color:#8fd4b0}
+.jmstatus .st.on b{color:#b9e7cd}
+.jmform{display:grid;gap:10px;margin-top:2px}
+.jmform .fr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jmform .fl{display:block;font-size:11px;color:var(--muted2);margin-bottom:5px;letter-spacing:.02em}
+.jmform .fl i{font-style:normal;color:var(--muted2);opacity:.8}
+.jmform input[type=text]{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line2);background:#100d0a;color:var(--text);font-family:inherit;font-size:14px}
+.jmform input[type=text]::placeholder{color:var(--muted2)}
+.jmform select{width:100%;padding:11px 26px 11px 9px;border-radius:11px;border:1px solid var(--line2);background:#100d0a;color:var(--text);font-family:inherit;font-size:12.5px;background-position:right 8px center;text-align:center;text-align-last:center}
+.jmform select option{color:var(--text);background:#100d0a}
+.jmform .dp{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px}
+.jmform .sg{display:flex;gap:5px;background:#100d0a;border:1px solid var(--line2);border-radius:11px;padding:3px}
+.jmform .sg label{flex:1;text-align:center;padding:9px 0;font-size:12.5px;color:var(--muted);border-radius:8px;cursor:pointer;user-select:none}
+.jmform .sg input{display:none}
+.jmform .sg label:has(input:checked){background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1409;font-weight:600}
+.jmform .jl{display:none;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);line-height:1.45;cursor:pointer}
+.jmform .jl.show{display:flex}
+.jmform .jl input{width:16px;height:16px;accent-color:var(--gold);margin:0;flex:none}
+
 /* ===================== 관상 (사진 · 특징 선택) ===================== */
 .gsm{font-size:10.5px;color:var(--muted2);font-weight:400;letter-spacing:0;margin-left:auto}
 .gsphoto{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -751,45 +818,72 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
+<div class="snow s2" aria-hidden="true"></div>
 <div class="app">
 
   <div class="brand">
     <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="mcWool" cx="42%" cy="30%" r="78%">
-          <stop offset="0" stop-color="#fffdf6"/><stop offset=".62" stop-color="#f5ead6"/><stop offset="1" stop-color="#dcc7a4"/>
+        <radialGradient id="mcWool" cx="36%" cy="24%" r="84%">
+          <stop offset="0" stop-color="#ffc9ad"/><stop offset=".5" stop-color="#ee7454"/><stop offset="1" stop-color="#b62f1e"/>
         </radialGradient>
-        <linearGradient id="mcRib" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#e37a5f"/><stop offset="1" stop-color="#b8452e"/>
+        <radialGradient id="mcFace" cx="42%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f4d9bd"/>
+        </radialGradient>
+        <linearGradient id="mcHorn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffeab4"/><stop offset="1" stop-color="#c39b41"/>
+        </linearGradient>
+        <linearGradient id="mcScarf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbe8c4"/><stop offset="1" stop-color="#d9ab61"/>
         </linearGradient>
       </defs>
-      <circle cx="60" cy="60" r="47" fill="none" stroke="#c9a24a" stroke-opacity=".28" stroke-width="1.1" stroke-dasharray="2 6"/>
-      <rect x="45" y="88" width="8" height="15" rx="4" fill="#40342a"/>
-      <rect x="67" y="88" width="8" height="15" rx="4" fill="#40342a"/>
-      <g fill="url(#mcWool)">
-        <circle cx="38" cy="62" r="14"/><circle cx="82" cy="62" r="14"/>
-        <circle cx="46" cy="46" r="15"/><circle cx="74" cy="46" r="15"/>
-        <circle cx="60" cy="40" r="16"/><circle cx="60" cy="66" r="22"/>
+      <g stroke="#e2edff" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round">
+        <path d="M20 28v7M17.2 30.3l5.6 2.4M22.8 30.3l-5.6 2.4"/>
+        <path d="M100 74v6M97.6 75.4l4.8 2M102.4 75.4l-4.8 2"/>
       </g>
-      <ellipse cx="33" cy="60" rx="8" ry="5.5" fill="#e9d7ba" transform="rotate(-18 33 60)"/>
-      <ellipse cx="87" cy="60" rx="8" ry="5.5" fill="#e9d7ba" transform="rotate(18 87 60)"/>
-      <ellipse cx="60" cy="62" rx="19" ry="18" fill="#f6ecdb"/>
-      <ellipse cx="60" cy="57" rx="18" ry="13" fill="#fbf4e7"/>
-      <path d="M47 47c3-7 9-10 13-10s10 3 13 10c-4-3-8-4-13-4s-9 1-13 4z" fill="#fffdf6"/>
-      <ellipse cx="52" cy="62" rx="2.5" ry="3" fill="#3a2b20"/>
-      <ellipse cx="68" cy="62" rx="2.5" ry="3" fill="#3a2b20"/>
-      <circle cx="52.9" cy="60.9" r=".95" fill="#fff"/><circle cx="68.9" cy="60.9" r=".95" fill="#fff"/>
-      <ellipse cx="45" cy="69" rx="4" ry="2.6" fill="#e79b84" opacity=".5"/>
-      <ellipse cx="75" cy="69" rx="4" ry="2.6" fill="#e79b84" opacity=".5"/>
-      <path d="M57 69.5c1.6 2 4.4 2 6 0" stroke="#3a2b20" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <path d="M41 80c7 4 31 4 38 0l2 8c-9 4-33 4-42 0z" fill="url(#mcRib)"/>
-      <circle cx="60" cy="87" r="4.8" fill="#e9cd8b" stroke="#b99a4c" stroke-width=".8"/>
-      <circle cx="60" cy="87" r="1.5" fill="#b8452e" opacity=".45"/>
+      <circle cx="60" cy="58" r="46" fill="none" stroke="#e9cd8b" stroke-opacity=".2" stroke-width="1" stroke-dasharray="2 6"/>
+      <g fill="url(#mcWool)">
+        <circle cx="60" cy="35" r="14"/>
+        <circle cx="43" cy="43" r="12.6"/>
+        <circle cx="77" cy="43" r="12.6"/>
+        <circle cx="34" cy="55" r="11.4"/>
+        <circle cx="86" cy="55" r="11.4"/>
+        <circle cx="42" cy="69" r="12.2"/>
+        <circle cx="78" cy="69" r="12.2"/>
+        <circle cx="60" cy="79" r="13"/>
+      </g>
+      <g fill="#ffd2bc" opacity=".42">
+        <circle cx="54" cy="31.5" r="4"/><circle cx="40.5" cy="41" r="3.2"/><circle cx="73.5" cy="40" r="2.8"/>
+      </g>
+      <path d="M44 33c-4.6-1.2-6.8-5-4.8-8 1.4-2.2 4.8-2.2 5.8.6" fill="none" stroke="url(#mcHorn)" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M76 33c4.6-1.2 6.8-5 4.8-8-1.4-2.2-4.8-2.2-5.8.6" fill="none" stroke="url(#mcHorn)" stroke-width="4.2" stroke-linecap="round"/>
+      <ellipse cx="30.5" cy="66" rx="9.4" ry="5.6" fill="#bd3826" transform="rotate(-24 30.5 66)"/>
+      <ellipse cx="89.5" cy="66" rx="9.4" ry="5.6" fill="#bd3826" transform="rotate(24 89.5 66)"/>
+      <ellipse cx="30.5" cy="66" rx="4.9" ry="2.7" fill="#f7b39a" transform="rotate(-24 30.5 66)"/>
+      <ellipse cx="89.5" cy="66" rx="4.9" ry="2.7" fill="#f7b39a" transform="rotate(24 89.5 66)"/>
+      <ellipse cx="60" cy="64" rx="19.5" ry="18" fill="url(#mcFace)"/>
+      <ellipse cx="46" cy="70.5" rx="4.6" ry="2.9" fill="#f4735c" opacity=".5"/>
+      <ellipse cx="74" cy="70.5" rx="4.6" ry="2.9" fill="#f4735c" opacity=".5"/>
+      <circle cx="52.4" cy="63.4" r="3.5" fill="#3a2420"/>
+      <circle cx="67.6" cy="63.4" r="3.5" fill="#3a2420"/>
+      <circle cx="53.5" cy="62.2" r="1.3" fill="#fff"/>
+      <circle cx="68.7" cy="62.2" r="1.3" fill="#fff"/>
+      <ellipse cx="60" cy="69.6" rx="2" ry="1.4" fill="#e28068"/>
+      <path d="M56.6 72.6c1.4 2.1 5.4 2.1 6.8 0" stroke="#3a2420" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="45" y="84" width="9" height="13" rx="4.5" fill="#7a3324"/>
+      <rect x="66" y="84" width="9" height="13" rx="4.5" fill="#7a3324"/>
+      <rect x="43" y="93.4" width="13" height="5.6" rx="2.8" fill="#40261e"/>
+      <rect x="64" y="93.4" width="13" height="5.6" rx="2.8" fill="#40261e"/>
+      <path d="M42.5 83.4q17.5 8.6 35 0" fill="none" stroke="#c9a24a" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="60" cy="90.6" r="4.2" fill="#d94a2e" stroke="#e9cd8b" stroke-width="1.2"/>
+      <circle cx="60" cy="90.6" r="1.3" fill="#7a2213" opacity=".5"/>
+      <circle cx="58.5" cy="88.9" r="1" fill="#ffd9c6" opacity=".75"/>
     </svg>
     <div class="han serif">四柱八字</div>
     <h1>사주팔자</h1>
     <p>생년월일시로 읽는 나의 여덟 글자</p>
-    <div class="seasonbadge"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="11" r="8" fill="#fffaf1"/><circle cx="11.5" cy="17" r="6" fill="#fffaf1"/><circle cx="28.5" cy="17" r="6" fill="#fffaf1"/><circle cx="20" cy="23" r="11" fill="#f6ecdb"/><ellipse cx="13" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(-20 13 20)"/><ellipse cx="27" cy="20" rx="3.4" ry="2.2" fill="#e9d7ba" transform="rotate(20 27 20)"/><circle cx="16.4" cy="23.5" r="1.5" fill="#3a2b20"/><circle cx="23.6" cy="23.5" r="1.5" fill="#3a2b20"/><path d="M18 27.4c1.1 1.4 2.9 1.4 4 0" stroke="#3a2b20" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span><b>2027 정미년</b> · 붉은 양의 해</span></div>
+    <div class="seasonbadge"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><radialGradient id="sbWool" cx="38%" cy="26%" r="82%"><stop offset="0" stop-color="#ffbfa2"/><stop offset=".58" stop-color="#e96a49"/><stop offset="1" stop-color="#bc3520"/></radialGradient></defs><circle cx="20" cy="11.5" r="8.2" fill="url(#sbWool)"/><circle cx="11.8" cy="17.6" r="6.3" fill="url(#sbWool)"/><circle cx="28.2" cy="17.6" r="6.3" fill="url(#sbWool)"/><circle cx="20" cy="23.6" r="10.8" fill="url(#sbWool)"/><ellipse cx="12.4" cy="21" rx="3.3" ry="2.2" fill="#b93a24" transform="rotate(-20 12.4 21)"/><ellipse cx="27.6" cy="21" rx="3.3" ry="2.2" fill="#b93a24" transform="rotate(20 27.6 21)"/><ellipse cx="20" cy="24.2" rx="8.4" ry="7.9" fill="#fff4e4"/><circle cx="16.6" cy="24.4" r="1.75" fill="#3a2420"/><circle cx="23.4" cy="24.4" r="1.75" fill="#3a2420"/><circle cx="17.1" cy="23.8" r=".6" fill="#fff"/><circle cx="23.9" cy="23.8" r=".6" fill="#fff"/><ellipse cx="14" cy="27.3" rx="1.7" ry="1.05" fill="#f4735c" opacity=".6"/><ellipse cx="26" cy="27.3" rx="1.7" ry="1.05" fill="#f4735c" opacity=".6"/><path d="M18.4 28.3c.9 1.2 2.3 1.2 3.2 0" stroke="#3a2420" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span><b>2027 정미년</b> · 붉은 양의 해</span></div>
     <div class="rule"></div>
   </div>
 
@@ -802,8 +896,14 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
     <button data-tab="tarot" role="tab">타로</button>
     <button data-tab="mbti" role="tab">MBTI</button>
     <button data-tab="meeting" role="tab">오늘의 모임</button>
-    <button data-tab="jeongmil" role="tab">정밀분석</button>
     <button data-tab="gwansang" role="tab">관상</button>
+    <button data-tab="jeongmil" role="tab">정밀분석</button>
+  </div>
+
+  <div class="tipband" id="tipBand">
+    <span class="ic">💡</span>
+    <span class="tx"><b>TIP</b> 기본 사주 · 관상 · MBTI를 먼저 본 뒤 마지막에 <b>정밀분석</b>을 열면 네 가지가 한 번에 모여 더 입체적으로 보여요.</span>
+    <button type="button" class="x" id="tipClose" aria-label="팁 닫기">✕</button>
   </div>
 
   <div class="card" id="formCard">
@@ -878,8 +978,8 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
   <div class="panel" id="panel-tarot"></div>
   <div class="panel" id="panel-mbti"></div>
   <div class="panel" id="panel-meeting"></div>
-  <div class="panel" id="panel-jeongmil"></div>
   <div class="panel" id="panel-gwansang"></div>
+  <div class="panel" id="panel-jeongmil"></div>
 
   <div class="note" id="footNote" style="text-align:center;margin-top:26px">
     四柱八字 · 절기(節氣) 시각 기준 만세력으로 계산합니다.<br>
@@ -976,6 +1076,6 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 
 <div class="toast" id="toast"></div>
 
-<script src="./app.min.js?v=202612131925"></script>
+<script src="./app.min.js?v=202612132021"></script>
 </body>
 </html>
